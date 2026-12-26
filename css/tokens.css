@@ -1,0 +1,240 @@
+/* ==========================================================================
+   EVSA Packing & Logistics · tokens del sitio
+   Fuente de cada decisión: LENGUAJE-WEB.md. Contradicciones: CONFLICTOS.md.
+   [M] = valor textual del Manual de Identidad Visual
+   [I] = valor de la identidad interactiva (HTML oficial, 19 jun 2026)
+   [P] = propuesta de esta guía, derivada o calculada; no es oficial
+   Los contrastes son WCAG 2.x calculados con la fórmula de luminancia relativa.
+   ========================================================================== */
+
+/* ---------- Fuentes ----------
+   Aptos Display y Cambria son las del manual, pero no se pueden autohospedar (CONFLICTOS.md, 2).
+   Se nombran primero por si el equipo del visitante ya las tiene; si no, entran las libres.
+   Ajuste las rutas al mover las fuentes a su carpeta definitiva. */
+@font-face {
+  font-family: 'EVSA Titulos';
+  src: url('/evsa-sitio-nuevo/fuentes/HankenGrotesk-latin-400-700.woff2') format('woff2');  /* SIL OFL 1.1 */
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 93.5%;        /* medido: iguala ancho y altura de Aptos Display Bold */
+  ascent-override: 100.4%;   /* mismo alto de línea que Aptos Display: sin saltos */
+  descent-override: 30.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'EVSA Texto';
+  src: url('/evsa-sitio-nuevo/fuentes/Caladea-Regular.ttf') format('truetype');             /* SIL OFL 1.1 */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EVSA Texto';
+  src: url('/evsa-sitio-nuevo/fuentes/Caladea-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EVSA Texto';
+  src: url('/evsa-sitio-nuevo/fuentes/Caladea-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Color: los cuatro de la marca [M p.23] ---------- */
+  --navy: #1A1948;       /* dominante: texto y superficies */
+  --verde: #0B3F22;      /* subordinado: acento sobre claro */
+  --naranja: #C67129;    /* complementario: solo sobre navy, uso mínimo */
+  --gris: #DEDDDF;       /* neutro */
+
+  /* ---------- Color: apoyo ---------- */
+  --blanco: #FFFFFF;     /* [M p.25] */
+  --papel: #F2F1F3;      /* [I] --glight */
+  --salvia: #BFCFBE;     /* [I] --sage. Solo sobre navy (10.09) o verde (7.37) */
+  --navy-2: #35355E;     /* [P] navy al 88% sobre blanco: hover de botón */
+  --error: #A3261F;      /* [P] funcional, solo formularios: 7.36 sobre blanco. No es color de marca */
+
+  /* Velo sobre foto. Con 60% el texto blanco falla sobre zonas claras (4.45); con 70% pasa (6.19) */
+  --velo: rgb(26 25 72 / .70);
+
+  /* ---------- Tipografía ---------- */
+  --fuente-titulo: 'Aptos Display', 'Aptos', 'EVSA Titulos', system-ui, sans-serif;   /* [M p.33] + libre */
+  --fuente-texto: 'Cambria', 'EVSA Texto', Georgia, serif;                            /* [M p.34] + libre */
+
+  /* Escala fluida [P]                                               375 |  768 | 1920 px */
+  --t-display: clamp(2.5rem, 1.7718rem + 3.1068vw, 5.5rem);        /*  40 | 52.2 |  88 */
+  --t-1: clamp(2rem, 1.5752rem + 1.8123vw, 3.75rem);               /*  32 | 39.1 |  60 */
+  --t-2: clamp(1.625rem, 1.3823rem + 1.0356vw, 2.625rem);          /*  26 | 30.1 |  42 */
+  --t-3: clamp(1.25rem, 1.159rem + .3883vw, 1.625rem);             /*  20 | 21.5 |  26 */
+  --t-dato: clamp(2.25rem, 1.8252rem + 1.8123vw, 4rem);            /*  36 | 43.1 |  64 */
+  --t-entrada: clamp(1.1875rem, 1.1117rem + .3236vw, 1.5rem);      /*  19 | 20.3 |  24 */
+  --t-cuerpo: clamp(1.0625rem, 1.0322rem + .1294vw, 1.1875rem);    /*  17 | 17.5 |  19 */
+  --t-chico: clamp(.9375rem, .9223rem + .0647vw, 1rem);            /*  15 | 15.3 |  16 */
+  --t-nota: .875rem;                                               /*  14 |   14 |  14, mínimo */
+
+  /* Interlineado. El manual pide 120% [M p.33 y 34]; se conserva en títulos y se abre en cuerpo */
+  --il-display: 1.04;    /* [P] */
+  --il-titulo: 1.2;      /* [M] */
+  --il-entrada: 1.4;     /* [P] */
+  --il-cuerpo: 1.55;     /* [P] */
+
+  /* Interletrado: de 0 a -6 en Canva [M]. Nunca positivo, tampoco en mayúsculas */
+  --tr-display: -.03em;
+  --tr-titulo: -.02em;
+  --tr-cuerpo: 0;
+
+  /* ---------- Espacio, base 8 ---------- */
+  --e-1: .5rem;   /*  8 */
+  --e-2: 1rem;    /* 16 */
+  --e-3: 1.5rem;  /* 24 */
+  --e-4: 2rem;    /* 32 */
+  --e-5: 3rem;    /* 48 */
+  --e-6: 4rem;    /* 64 */
+  --e-7: 6rem;    /* 96 */
+  --e-seccion: clamp(4rem, min(2.9078rem + 4.6602vw, 14vh), 8.5rem); /* 64 | 82.3 | 136. El tope de 14vh solo actúa en ventanas bajas: 107 en 1512x766 */
+  --tope: max(15rem, calc((100svh - 73px) * .8));                  /* lo más que ocupa una foto o un video: 80% de la ventana sin el encabezado. Siempre queda texto a la vista */
+  --alto-foto: min(var(--tope), max(20rem, 52svh));                                  /* tope de alto de las fotos y videos que acompañan a un título: que al entrar se vea el texto */
+  --aire: clamp(1.5rem, 5.6vh, 4rem);                              /* lo que separa del encabezado y de la orilla de abajo a lo que llena la pantalla. En 650 | 766 | 970 px de alto: 36 | 43 | 54 */
+  --e-margen: clamp(1.25rem, .3398rem + 3.8835vw, 5rem);           /*  20 | 35.3 |  80 */
+
+  /* ---------- Anchos ---------- */
+  --ancho-lectura: 38rem;     /* 608: párrafos */
+  --ancho-contenido: 82.5rem; /* 1320: texto con imagen, tablas */
+  --ancho-escenario: 105rem;  /* 1680: foto, video, piezas 3D */
+
+  /* ---------- Geometría del isotipo ----------
+     Medida en el vector oficial: trazo = 1/8 del lado, radio = 1/4, desfase entre cajas = 3/10 */
+  --iso-trazo: 12.5%;
+  --iso-radio: 25%;
+  --iso-desfase: 30%;
+  --r-1: .5rem;     /*  8: controles de 32 a 40 px (1/4 del alto) */
+  --r-2: .75rem;    /* 12: botones y campos de 48 px (1/4 del alto) */
+  --r-3: 1.5rem;    /* 24: tarjetas, fotos y placas. Tope, aunque la pieza mida más */
+  /* Radio anidado: interior = exterior - separación. Ej. calc(var(--r-3) - var(--e-1)) */
+
+  /* ---------- Botones: dos tamaños que crecen con la pantalla [P] ----------
+     Principal: la acción de cada sección. Desde 1440 px su letra iguala a la del cuerpo.
+     Secundario (.boton--chico): encabezado, tarjetas y botones junto a un video.  390 | 1024 | 1440 | 1920 | 2560 px */
+  --boton-alto: clamp(3.125rem, 2.48rem + 1.2vw, 4rem);            /*  50 |   52 |   57 |   63 |   64 */
+  --boton-letra: clamp(1rem, .69rem + .5vw, 1.25rem);              /*  16 |   16 |   18 |   20 |   20 */
+  --boton2-alto: clamp(3rem, 2.52rem + .7vw, 3.375rem);            /*  48 |   48 |   50 |   54 |   54 */
+  --boton2-letra: clamp(.9375rem, .72rem + .38vw, 1.125rem);       /*  15 |   15 |   17 |   18 |   18 */
+
+  /* ---------- Líneas y capas ---------- */
+  --linea-1: 1px;
+  --linea-2: 2px;
+  --sombra-capa: 0 16px 40px -16px rgb(26 25 72 / .28);  /* solo menú y diálogo; nunca tarjetas ni logo */
+
+  /* ---------- Movimiento ---------- */
+  --c-entrada: cubic-bezier(.16, .84, .28, 1);   /* [I] llega rápido y asienta, sin rebote */
+  --c-barrido: cubic-bezier(.72, 0, .18, 1);     /* [I] cambio de superficie */
+  --d-1: 120ms;     /* respuesta: presionar, pasar el cursor */
+  --d-2: 240ms;     /* estado: pestaña, menú, acordeón */
+  --d-3: 450ms;     /* entrada al hacer scroll (valor ya aprobado en Calidad) */
+  --d-4: 700ms;     /* cambio de superficie claro a navy */
+  --d-5: 1150ms;    /* [I] barrido de marca, máximo uno por página */
+  --viaje: 12px;    /* desplazamiento de las entradas (valor ya aprobado en Calidad) */
+  --escalon: 60ms;  /* entre elementos de un grupo, máximo 5 */
+
+  /* ---------- Táctil ---------- */
+  --toque: 2.75rem; /* 44 */
+}
+
+/* ---------- Superficies ----------
+   El acento depende del fondo, igual que el logo: símbolo verde sobre claro, naranja sobre oscuro.
+   Use data-superficie en la sección y consuma solo estas variables en los componentes. */
+:root,
+[data-superficie='blanco'] {
+  --fondo: var(--blanco);
+  --texto: var(--navy);            /* 16.45 */
+  --texto-2: #5A597B;              /*  6.67 */
+  --acento: var(--verde);          /* 12.01 */
+  --linea: #DADAE2;                /* separador decorativo, 1.39 */
+  --borde: #767591;                /* borde de campo o control, 4.45 */
+  --boton-fondo: var(--navy);
+  --boton-fondo-hover: var(--navy-2);
+  --boton-texto: var(--blanco);    /* 16.45; hover 11.52 */
+  --foco: var(--navy);
+}
+[data-superficie='papel'] {
+  --fondo: var(--papel);
+  --texto: var(--navy);            /* 14.61 */
+  --texto-2: #5A597B;              /*  5.92 */
+  --acento: var(--verde);          /* 10.67 */
+  --linea: #CFCED8;                /*  1.38 */
+  --borde: #706F8C;                /*  4.30 */
+  --boton-fondo: var(--navy);
+  --boton-fondo-hover: var(--navy-2);
+  --boton-texto: var(--blanco);
+  --foco: var(--navy);
+}
+[data-superficie='gris'] {
+  --fondo: var(--gris);
+  --texto: var(--navy);            /* 12.15 */
+  --texto-2: #4C4C70;              /*  6.02 */
+  --acento: var(--verde);          /*  8.87 */
+  --linea: #BFBEC7;                /*  1.36 */
+  --borde: #686784;                /*  4.02 */
+  --boton-fondo: var(--navy);
+  --boton-fondo-hover: var(--navy-2);
+  --boton-texto: var(--blanco);
+  --foco: var(--navy);
+}
+[data-superficie='navy'] {
+  --fondo: var(--navy);
+  --texto: var(--blanco);          /* 16.45 */
+  --texto-2: #B3B2BE;              /*  7.86 */
+  --acento: var(--naranja);        /*  4.54: símbolos, líneas y texto de 24 px o más */
+  --linea: #414066;                /*  1.68 */
+  --borde: #7C7B94;                /*  4.01 */
+  --boton-fondo: var(--papel);
+  --boton-fondo-hover: var(--blanco);
+  --boton-texto: var(--navy);      /* 14.61 */
+  --foco: var(--papel);
+}
+[data-superficie='verde'] {
+  --fondo: var(--verde);
+  --texto: var(--blanco);          /* 12.01 */
+  --texto-2: #B0BAB5;              /*  6.03 */
+  --acento: var(--salvia);         /*  7.37: el naranja aquí da 3.31 y el manual lo prohíbe (p.28) */
+  --linea: #355F48;                /*  1.65 */
+  --borde: #748E80;                /*  3.39 */
+  --boton-fondo: var(--papel);
+  --boton-fondo-hover: var(--blanco);
+  --boton-texto: var(--verde);     /* 10.67 */
+  --foco: var(--papel);
+}
+[data-superficie] {
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+
+/* ---------- Menos movimiento ----------
+   Los tokens apagan duración y viaje. Las secuencias en canvas y los videos deben, además,
+   mostrar su cuadro fijo: eso se resuelve en JavaScript, no aquí. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-1: .01ms;
+    --d-2: .01ms;
+    --d-3: .01ms;
+    --d-4: .01ms;
+    --d-5: .01ms;
+    --viaje: 0px;
+    --escalon: 0ms;
+  }
+}
+
+/* ---------- Puente con los nombres del sitio actual ----------
+   Solo para reutilizar piezas ya hechas (pastilla de sellos). Bórrelo cuando no quede ninguna. */
+:root {
+  --color-primary: var(--navy);
+  --color-accent: var(--verde);
+  --color-warm: var(--naranja);
+  --color-neutral: var(--gris);
+  --color-white: var(--blanco);
+  --radius-card: var(--r-3);
+}

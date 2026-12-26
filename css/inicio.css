@@ -1,0 +1,453 @@
+/* EVSA · solo la portada. Sale de la versión D aprobada (rediseno/09-prototipos/D-producto-a-empaque) */
+/* ---------- 1. Portada ----------
+   Sin JavaScript o con menos movimiento los tres textos van uno tras otro. Con movimiento comparten lugar y el scroll los releva. */
+:root { --cabeza: 73px; } /* alto del encabezado con su línea */
+@media (max-width: 768px) { :root { --cabeza: 61px; } }
+.portada { position: relative; overflow-x: clip; }
+.escena { position: relative; }
+.actos { position: relative; z-index: 3; pointer-events: none; }
+.acto a, .acto button { pointer-events: auto; }
+.acto { padding-block: clamp(2rem, 6vh, 5rem); }
+.acto h1 { font-size: calc(var(--t-display) * .84); line-height: 1.06; }
+.acto h2 { font-size: calc(var(--t-display) * .92); line-height: 1.06; letter-spacing: var(--tr-display); }
+.acto .l { display: block; }
+.copia { width: min(37%, 37rem); }
+.copia h1 { margin-bottom: 1.5rem; }
+.copia h2 { margin-bottom: 1.25rem; }
+.copia .acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.prisa { margin-top: clamp(2rem, 5vh, 3.5rem); font: 400 var(--t-chico)/1.45 var(--fuente-titulo); }
+.prisa p { color: var(--texto-2); margin-bottom: .5rem; }
+.prisa ul { display: flex; flex-wrap: wrap; gap: .25rem 1.375rem; }
+.prisa a { display: inline-flex; align-items: center; min-height: 34px; font-weight: 700; color: var(--acento); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; text-align: left; }
+.prisa a:hover { text-decoration-thickness: 2px; }
+/* En iPad y laptop chica la columna es angosta: con esto los dos botones caben en un renglón, en los dos idiomas. De 1280 en adelante crecen las preguntas rápidas y los nombres de los empaques, sin un renglón de más */
+@media (min-width: 769px) and (max-width: 1359px) { .copia .acciones .boton { padding-inline: .95em; } }
+@media (min-width: 1280px) { .prisa a { font-size: 1.0625rem; } .portada .nombre { min-height: 40px; font-size: var(--boton2-letra); } }
+
+/* La palabra que cambia va en una pastilla naranja, como en el sitio actual */
+.cambia { display: grid; width: fit-content; justify-items: start; margin-top: .14em; padding: .03em .26em .1em; border-radius: .2em; background: var(--naranja); color: #fff; overflow: hidden; white-space: nowrap; }
+.cambia span { grid-area: 1 / 1; }
+.cambia span:not(.va) { visibility: hidden; }
+/* La caja mide lo mismo que en las versiones B y C; el dibujo se sale de ella para que los empaques entren desde el borde de la pantalla */
+.familia { --alto: min(98%, 52vw, 62rem); position: absolute; z-index: 2; right: max(-1vw, calc((100vw - var(--ancho-escenario)) / 2 - 3vw)); bottom: calc(3.5vh + 2.5vw); height: var(--alto); aspect-ratio: 1392 / 1200; pointer-events: none; }
+.familia canvas, .familia img { position: absolute; left: -8.8%; bottom: 0; width: 117.6%; height: auto; max-width: none; aspect-ratio: 1637 / 1382; }
+.lista .familia img { visibility: hidden; }
+.familia .al-final { display: none; }
+
+/* Nombres de cada empaque: aparecen cuando ya cerró todo y llevan a su máquina */
+.nombre { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: inline-flex; align-items: center; min-height: 36px; padding: 0 .875rem; border-radius: 10px; background: var(--navy); color: #fff; font: 700 var(--t-chico)/1 var(--fuente-titulo); text-decoration: none; white-space: nowrap; }
+.nombre::before { content: ""; position: absolute; inset: -5px; }
+.nombre:hover { background: var(--boton-fondo-hover, #2b2a63); text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .nombre { opacity: 0; visibility: hidden; transform: translate(-50%, calc(-50% + 10px)); transition: opacity var(--d-2) var(--c-entrada), transform var(--d-2) var(--c-entrada), visibility 0s var(--d-2); }
+  .js .portada { min-height: calc(2.85 * (100svh - var(--cabeza))); background: var(--papel); }
+  .js .escena { position: sticky; top: var(--cabeza); height: calc(100svh - var(--cabeza)); }
+  .js .actos { display: grid; height: 100%; align-items: center; }
+  .js .acto { grid-area: 1 / 1; padding: 0; transition: visibility 0s .3s; visibility: hidden; }
+  .js .acto > *, .js .acto .l { transition: opacity .2s linear, transform .3s cubic-bezier(.5, 0, .9, .5); }
+  .js .acto.va { visibility: visible; transition-delay: 0s; }
+  .js .acto.va > *, .js .acto.va .l { transition: opacity .4s .2s linear, transform .8s .2s var(--c-entrada); }
+  .js .acto.va > * + *, .js .acto.va .l + .l { transition-delay: .27s; }
+  /* el primero se va hacia arriba; el segundo llega desde abajo; el tercero se cierra desde los lados */
+  .js .acto.paso > * { opacity: 0; transform: translateY(-14vh); }
+  .js .acto--1.viene .l, .js .acto--1.viene .entrada { opacity: 0; transform: translateY(36vh); }
+  .js .acto--2.viene .l:first-child { opacity: 0; transform: translateX(-26vw); }
+  .js .acto--2.viene .l:last-child { opacity: 0; transform: translateX(12vw); }
+  .js .acto--2.viene .entrada { opacity: 0; transform: translateY(5vh); }
+  .js .cambia { transition: width .45s var(--c-entrada); }
+  .js .cambia span { visibility: visible; transform: translateY(125%); transition: none; }
+  .js .cambia span.va { transform: none; transition: transform .6s var(--c-entrada); }
+  .js .cambia span.fue { transform: translateY(-125%); transition: transform .6s var(--c-entrada); }
+  /* al entrar los productos descansan un poco más arriba; al llegar los empaques bajan a su lugar */
+  .js .familia { transform: translateY(calc((1 - var(--c, 0)) * -5%)); }
+  .js .cerrada .nombre { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, -50%); transition-delay: calc(var(--n) * 45ms); }
+}
+
+/* Alcance: las cuatro etapas, cada una se puede ver */
+.alcance > .caja { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 5rem); align-items: center; }
+.alcance { overflow-x: clip; padding-block: clamp(3.5rem, 5vw, 4.75rem); }
+.alcance h2 { margin-bottom: 1rem; }
+.etapas { margin-top: clamp(1.25rem, 2vw, 2.25rem); }
+.etapas { border-bottom: 1px solid var(--linea); }
+.etapas li { border-top: 1px solid var(--linea); }
+.etapa { width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left; font: 700 var(--t-3)/1.2 var(--fuente-titulo); color: var(--texto-2); transition: color var(--d-1); }
+.etapa:hover, .etapa[aria-expanded='true'] { color: var(--texto); }
+.etapa svg { width: 20px; height: 20px; flex: none; transition: transform var(--d-2) var(--c-entrada); }
+.etapa[aria-expanded='true'] svg { transform: rotate(45deg); }
+.etapa__mas > p { max-width: 46ch; padding-bottom: 1.125rem; color: var(--texto-2); }
+/* Con JavaScript hay una abierta a la vez. Su texto va bajo el botón y las de abajo se recorren lo que mide el más largo (--mas, lo pone inicio.js):
+   el panel no cambia de alto y solo se mueven transform y opacity */
+.js .etapas { padding-bottom: var(--mas, 6rem); }
+.js .etapas li { position: relative; margin-bottom: calc(-1 * var(--mas, 6rem)); padding-bottom: var(--mas, 6rem); pointer-events: none; transition: transform .42s var(--c-entrada); }
+.js .etapas li.baja { transform: translateY(var(--mas, 6rem)); }
+.js .etapa { pointer-events: auto; }
+.js .etapa__mas { position: absolute; left: 0; right: 0; visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity 90ms, transform 0s 90ms, visibility 0s 90ms; }
+.js .etapa[aria-expanded='true'] ~ .etapa__mas { visibility: visible; opacity: 1; transform: none; transition: opacity .28s .13s, transform .36s .13s var(--c-entrada); }
+/* Sin JavaScript no se abren: se muestran las cuatro */
+html:not(.js) .etapa { color: var(--texto); }
+html:not(.js) .etapa svg { display: none; }
+.resumen { margin: 1.5rem 0 1.25rem; font: 700 var(--t-cuerpo)/1.45 var(--fuente-titulo); }
+.alcance__vista { position: relative; aspect-ratio: 1.12; }
+.alcance__vista img, .alcance__vista canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity var(--d-2); }
+.alcance__vista.lista img { visibility: hidden; }
+
+/* Blíster: solo la pieza, para quien empaca en su línea */
+.suelto { overflow-x: clip; padding-block: var(--e-seccion); }
+.suelto > .caja { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 3vw, 4rem); align-items: center; }
+.suelto h2 { margin-bottom: 1.25rem; }
+.suelto dl { margin: 2rem 0; }
+.suelto dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .25rem 1rem; padding: .75rem 0; border-top: 1px solid var(--linea); }
+.suelto dl > div:last-child { border-bottom: 1px solid var(--linea); }
+.suelto dt { font: 400 var(--t-chico)/1.4 var(--fuente-titulo); color: var(--texto-2); }
+.suelto dd { grid-column: 2; margin: 0; font: 700 var(--t-chico)/1.4 var(--fuente-titulo); }
+.suelto .acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+.suelto__vista { position: relative; padding-bottom: clamp(2.5rem, 6.5vw, 7rem); }
+.lamina { position: relative; aspect-ratio: 1.25; margin: -4% -9% 0 -6%; }
+.lamina canvas, .lamina img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lamina.lista img { visibility: hidden; }
+.suelto .clip { position: absolute; right: 0; bottom: 0; width: 44%; aspect-ratio: 16 / 10; outline: 8px solid var(--navy); }
+.suelto .clip__pausa { background: #fff; color: var(--navy); }
+
+/* Etapas y lámina llenan la pantalla y se quedan fijas mientras corre su animación (js/candado.js, que maneja su alto).
+   Todo cabe entre el encabezado y la orilla: el dibujo toma el lugar que dejan los textos y los espacios se miden con el alto de la pantalla */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .alcance, .js .suelto { padding-block: 0; scroll-margin-top: calc(var(--ancla) - 15px); }
+  .js .alcance > .caja, .js .suelto > .caja { position: sticky; top: var(--cabeza); min-height: calc(100svh - var(--cabeza)); padding-block: clamp(1rem, 3.4vh, 3.5rem); }
+  .js .alcance__vista, .js .suelto__vista { align-self: stretch; aspect-ratio: auto; min-height: 150px; padding: 0; }
+  .js .alcance__vista img, .js .alcance__vista canvas, .js .lamina img, .js .lamina canvas { object-fit: contain; }
+  .js .alcance h2, .js .suelto h2 { font-size: min(var(--t-1), 5.9vh); margin-bottom: clamp(.5rem, 1.8vh, 1.25rem); }
+  .js .alcance .etapas { margin-top: clamp(.625rem, 2.2vh, 2.25rem); }
+  .js .etapa { min-height: clamp(44px, 6.6vh, 60px); }
+  .js .alcance .resumen { margin: clamp(.625rem, 2vh, 1.5rem) 0 clamp(.625rem, 1.8vh, 1.25rem); }
+  .js .suelto dl { margin: clamp(.875rem, 3vh, 2rem) 0; }
+  .js .suelto dl > div { padding-block: clamp(.3rem, 1.1vh, .75rem); }
+  .js .lamina { position: absolute; inset: 0 -4% 0 -5%; margin: 0; aspect-ratio: auto; }
+  /* El video de la máquina llega cuando la lámina ya está cortada */
+  .js .suelto .clip { width: min(36%, 30vh); opacity: 0; visibility: hidden; transition: opacity .5s linear, visibility 0s .5s; }
+  .js .suelto.formada .clip { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 768px), screen and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
+  .js .alcance > .caja, .js .suelto > .caja { grid-template-columns: minmax(0, 1fr); gap: clamp(.5rem, 1.5vh, 1.25rem); }
+  .js .alcance > .caja { grid-template-rows: auto minmax(0, 1fr) auto auto auto; }
+  .js .suelto > .caja { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+  .js .alcance__panel, .js .suelto__texto { display: contents; }
+  .js .alcance h2, .js .suelto h2 { font-size: var(--t-1); }
+  .js .alcance__vista { order: 1; margin: 0; pointer-events: none; }
+  .js .alcance .etapas { order: 2; margin: 0; } .js .alcance .resumen { order: 3; margin: 0; } .js .alcance__panel > .boton { order: 4; justify-self: start; }
+  .js .suelto .clip { display: none; } /* aquí no hay lugar: el botón "Ver cómo lo hacemos" lleva a la página de blíster, donde está */
+  .js .suelto h2 { margin: 0; } .js .suelto__vista { order: 1; } .js .suelto dl { order: 2; margin: 0; } .js .suelto .acciones { order: 3; }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) {
+  .js .suelto h2 { font-size: 1.75rem; }
+  .js .suelto dl > div { display: flex; gap: 0 .25rem; padding-block: .375rem; } .js .suelto dt { flex: 0 0 5rem; } .js .suelto dd + dd::before { content: "· "; }
+  .js .suelto .acciones { gap: .5rem; } .js .suelto .boton { flex: 1 1 auto; padding-inline: .5rem; }
+  .js .alcance__panel > .boton { justify-self: stretch; }
+}
+/* Pantallas bajas: el lugar es para el dibujo, y ocupa también el margen vacío de la imagen */
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 740px) { .js .alcance__vista img, .js .alcance__vista canvas { transform: scale(1.18); transform-origin: 50% 96%; } }
+@media (min-width: 1280px) { .js .acto--1 p { max-width: 19em; } } /* el blíster llega por la izquierda: así no pasa sobre el texto */
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 740px), screen and (prefers-reduced-motion: no-preference) and (max-height: 640px) { .js .alcance .entrada { display: none; } }
+@media screen and (prefers-reduced-motion: no-preference) and (max-height: 760px) { .js .suelto .clip { display: none; } }
+/* En teléfonos bajos se queda lo principal, para que la pantalla quepa y se detenga */
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 655px) { .js .alcance .resumen, .js .suelto dl { display: none; } }
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 580px) { .js .suelto .boton--2 { display: none; } .js .alcance > .caja, .js .suelto > .caja { padding-block: .5rem; } }
+/* En laptop el dibujo y el video guardan el mismo aire que las demás secciones; el texto, que va centrado, puede acercarse más si la ventana es muy baja */
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (min-aspect-ratio: 1/1) { .js .alcance > .caja, .js .suelto > .caja { padding-block: 1.5rem; } .js .alcance__vista, .js .suelto__vista { margin-block: calc(var(--aire) - 1.5rem); } }
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (max-height: 700px) { .js .etapa__mas > p { padding-bottom: .625rem; } .js .alcance .resumen { margin-block: .5rem; } }
+/* Con lugar para el video, la lámina sube un poco y no se enciman. En iPad acostado el texto pide media pantalla */
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (min-height: 761px) and (min-aspect-ratio: 1/1) { .js .lamina { top: -5%; bottom: 14%; } }
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (max-width: 1180px) and (min-aspect-ratio: 1/1) { .js .alcance > .caja { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; } }
+/* En celular y iPad parado las cuatro etapas van en un renglón, como las tecnologías, y el texto de la elegida abajo: así el dibujo tiene lugar */
+@media (max-width: 768px), (max-aspect-ratio: 1/1) {
+  .js .etapas { position: relative; display: flex; gap: 6px; border: 0; padding-bottom: calc(var(--mas, 6rem) + .625rem); }
+  .js .etapas li, .js .etapas li.baja { position: static; flex: 1 1 auto; margin: 0; padding: 0; border: 0; transform: none; transition: none; } /* sin transición: al girar el teléfono se miden los textos y deben tener ya su ancho */
+  .js .etapa { min-height: 44px; justify-content: center; border: 1px solid var(--borde); border-radius: 11px; font-size: var(--t-chico); transition: background-color var(--d-2), color var(--d-2); }
+  .js .etapa[aria-expanded='true'] { background: var(--papel); border-color: var(--papel); color: var(--navy); }
+  .js .etapa svg { display: none; }
+  .js .etapa__mas { top: calc(44px + .625rem); } .js .etapa__mas > p { max-width: none; padding: 0; }
+}
+
+.respuestas dd .respuestas__fin { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: .875rem; }
+
+/* ---------- Clientes ---------- */
+.clientes { padding-block: clamp(2.5rem, 4vw, 4rem); }
+.clientes h2 { font-size: var(--t-3); margin-bottom: .5rem; }
+.clientes h2 + p { max-width: none; margin-bottom: clamp(1.75rem, 2.4vw, 2.5rem); color: var(--texto-2); }
+/* Dos filas de seis; en celular, cuatro de tres. El orden junta en cada columna logos de ancho parecido, así las orillas quedan parejas con seis y con tres.
+   --h compensa el peso de cada logo; --e es la escala de todos */
+.clientes ul { --e: clamp(1px, .06vw + .555px, 1.72px); display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; align-items: center; gap: clamp(1.5rem, 2.6vw, 2.75rem) .75rem; }
+.clientes img { width: auto; max-width: none; height: calc(var(--h) * var(--e)); }
+@media (max-width: 900px) { .clientes ul { --e: min(.17vw, 1.4px); grid-template-columns: repeat(4, auto); } }
+@media (max-width: 600px) { .clientes ul { --e: .245vw; grid-template-columns: repeat(3, auto); gap: 1.625rem .5rem; } }
+
+/* ---------- 2. Siete maneras ---------- */
+.maneras__cuerpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 6rem); margin-top: clamp(2rem, 3.4vw, 3.5rem); align-items: start; }
+.maneras { padding-top: clamp(2rem, 4vw, 4rem); }
+.maneras h2 + p { margin-top: 1rem; }
+.lista-tec button { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 64px; padding: .75rem 0; border-top: 1px solid var(--linea); text-align: left; color: var(--texto-2); transition: color var(--d-1); }
+.lista-tec li:last-child button { border-bottom: 1px solid var(--linea); }
+.lista-tec b { font: 700 var(--t-2)/1.15 var(--fuente-titulo); letter-spacing: var(--tr-titulo); }
+.lista-tec span { font: 400 var(--t-chico)/1.3 var(--fuente-titulo); text-align: right; }
+.lista-tec button:hover, .lista-tec button[aria-selected='true'] { color: var(--navy); }
+.lista-tec button[aria-selected='true'] b { color: var(--verde); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .22em; }
+/* Cambio automático cada 5 segundos: la raya de la elegida se llena y, al terminar, js/inicio.js pasa a la siguiente */
+.lista-tec button { position: relative; }
+.lista-tec.sola button[aria-selected='true']::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--verde); transform: scaleX(0); transform-origin: 0 50%; animation: turno 5s linear forwards; }
+.lista-tec.sola.detenida button[aria-selected='true']::after { animation-play-state: paused; }
+@keyframes turno { to { transform: scaleX(1); } }
+.bolsa { margin-top: 1.25rem; }
+.mesa__vista { position: relative; padding: 0 0 clamp(3rem, 6vw, 6rem) 0; }
+.mesa .clip, .suelto .clip { max-height: none; }
+.mesa .clip { aspect-ratio: 16 / 9; width: calc(100% - clamp(0px, 3vw, 3rem)); }
+.mesa .clip__pausa { right: auto; left: 12px; }
+.pieza { position: absolute; right: 0; bottom: 0; width: 37%; overflow: hidden; aspect-ratio: 5 / 6; border-radius: var(--r-3); background: var(--papel); box-shadow: 0 0 0 8px var(--blanco); }
+.pieza img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; }
+.pieza canvas { position: absolute; top: 0; height: 91%; left: 50%; width: auto; max-width: none; transform: translateX(-50%); cursor: grab; touch-action: pan-y; }
+.pieza__pista i { font-style: normal; }
+.pieza canvas:active { cursor: grabbing; }
+.pieza__pista { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font: 400 var(--t-nota)/1.2 var(--fuente-titulo); color: var(--texto-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .mesa.releva .clip video, .mesa.releva .pieza > * { opacity: 0; }
+  .mesa .clip video, .mesa .pieza > * { transition: opacity var(--d-2) var(--c-entrada); }
+}
+
+/* Con la lista al lado, la sección llena la pantalla y no más: el video y la muestra toman el alto que dejan los textos, y los renglones se reparten.
+   Así se ven juntos la lista, el video, la muestra y su texto. En ventanas muy altas deja de crecer */
+@media (min-width: 901px) {
+  .js .maneras { display: grid; min-height: min(100svh - var(--cabeza), max(58vw, 44rem), 66rem); padding-block: var(--aire); }
+  .js .maneras > .caja { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+  .js .maneras h2 { font-size: min(var(--t-1), 6.4vh); }
+  .js .maneras h2 + p { margin-top: clamp(.375rem, 1.2vh, 1rem); }
+  .js .maneras__cuerpo { grid-template-rows: minmax(0, 1fr); align-items: stretch; margin-top: clamp(1rem, 3.4vh, 3rem); }
+  .js .maneras__cuerpo > div:first-child { display: flex; flex-direction: column; }
+  .js .lista-tec { flex: 1 1 auto; display: grid; grid-auto-rows: minmax(44px, 1fr); max-height: 36rem; }
+  .js .lista-tec button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; height: 100%; min-height: 44px; padding-block: .25rem; }
+  .js .lista-tec b { font-size: min(var(--t-2), 4.5vh); }
+  .js .bolsa { margin-top: clamp(.5rem, 1.6vh, 1.25rem); }
+  .js .mesa { grid-template-rows: minmax(14rem, 1fr) auto; align-content: stretch; }
+  /* El video va en 16:9 mientras la muestra alcance a taparle la esquina; si no, se ensancha lo que falte */
+  .js .mesa__vista { --baja: clamp(1.5rem, 6.5vh, 6rem); container-type: size; padding: 0; }
+  .js .mesa .clip { position: absolute; left: 0; top: 0; bottom: var(--baja); width: max((100cqh - var(--baja)) * 16 / 9, 100cqw - 66.7cqh + 2.5rem); max-width: calc(100% - clamp(0px, 3vw, 3rem)); aspect-ratio: auto; }
+  .js .pieza { width: auto; height: 80%; }
+  .js .pieza__pista { padding-inline: .5rem; text-wrap: balance; }
+  .js .tec { margin-top: clamp(.75rem, 2.6vh, 1.5rem); }
+}
+/* Ventanas muy bajas: el video y la muestra van lado a lado, los dos a todo el alto */
+@media (min-width: 1200px) and (max-height: 700px) {
+  .js .mesa .clip { bottom: 0; width: calc(100cqw - 83.4cqh - 1rem); }
+  .js .pieza { height: 100%; }
+}
+@media (min-width: 901px) and (max-height: 760px) { .js .pieza canvas { height: 84%; } } /* aquí la indicación puede pedir dos renglones */
+
+/* ---------- 4. De andén a andén ----------
+   El scroll es el dron: las cenitales van una bajo otra y la ruta es una línea recta. El marcador se queda fijo con
+   position: sticky, así que no hay JavaScript moviendo nada. */
+.recorrido__inicio { display: grid; gap: 1rem; margin-bottom: clamp(3rem, min(5vw, 8vh), 6rem); max-width: 60rem; }
+.tira { --alto: 100%; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 6rem); }
+.parada { grid-column: 1; }
+.par { grid-column: 2; }
+.fila1 { grid-row: 1; } .fila2 { grid-row: 2; } .fila3 { grid-row: 3; } .fila4 { grid-row: 4; }
+.parada__texto { position: sticky; top: calc(73px + 12vh); padding-bottom: 8vh; display: grid; gap: 1rem; justify-items: start; }
+.parada__etapa { display: flex; align-items: center; gap: .75rem; font: 700 var(--t-3)/1.2 var(--fuente-titulo); }
+.parada__num { display: grid; place-items: center; width: 40px; height: 40px; border: 5px solid var(--naranja); border-radius: 10px; font-size: 1.0625rem; line-height: 1; }
+.parada .entrada { max-width: 30rem; }
+.parada .boton { margin-top: .5rem; }
+.dato { display: grid; gap: .25rem; }
+.dato b { font: 700 var(--t-dato)/1 var(--fuente-titulo); letter-spacing: var(--tr-display); }
+.dato span { font: 400 var(--t-chico)/1.4 var(--fuente-titulo); color: var(--texto-2); max-width: 22rem; }
+.vista { grid-column: 2; position: relative; overflow: hidden; background: #0f0f2c; }
+.vista > img, .vista > video { width: 100%; height: 100%; object-fit: cover; }
+.vista--arte { aspect-ratio: 1000 / 700; background: var(--papel); border-radius: var(--r-3); margin-bottom: clamp(3rem, 8vw, 8rem); overflow: visible; display: grid; place-items: center; padding: 7% 8% 9%; }
+.arte__marco { position: relative; width: 100%; }
+.arte__marco img { width: 100%; height: auto; }
+.arte__marco::before, .arte__marco::after { content: ""; position: absolute; pointer-events: none; }
+.arte__marco::before { inset: -14px; border: 1px dashed #767591; }
+.vista--entrada, .vista--pasillo, .vista--salida { aspect-ratio: 4 / 3; }
+.vista--entrada { border-radius: var(--r-3) var(--r-3) 0 0; }
+.vista--linea { aspect-ratio: 1067 / 1600; }
+.vista--salida { border-radius: 0 0 var(--r-3) var(--r-3); }
+.vista--pasillo video { object-position: 47.5% 50%; }
+.muro { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--navy); }
+.ruta { grid-column: 2; grid-row: 2 / 5; position: relative; z-index: 2; pointer-events: none; margin: 25.5% 0 26% 54%; width: 0; }
+.ruta__linea { position: absolute; left: -2px; top: 0; bottom: 0; width: 4px; background: #fff; box-shadow: 0 0 0 1.5px rgb(26 25 72 / .85); border-radius: 2px; }
+.marca { position: sticky; top: calc(50vh - 26px); width: max-content; height: 52px; display: flex; align-items: center; transform: translateX(-26px); }
+.marca__caja { width: 52px; height: 52px; border-radius: 13px; background: #fff; border: 6px solid var(--navy); display: grid; place-items: center; color: var(--navy); }
+.marca__caja svg { width: 24px; height: 24px; }
+.marca__estado { margin-left: 8px; min-height: 40px; display: flex; align-items: center; padding: 0 .875rem; border-radius: 10px; background: var(--navy); color: #fff; font: 700 var(--t-chico)/1 var(--fuente-titulo); }
+
+/* ---------- 3. Proyectos ---------- */
+.proyectos h2 + p { margin-top: 1rem; }
+.casos { margin-top: clamp(2rem, 3.4vw, 3.5rem); border-bottom: 1px solid var(--linea); }
+.caso { border-top: 1px solid var(--linea); }
+.caso summary { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr) 24px; gap: 1rem 2rem; align-items: center; min-height: 88px; padding-block: 1rem; cursor: pointer; list-style: none; }
+.caso summary::-webkit-details-marker { display: none; }
+.caso__sector { font: 700 var(--t-3)/1.2 var(--fuente-titulo); letter-spacing: -.01em; }
+.caso__cifra { font: 700 var(--t-3)/1.25 var(--fuente-titulo); color: var(--acento); letter-spacing: -.01em; }
+.caso__logos { display: flex; gap: 1rem; justify-content: flex-end; }
+.caso__logos img { height: 36px; width: auto; max-width: 130px; object-fit: contain; mix-blend-mode: multiply; }
+.caso__mas { width: 20px; height: 20px; transition: transform var(--d-2) var(--c-entrada); }
+.caso[open] .caso__mas { transform: rotate(45deg); }
+.caso__cuerpo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem; padding: .5rem 0 2.5rem; align-items: start; }
+.caso__cuerpo > div { display: grid; gap: 1.25rem; justify-items: start; }
+.caso__cuerpo figure { display: grid; gap: .625rem; }
+.caso__cuerpo figure img { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--r-3); }
+.caso--sin .caso__cuerpo { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.caso--sin .caso__cuerpo > div { grid-column: 2; }
+
+/* ---------- Textos de cada tecnología: todos están en la página; con JavaScript se ve el elegido ---------- */
+.tec { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; margin-top: 1.5rem; }
+.tec h3 { grid-column: 1 / -1; font-size: var(--t-3); }
+.tec p + p { color: var(--texto-2); margin-top: .375rem; }
+.js .tec h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* las siete comparten renglón: al cambiar de una a otra no se mueve lo de abajo */
+.js .mesa { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; } .js .tec { grid-area: 2 / 1; align-content: start; align-items: start; }
+.js .tec:not(.va) { visibility: hidden; }
+html:not(.js) .lista-tec, html:not(.js) .mesa__vista { display: none; }
+.recorrido__fin .nota { margin-top: .375rem; }
+.recorrido__fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem; }
+.pastilla .enlace { color: var(--verde); }
+@media (prefers-reduced-motion: no-preference) { .mesa.releva .tec > * { opacity: 0; } .tec > * { transition: opacity var(--d-2) var(--c-entrada); } }
+
+/* ---------- Tableta y celular ---------- */
+@media (max-width: 900px) {
+  .maneras__cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .lista-tec { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .lista-tec button, .lista-tec li:last-child button { width: auto; min-height: 44px; padding: 0 1rem; align-items: center; border: 1px solid var(--borde); border-radius: 11px; }
+  .lista-tec b { font-size: var(--t-chico); letter-spacing: 0; }
+  .lista-tec span { display: none; }
+  .lista-tec button[aria-selected='true'] { background: var(--navy); border-color: var(--navy); }
+  .lista-tec button[aria-selected='true'] b { color: #fff; text-decoration: none; }
+  .lista-tec.sola button[aria-selected='true'] { overflow: hidden; }
+  .lista-tec.sola button[aria-selected='true']::after { bottom: 0; height: 3px; background: var(--naranja); }
+  .mesa .clip { width: 100%; }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .js .actos { align-items: start; padding-top: 1.75rem; }
+  /* ya sin botones arriba, los empaques suben a acompañar el mensaje */
+  .js .familia { transform: translateY(calc(var(--c, 0) * -9svh)); }
+}
+
+@media (min-width: 769px) and (max-aspect-ratio: 1/1) {
+  .copia { width: min(100%, 38rem); }
+  .familia { --alto: auto; width: min(100vw, 64svh); right: 0; bottom: 4vh; height: auto; }
+}
+@media (min-width: 769px) and (max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) { .js .actos { align-items: start; padding-top: 6svh; } .js .familia { transform: translateY(calc(var(--c, 0) * -9svh)); } }
+/* ---------- Aire según el alto de la ventana ----------
+   Entre el encabezado y lo que se lee, y entre eso y la orilla de abajo, queda --aire (tokens.css). Por un ancla se llega con la sección justo bajo el encabezado */
+main > section[id] { scroll-margin-top: var(--cabeza); }
+@media (min-width: 769px) and (min-height: 501px) and (min-aspect-ratio: 1/1) { .acto h1 { font-size: min(calc(var(--t-display) * .84), 7.6vh); } }
+@media (min-width: 1200px) and (min-height: 501px) and (max-height: 900px) { .copia h1 { width: 42vw; } } /* un renglón menos: el título puede salirse de su columna, los productos quedan más abajo */
+@media (min-width: 901px) and (max-height: 900px) { #confianza { display: grid; align-content: center; min-height: calc(100svh - var(--cabeza)); padding-block: 1.5rem; } }
+@media (min-width: 901px) and (max-height: 900px) {
+  .proyectos h2 + p { max-width: none; }
+  .casos { margin-top: clamp(1.25rem, 3.4vh, 3.5rem); }
+  .caso summary { min-height: 72px; padding-block: .75rem; }
+  .caso__cuerpo { padding-bottom: 1.5rem; }
+}
+/* La foto del caso mide lo que deja la ventana: al llegar se ve el primer caso completo, con su pie */
+@media (min-width: 901px) and (max-height: 1080px) { .caso:not(.caso--sin) .caso__cuerpo { grid-template-columns: minmax(0, 1fr) min(66%, 140vh - 25rem); } }
+/* Pantallas bajas (iPad acostado, laptop chica): se aprietan los espacios para que las respuestas rápidas quepan completas */
+@media (max-height: 820px) and (min-width: 769px) { .copia h1 { margin-bottom: 1.125rem; } .copia .acciones { gap: .5rem; margin-top: 1.375rem; } .prisa { margin-top: 1.375rem; } .prisa p { margin-bottom: .25rem; } }
+@media (max-height: 720px) and (min-width: 1200px) { .prisa ul { width: 42vw; } .prisa li:nth-child(n+5) { display: none; } }
+@media (max-height: 640px) and (min-width: 769px), (max-height: 720px) and (min-width: 769px) and (max-width: 1199px), (max-height: 790px) and (min-width: 769px) and (max-width: 1100px) { .prisa p, .prisa li:nth-child(n+3) { display: none; } }
+/* Teléfono acostado: mensaje y botones junto a los productos, sin párrafo */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .prisa, .js .nombre, .acto--0 .entrada, .acto--2 .solo-ancho { display: none; }
+  .copia { width: 47%; }
+  .acto h1, .acto h2 { font-size: 1.625rem; } .copia h1, .copia h2 { margin-bottom: .625rem; }
+  .copia .acciones { margin-top: .875rem; }
+}
+@media (max-width: 768px) {
+  .copia { width: 100%; }
+  .copia h1 { margin-bottom: .875rem; }
+  .copia .acciones { margin-top: 1.25rem; }
+  .prisa { display: none; }
+  .acto h1, .acto h2 { font-size: 2.375rem; }
+  .familia { --alto: auto; width: min(102vw, 50svh); right: -1vw; bottom: 3vh; height: auto; }
+  .js .nombre { display: none; }
+  .alcance > .caja { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .alcance__panel { display: contents; }
+  .alcance__vista { order: 1; margin: -2.25rem calc(-.5 * var(--e-margen)) 0; pointer-events: none; }
+  .alcance__panel > .etapas { order: 2; margin-top: 0; } .alcance__panel > .resumen { order: 3; margin: .5rem 0; } .alcance__panel > .boton { order: 4; }
+  .alcance h2 { margin-bottom: .75rem; }
+  html:not(.js) .suelto > .caja { grid-template-columns: minmax(0, 1fr); }
+  html:not(.js) .suelto__vista { padding-bottom: 27vw; }
+  html:not(.js) .suelto .clip { width: 62%; }
+  .pieza { width: 33%; }
+  .mesa__vista { padding-bottom: 5.5rem; }
+  .tec { grid-template-columns: minmax(0, 1fr); }
+  /* La tira va a todo el ancho. Los textos son bloques sólidos y la ruta pasa por debajo de ellos */
+  .tira { width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .tira > * { grid-column: 1; }
+  .tira > .parada--1 { grid-row: 1; } .tira > .vista--arte { grid-row: 2; } .tira > .parada--2 { grid-row: 3; } .tira > .par { grid-row: 4; }
+  .tira > .parada--3 { grid-row: 5; } .tira > .vista--linea { grid-row: 6; } .tira > .parada--4 { grid-row: 7; } .tira > .vista--salida { grid-row: 8; }
+  .parada { position: relative; z-index: 3; background: var(--navy); }
+  .parada__texto { position: static; padding: 2.5rem var(--e-margen) 2rem; }
+  .parada--1 .parada__texto { padding-top: 0; }
+  .vista { border-radius: 0; }
+  .vista--arte { margin: .5rem calc(var(--e-margen) + 6px) 1.5rem; border-radius: var(--r-3); }
+  .vista--entrada, .vista--salida, .vista--pasillo { aspect-ratio: 1; }
+  .vista--linea .muro, .vista--salida .muro { display: none; }
+  .tira > .ruta { grid-row: 4 / 9; margin: 34% 0 35% 54%; }
+  .marca { flex-direction: row-reverse; transform: translateX(calc(-100% + 26px)); }
+  .marca__estado { margin: 0 8px 0 0; }
+  .caso summary { grid-template-columns: minmax(0, 1fr) 24px; gap: .375rem 1rem; }
+  .caso__sector { grid-column: 1; }
+  .caso__cifra { grid-column: 1; grid-row: 2; }
+  .caso__logos { grid-column: 1; grid-row: 3; justify-content: flex-start; margin-top: .25rem; }
+  .caso__logos img { height: 28px; }
+  .caso__mas { grid-column: 2; grid-row: 1; }
+  .caso__cuerpo, .caso--sin .caso__cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .caso--sin .caso__cuerpo > div { grid-column: 1; }
+  .caso__cuerpo figure img { aspect-ratio: 4 / 3; }
+}
+/* Tableta parada: las cenitales en 4:3, para que ninguna pase de la pantalla */
+@media (min-width: 561px) and (max-width: 768px) {
+  .vista--entrada, .vista--salida, .vista--pasillo { aspect-ratio: 4 / 3; }
+  .tira > .ruta { margin: 25.5% 0 26% 54%; }
+}
+/* Teléfono: el video gana alto y la placa solo le tapa la esquina. La muestra no toca su letrero */
+@media (max-width: 560px) {
+  .mesa .clip { aspect-ratio: 3 / 2; }
+  .pieza { width: 40%; }
+  .pieza canvas { height: 85%; }
+}
+
+@media (max-width: 768px) and (max-height: 760px) { .acto .boton--2 { display: none; } .js #familia { bottom: 0; width: min(100vw, 46svh); } }
+
+/* ---------- Menos movimiento: nada fijo, un cuadro que funciona solo ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .familia canvas, .lamina canvas { display: none; }
+  .familia { bottom: auto; top: 0; }
+  .familia--fin { position: relative; top: 0; right: auto; grid-column: 1 / -1; width: min(100%, 60rem); height: auto; margin: -9% auto 2rem; }
+  .familia .al-final { display: block; }
+  .escena #familia .nombre { display: none; }
+  .familia--fin .nombre { pointer-events: auto; }
+  .cambia span:not(.va) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 769px) and (min-aspect-ratio: 1/1) {
+  .actos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .acto { width: auto; }
+  .acto--0 { grid-column: 1 / -1; width: min(40%, 40rem); min-height: 46vw; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 768px), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1) {
+  .familia { position: relative; top: 0; right: 1vw; width: 102vw; aspect-ratio: 1392 / 1200; margin: -22vw 0 0; }
+  .familia--fin { width: 100%; right: 0; margin: -14vw 0 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marca { position: absolute; top: 0; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+  .suelto > .caja { grid-template-columns: minmax(0, 1fr); }
+  .suelto__vista { padding-bottom: 27vw; }
+  .suelto .clip { width: 62%; }
+}
+
+/* ---------- Sin JavaScript: los productos arriba, junto al título ---------- */
+@media (min-width: 769px) { html:not(.js) #familia { bottom: auto; top: 0; } }
+html:not(.js) #familia .nombre { display: none; }
+/* en celular, los empaques van debajo del último texto y no encima */
+@media (max-width: 768px) {
+  html:not(.js) #familia { display: none; }
+  html:not(.js) .familia--fin { position: relative; right: 0; bottom: auto; width: 100%; margin: -8vw 0 0; }
+}

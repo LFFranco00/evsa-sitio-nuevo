@@ -1,0 +1,235 @@
+/* EVSA · Capacidades. Cada técnica tiene su propia composición; lo compartido está en base.css */
+
+/* Muestra de empaque: las imágenes traen mucho aire, aquí se recortan a su contorno.
+   --w ancho del producto dentro de la imagen, --x y --y dónde empieza, --p proporción, --h alto */
+.muestra { display: block; flex: none; overflow: hidden; height: calc(var(--h) * var(--esc, 1)); aspect-ratio: var(--p); max-width: 100%; }
+.muestra img { width: calc(100% / var(--w)); max-width: none; height: auto; transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%)); }
+/* Muestrario: la muestra se ajusta a su recuadro por alto o por ancho. Lo escribe rediseno/13-sitio/muestrario.py */
+main .muestrario__t { font-size: var(--t-3); margin-top: clamp(2.5rem, 4vw, 4rem); }
+.muestrario { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.75rem clamp(1rem, 1.6vw, 1.75rem); margin-top: 1.25rem; }
+.muestrario li { font: 400 var(--t-chico)/1.45 var(--fuente-titulo); color: var(--texto-2); }
+.muestrario li > div { container-type: size; display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 1rem; border-radius: var(--r-3); background: var(--papel); }
+[data-superficie='papel'] .muestrario li > div { background: var(--blanco); }
+.muestrario .muestra { height: auto; width: min(84cqw, 82cqh * var(--p)); }
+.muestrario b { display: block; font: 700 var(--t-cuerpo)/1.4 var(--fuente-titulo); color: var(--texto); }
+.tecs figcaption { margin-top: .75rem; font: 400 var(--t-nota)/1.4 var(--fuente-titulo); color: var(--texto-2); }
+.tecs figure { margin: 0; }
+.tecs figure > img { width: 100%; height: auto; border-radius: var(--r-3); }
+.tecs td .enlace { display: inline-flex; min-height: 32px; }
+.tecs .clip { aspect-ratio: 16 / 9; }
+
+/* ---------- Encabezado ---------- */
+.pag .entrada + .entrada { margin-top: .75rem; }
+
+/* ---------- Navegación de la página: se queda bajo el menú mientras se recorren las técnicas ---------- */
+.salto { position: sticky; top: 72px; z-index: 10; background: var(--blanco); border-block: 1px solid var(--linea); }
+.salto ul { display: flex; justify-content: space-between; gap: clamp(1rem, 1.9vw, 2.25rem); margin-inline: -.5rem; padding-inline: .5rem; overflow-x: auto; scrollbar-width: none; }
+.salto ul::-webkit-scrollbar { display: none; }
+.salto a { display: flex; align-items: center; min-height: 48px; font: 400 var(--t-chico)/1 var(--fuente-titulo); color: var(--texto-2); text-decoration: none; white-space: nowrap; border-block: 2px solid transparent; }
+.salto a:hover { color: var(--texto); }
+.salto a[aria-current] { color: var(--verde); font-weight: 700; border-bottom-color: var(--verde); }
+.salto a:focus-visible { outline-offset: -3px; margin-inline: -.5rem; padding-inline: .5rem; }
+
+/* ---------- Tabla para decidir ---------- */
+.decidir__cuerpo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+.decidir__texto p { margin-top: 1.25rem; }
+.tabla--decidir tbody th, .tabla--decidir tbody td { vertical-align: middle; padding-block: .625rem; }
+.tabla--decidir tbody th { font: 400 var(--t-entrada)/1.3 var(--fuente-texto); }
+.tabla--decidir td { width: 45%; }
+.tabla--decidir a { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 1.25rem; min-height: 60px; font: 700 var(--t-3)/1.2 var(--fuente-titulo); letter-spacing: -.01em; text-decoration: none; }
+.tabla--decidir a .muestra { justify-self: center; }
+.tabla--decidir a > span:last-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+/* El blíster suelto es transparente: se oscurece un poco para que se distinga en chico */
+.muestra--lamina img { filter: brightness(.8) contrast(1.5); }
+.tabla--decidir a:hover > span:last-child { text-decoration-thickness: 2px; }
+
+/* ---------- Mangas: foto a todo lo ancho y la placa montada encima ---------- */
+#mangas { scroll-margin-top: calc(var(--ancla) - 1.5rem); }
+.mangas__foto img { width: 100%; height: min(clamp(320px, 36vw, 640px), min(var(--tope), max(20rem, 60svh))); object-fit: cover; object-position: 50% 58%; border-radius: var(--r-3); }
+.mangas__cuerpo { --monta: clamp(4rem, 9vw, 10rem); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 6rem); margin-top: calc(-1 * var(--monta)); }
+.mangas__placa { position: relative; padding: clamp(1.75rem, 3vw, 3rem) clamp(1.5rem, 3.4vw, 3.5rem) 0 0; border-top-right-radius: var(--r-3); }
+.mangas__formatos { padding-top: calc(var(--monta) + 2.5rem); }
+.mangas__placa p { margin-top: 1.25rem; }
+.mangas__envases { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.25rem, 2.6vw, 3rem); margin-top: 1.25rem; }
+.mangas__envases p { margin-top: 0; }
+.mangas__muestras { display: flex; align-items: flex-end; gap: clamp(1rem, 1.6vw, 1.75rem); }
+.mangas__muestras li { display: grid; justify-items: center; }
+.mangas__muestras span:last-child { margin-top: .75rem; font: 400 var(--t-nota)/1.3 var(--fuente-titulo); color: var(--texto-2); }
+.mangas__formatos h3 { font-size: var(--t-3); }
+.mangas__formatos ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.mangas__formatos li { font: 400 var(--t-chico)/1.4 var(--fuente-titulo); color: var(--texto-2); }
+.mangas__formatos svg { height: 132px; width: auto; margin-bottom: 1rem; }
+.mangas__formatos b { display: block; color: var(--texto); margin-bottom: .25rem; }
+
+/* ---------- Blíster: los tres tipos, con su corte visto de lado ---------- */
+.blister__inicio, .repack__inicio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem clamp(2rem, 5vw, 6rem); align-items: start; }
+.blister__tipos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3.5rem); margin-top: clamp(2.5rem, 4vw, 4.5rem); }
+.blister__tipos li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 1.8vw, 2rem); align-items: start; align-content: start; }
+.blister__tipos h3 { font-size: var(--t-3); margin: 1rem 0 .375rem; }
+.blister__tipos p { font: 400 var(--t-chico)/1.45 var(--fuente-titulo); color: var(--texto-2); }
+.corte { width: 132px; height: auto; margin-left: -8px; }
+.blister__uso { grid-column: 2; }
+.blister .nota { margin-top: 1.75rem; }
+.blister__folder { margin-top: clamp(2rem, 3vw, 3rem); }
+.blister__folder b { font-family: var(--fuente-titulo); }
+.blister__folder + .nota { margin-top: .75rem; }
+.blister__fin { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(1.25rem, 2vw, 2rem); margin-top: clamp(2.5rem, 4vw, 4.5rem); }
+.blister__manos { display: flex; flex-direction: column; }
+.blister__manos > img { flex: 1; min-height: 0; height: 0; object-fit: cover; }
+
+/* ---------- Blíster: la ventanita que lleva a su página (/blister) ---------- */
+.suelto { scroll-margin-top: calc(var(--ancla) + 34px); padding-bottom: clamp(3rem, 5vw, 6rem); }
+.ventanita { position: relative; display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); align-items: center; overflow: hidden; border-radius: var(--r-3); }
+.ventanita img { width: 100%; height: 100%; min-height: 15rem; max-height: 18rem; object-fit: cover; object-position: 50% 60%; }
+.ventanita > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem clamp(1.5rem, 3vw, 3rem); padding: clamp(1.5rem, 2.4vw, 2.5rem) clamp(1.5rem, 4vw, 4rem); }
+.ventanita > div > div { flex: 1 1 18rem; max-width: 36rem; }
+.ventanita p { margin-top: .625rem; }
+.ventanita .boton::after { content: ""; position: absolute; inset: 0; } /* toda la ventanita abre la página */
+
+/* ---------- Multipaquetes ---------- */
+.multi__cuerpo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+.multi__texto > * + * { margin-top: 1.25rem; }
+.multi__texto h3 { font-size: var(--t-3); margin-top: 2.25rem; }
+.multi dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
+.multi dt { font: 700 var(--t-chico)/1.4 var(--fuente-titulo); color: var(--texto-2); padding-top: .875rem; border-top: 1px solid var(--linea); }
+.multi dd { margin: .375rem 0 0; }
+.multi dd b { font: 700 1em/1.4 var(--fuente-titulo); }
+.multi__vista { position: relative; padding-bottom: 5rem; }
+.multi__foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: min(var(--tope), max(24rem, 68svh)); object-fit: cover; object-position: 52% 50%; border-radius: var(--r-3); }
+.multi__muestras { position: absolute; left: clamp(-7rem, -5vw, -2rem); bottom: 0; display: flex; align-items: flex-end; gap: 1.75rem; padding: 1.25rem 1.5rem 1rem; border-radius: var(--r-3); }
+.multi__muestras span:last-child { display: block; margin-top: .75rem; font: 400 var(--t-nota)/1.3 var(--fuente-titulo); color: var(--texto-2); }
+
+/* ---------- Etiquetado ---------- */
+.etiq__cuerpo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+.etiq__col .entrada { margin-top: 1.25rem; }
+.etiq__col figure { margin-top: clamp(1.75rem, 2.6vw, 2.75rem); }
+.etiq__lista { margin: 0; }
+.etiq__lista > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: .25rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--linea); }
+.etiq__lista > div:last-child { border-bottom: 1px solid var(--linea); }
+.etiq__lista dt { font: 700 var(--t-cuerpo)/1.4 var(--fuente-titulo); }
+.etiq__lista dd { margin: 0; }
+.etiq__dato { margin-top: clamp(1.75rem, 2.6vw, 2.75rem); }
+.etiq__dato > * + * { margin-top: .75rem; }
+.etiq__cifra { font: 700 var(--t-dato)/1.02 var(--fuente-titulo); letter-spacing: var(--tr-display); color: var(--acento); }
+
+/* ---------- Reempaque: cómo llega y cómo sale ---------- */
+.repack__paso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 2vw, 2rem); margin-top: clamp(2rem, 4vw, 4rem); }
+.repack__paso img { border-radius: 0; }
+.repack__paso figure > img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-3); }
+.repack__sale > div { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: 1.5rem; border-radius: var(--r-3); }
+.repack__sale .muestra { height: auto; width: 100%; }
+.repack__paso figcaption { font-size: var(--t-chico); }
+.repack__paso figcaption b { color: var(--texto); }
+.repack h3 { font-size: var(--t-3); margin-top: clamp(2.5rem, 4vw, 4rem); }
+.repack__cambios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 2.4vw, 2.5rem); margin-top: 1.25rem; }
+.repack__cambios li { padding-top: .875rem; border-top: 1px solid var(--linea); }
+.repack__cambios b { display: block; font: 700 var(--t-cuerpo)/1.4 var(--fuente-titulo); }
+.repack__canal { margin-top: 2rem; }
+
+/* ---------- Exhibidores ---------- */
+.exhi__cuerpo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+.exhi__cuerpo figure > img { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: min(var(--tope), max(24rem, 68svh)); object-fit: cover; object-position: 50% 60%; border-radius: var(--r-3); }
+.exhi__col .entrada { margin-top: 1.25rem; }
+.exhi__col > p:last-child { margin-top: 1.75rem; }
+.exhi__muestras { margin-top: clamp(2rem, 4vw, 4.5rem); }
+.exhi__muestras .muestra { height: auto; width: 100%; }
+.exhi__muestras dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(1.25rem, 2.4vw, 2.5rem); margin-top: 1.5rem; }
+.exhi__muestras dl > div { padding-top: .875rem; border-top: 1px solid var(--linea); }
+.exhi__muestras dt { font: 700 var(--t-cuerpo)/1.4 var(--fuente-titulo); }
+.exhi__muestras dd { margin: .25rem 0 0; }
+
+/* ---------- Loteo ---------- */
+.loteo__cuerpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; }
+.loteo__texto > * + * { margin-top: 1.25rem; }
+.loteo__muestras { display: flex; align-items: flex-end; gap: 1.5rem; padding-top: .75rem; }
+
+/* ---------- Maquila ligera ---------- */
+.ligera__cuerpo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+.ligera__cuerpo > div > * + * { margin-top: 1.5rem; }
+.ligera__cuerpo > figure > img { aspect-ratio: 4 / 5; max-height: min(var(--tope), max(24rem, 68svh)); object-fit: cover; object-position: 78% 50%; }
+.ligera__lista > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: .25rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--linea); }
+.ligera__lista > div:last-child { border-bottom: 1px solid var(--linea); }
+.ligera__lista dt { font: 700 var(--t-cuerpo)/1.4 var(--fuente-titulo); }
+.ligera__lista dd { margin: 0; }
+.ligera__frase { max-width: none; font: 700 var(--t-2)/1.35 var(--fuente-titulo); letter-spacing: var(--tr-titulo); }
+.ligera__frase a { color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.ligera__frase a:hover { text-decoration-thickness: 4px; }
+
+/* ---------- Industrias ---------- */
+.indus__cuerpo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem clamp(2rem, 5vw, 6rem); align-items: start; }
+.indus__texto > * + * { margin-top: 1.25rem; }
+.indus__texto .foto { margin-top: 2rem; }
+.tabla--indus th:first-child { width: 25%; }
+.tabla--indus th:last-child, .tabla--indus td:last-child { width: 25%; }
+.tabla--indus td:last-child { font: 700 var(--t-chico)/1.45 var(--fuente-titulo); }
+.indus__casos { grid-column: 2; }
+
+.ayuda { padding-top: 0; }
+
+/* ---------- Tableta y celular ---------- */
+@media (max-width: 1200px) {
+  .salto ul { justify-content: flex-start; }
+  .mangas__formatos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+  .mangas__formatos li { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: .75rem; grid-template-rows: auto 1fr; }
+  .mangas__formatos svg { height: 104px; max-width: 76px; margin: 0; grid-row: 1 / 3; }
+  .mangas__envases { grid-template-columns: minmax(0, 1fr); }
+  .mangas__muestras { --esc: .7; }
+  .blister__tipos li { grid-template-columns: minmax(0, 1fr); }
+  /* con la foto más angosta, la placa baja para no tapar las manos ni el paquete */
+  .multi__muestras { --esc: .62; }
+}
+@media (max-width: 700px) {
+  .ventanita { grid-template-columns: minmax(0, 1fr); }
+  .ventanita img { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 900px) {
+  .decidir__cuerpo, .mangas__cuerpo, .blister__inicio, .repack__inicio, .multi__cuerpo, .etiq__cuerpo, .exhi__cuerpo, .loteo__cuerpo, .ligera__cuerpo, .indus__cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .blister__uso, .indus__casos { grid-column: auto; }
+  .mangas__cuerpo { --monta: 0px; }
+  .mangas__placa { padding-right: 0; }
+  .mangas__envases { grid-template-columns: minmax(0, 1fr) auto; }
+  .mangas__muestras { --esc: .9; }
+  .mangas__formatos { padding-top: 0; }
+  .multi__vista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-bottom: 0; }
+  .multi__muestras { --esc: 1; position: static; justify-content: center; }
+  .multi__foto img { aspect-ratio: 3 / 2; }
+  .exhi__cuerpo figure > img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 51%; }
+  .ligera__cuerpo > figure > img { aspect-ratio: 3 / 2; }
+  .repack__cambios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .muestrario { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .muestrario li:first-child:nth-last-child(odd) { grid-column: 1 / -1; } /* con piezas nones, la primera va a todo lo ancho */
+  .muestrario li:first-child:nth-last-child(odd) > div { aspect-ratio: 16 / 9; }
+  .muestrario li > div { aspect-ratio: 1; }
+  .salto { top: 60px; }
+  /* La tabla para decidir se vuelve una lista: la muestra a la izquierda, la necesidad y el enlace a la derecha */
+  .tabla--decidir tr { position: relative; min-height: 108px; padding: .875rem 0 .875rem 118px; }
+  .tabla--decidir tbody th, .tabla--decidir tbody td { padding: 0; width: auto; }
+  .tabla--decidir tbody th { font-size: var(--t-cuerpo); }
+  .tabla--decidir a { display: flex; min-height: 32px; }
+  .tabla--decidir a .muestra { --esc: 1.3; position: absolute; left: 50px; top: 50%; transform: translate(-50%, -50%); }
+  .tabla--indus th:first-child, .tabla--indus th:last-child, .tabla--indus td:last-child { width: auto; }
+}
+@media (max-width: 560px) {
+  .mangas__foto img { object-position: 85% 100%; } /* las cuatro mangas completas, también la de la derecha */
+  .blister__tipos { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .blister__tipos li { --esc: .8; grid-template-columns: 136px minmax(0, 1fr); }
+  .blister__tipos h3 { margin-top: .5rem; }
+  .corte { width: 104px; }
+  .mangas__formatos li { grid-template-columns: 56px minmax(0, 1fr); }
+  .mangas__formatos svg { max-width: 56px; }
+  .mangas__envases { grid-template-columns: minmax(0, 1fr); }
+  .mangas__muestras { --esc: 1; gap: 2rem; margin-top: .5rem; }
+  .blister__manos > img { height: auto; flex: none; }
+  .multi__foto img { aspect-ratio: 1; }
+  .exhi__cuerpo figure > img { aspect-ratio: 4 / 5; }
+  .multi dl, .repack__paso, .blister__fin { grid-template-columns: minmax(0, 1fr); }
+  .multi__muestras { --esc: .8; }
+  .repack__sale > div { aspect-ratio: 9 / 4; padding: 1rem; }
+  .etiq__lista > div, .ligera__lista > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 370px) {
+  .mangas__formatos ul { grid-template-columns: minmax(0, 1fr); } /* «Multipaquete» no cabe en media columna */
+  .multi__muestras { gap: 1rem; padding-inline: .75rem; }
+}

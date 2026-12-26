@@ -1,0 +1,110 @@
+/* EVSA · Nosotros */
+
+/* ---------- Inicio: la frase, quiénes somos y la gente a todo lo ancho ---------- */
+.nos-inicio { padding-bottom: 0; }
+.nos-inicio .migas { margin-bottom: clamp(1.25rem, 2.4vw, 2.5rem); }
+.nos-inicio__texto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 5vw, 6rem); align-items: end; }
+.nos-inicio .entrada { margin: 0; }
+.nos-foto { margin: clamp(1.75rem, 2.8vw, 3rem) 0 0; }
+/* A todo lo ancho y bajo: el video ya viene cortado en 3:1, con las cabezas y las manos completas (videos.py) */
+.nos-foto .clip { --ar: 3; width: 100%; max-height: var(--tope); border-radius: 0; }
+.nos-foto figcaption { margin-top: .75rem; }
+
+/* ---------- Misión y visión: el texto de la marca y lo que quiere decir en la práctica ---------- */
+.nos-mision { padding-block: var(--e-seccion); }
+.nos-dicho { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 1.25rem clamp(2rem, 5vw, 6rem); }
+.nos-dicho h2, .nos-dicho h3 { font-size: var(--t-3); line-height: 1.25; padding-top: .5rem; color: var(--acento); }
+.nos-grande { max-width: 27em; font: 700 var(--t-2)/1.25 var(--fuente-titulo); letter-spacing: var(--tr-titulo); }
+.nos-grande + p { margin-top: 1.75rem; }
+.nos-dicho p + p:not(.nos-grande + p) { margin-top: 1.25rem; }
+
+/* ---------- Video de presentación ---------- */
+.nos-video { padding-bottom: var(--e-seccion); scroll-margin-top: calc(var(--ancla) + 2rem); }
+.nos-video .caja { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 6rem); align-items: center; }
+.nos-video .entrada { margin-top: 1.25rem; }
+.nos-video .nota { margin-top: 1rem; }
+.nos-video .clip { width: 100%; aspect-ratio: 16 / 9; }
+.nos-video .clip .boton { position: absolute; left: 1.25rem; bottom: 1.25rem; gap: .625rem; }
+.nos-video .clip .boton::after { content: ''; position: absolute; inset: -100vmax; } /* toda la foto abre el video */
+.nos-video .boton svg { width: 20px; height: 20px; flex: none; }
+.nos-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Valores: cinco promesas dichas en primera persona ---------- */
+.nos-valores { margin-top: clamp(2rem, 4vw, 4.5rem); }
+.nos-valores > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: .375rem clamp(2rem, 5vw, 6rem); align-items: baseline; padding: clamp(1.25rem, 2vw, 2.25rem) 0; border-top: 1px solid var(--linea); }
+.nos-valores dt { font: 700 var(--t-3)/1.25 var(--fuente-titulo); letter-spacing: -.01em; color: var(--texto-2); }
+.nos-valores dd { margin: 0; max-width: 24em; font: 700 var(--t-2)/1.2 var(--fuente-titulo); letter-spacing: var(--tr-titulo); text-wrap: balance; }
+
+/* ---------- Equipo: foto con la placa montada ---------- */
+.nos-equipo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.nos-equipo .foto { grid-area: 1 / 5 / 2 / 13; }
+.nos-equipo .foto img { height: auto; aspect-ratio: 2; max-height: var(--alto-foto); object-position: 50% 30%; }
+.nos-equipo__placa { grid-area: 1 / 1 / 3 / 7; align-self: end; z-index: 1; padding: clamp(1.5rem, 2.8vw, 3rem); border-radius: var(--r-3); }
+.nos-equipo__placa p { margin-top: 1rem; }
+.nos-equipo__texto { grid-area: 2 / 7 / 3 / 13; padding: clamp(1.5rem, 2.4vw, 2.5rem) 0 0 clamp(1rem, 2vw, 2rem); }
+.nos-equipo__texto { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem clamp(1.25rem, 2vw, 2rem); align-items: center; align-content: start; }
+.nos-equipo__texto img { height: auto; }
+.nos-equipo__texto p + p { grid-column: 2; }
+/* en laptop chica el texto de junto es más alto que la placa: se cuelga de la foto para que siempre la monte */
+@media (min-width: 901px) and (max-width: 1365px) { .nos-equipo__placa { grid-row: 2; align-self: start; margin-top: -2.5rem; } }
+
+/* ---------- Historia ---------- */
+.nos-tiempo { --alto: clamp(11rem, 16vw, 17rem); --giro: 90deg; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(1.5rem, 3vw, 3rem); }
+.nos-tiempo li { position: relative; padding-right: clamp(1.5rem, 4vw, 5rem); }
+.nos-tiempo__logo { height: var(--alto); display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+/* los archivos traen aire a los lados: --x los alinea con su año. El svg es el mismo logo mientras se arma (sobre-evsa.js) */
+.nos-tiempo__logo :is(img, svg) { grid-area: 1 / 1; width: var(--w); height: auto; transform: translateX(var(--x, 0)); }
+.nos-tiempo__logo svg { overflow: visible; }
+.nos-tiempo__logo.armando img { opacity: 0; }
+.nos-tiempo h3 { position: relative; padding-top: 1.5rem; }
+/* una sola línea de tiempo: cada año marca su punto y la línea sigue hasta el siguiente */
+.nos-tiempo h3::before { content: ''; position: absolute; left: 0; right: calc(-1 * clamp(1.5rem, 4vw, 5rem)); top: 0; height: 4px; background: var(--linea); }
+.nos-tiempo h3::after { content: ''; position: absolute; z-index: 2; left: 0; top: -6px; width: 16px; height: 16px; border: 4px solid var(--acento); border-radius: 4px; background: var(--fondo); }
+.nos-tiempo li p { margin-top: .5rem; max-width: 24rem; }
+/* lo que ya se recorrió de la línea, con los colores del logo de cada época */
+.nos-tiempo__avance { position: absolute; z-index: 1; left: 0; right: 0; top: var(--alto); height: 4px; background: var(--tramo); transform: scaleX(0); transform-origin: 0 0; }
+.viva li { --epoca: #DC7028; --tramo: #DC7028; }
+.viva li:nth-child(2) { --epoca: #2E3672; --tramo: linear-gradient(var(--giro), #2E3672 10%, #1D6262 50%, #279544); }
+.viva li:nth-child(3) { --epoca: var(--verde); --tramo: var(--verde); }
+.viva h3, .viva h3::after { transition: color var(--d-3), border-color var(--d-3); }
+.viva h3::after { border-color: var(--epoca); }
+.viva li:not(.llego) h3 { color: var(--texto-2); }
+.viva li:not(.llego) h3::after { border-color: #A3A2B4; }
+@media print { .nos-tiempo__logo.armando img { opacity: 1; } .nos-tiempo__logo svg { display: none; } }
+.nos-oficial { margin-top: clamp(1.75rem, 3vw, 3rem); color: var(--texto-2); }
+.nos-oficial b { color: var(--texto); }
+.nos-vision { margin-top: clamp(3.5rem, 6vw, 7rem); }
+
+@media (max-width: 900px) {
+  .nos-inicio__texto, .nos-dicho, .nos-video .caja, .nos-valores > div, .nos-tiempo { grid-template-columns: minmax(0, 1fr); }
+  .nos-foto .clip { --ar: 5 / 2; }
+  .nos-equipo .foto { grid-area: 1 / 1 / 2 / -1; }
+  .nos-equipo__placa { grid-area: 2 / 1 / 3 / -1; margin: -2.5rem 12px 0; }
+  .nos-equipo__texto { grid-area: 3 / 1 / 4 / -1; padding: 1.75rem 0 0; }
+  .nos-equipo__texto { grid-template-columns: minmax(0, 1fr); }
+  .nos-equipo__texto img { width: 7rem; }
+  .nos-equipo__texto p + p { grid-column: auto; }
+  /* en celular la línea de tiempo baja por la izquierda y el año va primero */
+  .nos-tiempo li { position: relative; display: flex; flex-direction: column; padding: 0 0 2.5rem 2.25rem; }
+  .nos-tiempo li::before { content: ''; position: absolute; left: 6px; top: .75rem; bottom: -.75rem; width: 4px; background: var(--linea); }
+  .nos-tiempo li:last-child { padding-bottom: 0; } .nos-tiempo li:last-child::before { bottom: 0; }
+  .nos-tiempo h3 { order: -1; padding: 0; }
+  .nos-tiempo h3::before { display: none; }
+  .nos-tiempo h3::after { left: -2.25rem; top: .4rem; }
+  .nos-tiempo { --giro: 180deg; }
+  .nos-tiempo__avance { left: 6px; right: auto; top: .75rem; bottom: -.75rem; width: 4px; height: auto; transform: scaleY(0); }
+  .nos-tiempo li:last-child .nos-tiempo__avance { bottom: 0; }
+  .nos-tiempo__logo { height: auto; margin-block: .75rem .5rem; } .nos-tiempo li:last-child .nos-tiempo__logo { margin-block: 1.5rem 1rem; }
+}
+@media (max-width: 599px) { .nos-tiempo li:first-child .nos-tiempo__logo { margin-block: -.75rem -1rem; } } /* el archivo de 2004 trae más aire arriba y abajo */
+/* tableta parada: el logo a la izquierda y su año al lado, para no dejar media pantalla vacía */
+@media (min-width: 600px) and (max-width: 900px) {
+  .nos-tiempo li { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); grid-template-rows: auto 1fr; column-gap: 2.5rem; padding-bottom: 3.5rem; }
+  .nos-tiempo__logo, .nos-tiempo li:last-child .nos-tiempo__logo { grid-row: 1 / 3; margin-block: 0; align-self: start; }
+  .nos-tiempo h3, .nos-tiempo li p { grid-column: 2; }
+  .nos-tiempo h3 { position: static; } .nos-tiempo h3::after { left: 0; } /* el punto se queda en la línea */
+}
+@media (max-width: 600px) {
+  .nos-foto .clip { --ar: 1; } /* video cortado aparte, en cuadro */
+  .nos-equipo__placa { margin-top: -1.25rem; } /* deja ver las manos sobre la banda */
+}

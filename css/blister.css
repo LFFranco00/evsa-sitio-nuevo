@@ -1,0 +1,78 @@
+/* EVSA · Proveedor de blíster. Lo compartido está en base.css */
+:root { --cabeza: 73px; }
+@media (max-width: 768px) { :root { --cabeza: 61px; } }
+
+/* ---------- Del molde a su línea: el texto baja y la pieza, fija a un lado, avanza con él (js/blister.js) ----------
+   Sin JavaScript o con menos movimiento: la pila terminada y los cuatro pasos, sin nada fijo */
+.molde { padding-block: var(--e-seccion); scroll-margin-top: var(--cabeza); }
+.molde__cuerpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(2rem, 4vw, 5rem); align-items: center; }
+.molde h2 { max-width: 12em; margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
+.molde ol { counter-reset: paso; }
+.molde li { padding-block: clamp(1rem, 1.6vw, 1.75rem); border-top: 1px solid var(--linea); }
+.molde h3 { font-size: var(--t-3); margin-bottom: .5rem; }
+.molde li p { color: var(--texto-2); }
+.molde__vista > div { position: relative; aspect-ratio: 1.25; max-height: var(--tope); margin-inline: auto; }
+.molde__vista :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.molde__vista canvas { visibility: hidden; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%); } /* las piezas que caen entran de a poco, sin orilla */
+.molde__vista .lista canvas { visibility: visible; } .molde__vista .lista img { visibility: hidden; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .molde { padding-block: var(--e-seccion) 0; }
+  .js .molde__cuerpo { align-items: start; }
+  .js .molde h2 { margin-bottom: 0; }
+  .js .molde li { min-height: max(17rem, 56svh); display: grid; align-items: center; padding: 0; border: 0; }
+  .js .molde li:first-child { min-height: max(15rem, 46svh); }
+  .js .molde ol { padding-bottom: 20svh; } /* la pieza se queda quieta hasta terminar el último paso */
+  .js .molde li > div { padding-left: 1.5rem; border-left: 2px solid var(--linea); transition: border-color var(--d-2); }
+  .js .molde li.activo > div { border-color: var(--naranja); }
+  .js .molde h3 { font-size: var(--t-2); color: var(--texto-2); transition: color var(--d-2); }
+  .js .molde li.activo h3 { color: var(--texto); }
+  .js .molde__vista { position: sticky; top: var(--cabeza); height: calc(100svh - var(--cabeza)); display: grid; align-items: center; }
+  .js .molde__vista > div { width: min(100%, var(--tope) * 1.5); max-height: none; } /* la imagen trae aire: la pieza ocupa menos del 80% */
+}
+
+/* ---------- Máquina propia ---------- */
+.propia { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(2rem, 5vw, 6rem); align-items: center; }
+.propia .clip { aspect-ratio: 16 / 9; }
+.propia > div > * + * { margin-top: 1.25rem; }
+
+/* ---------- Quién sella ---------- */
+.quien__cuerpo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 5vw, 6rem); align-items: end; }
+.quien__cuerpo h2 { margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
+.quien { width: 100%; border-collapse: collapse; }
+.quien th, .quien td { width: 33.3%; text-align: left; vertical-align: top; padding: 1rem 1.5rem 1rem 0; border-top: 1px solid var(--linea); }
+.quien thead th { border-top: 0; padding-block: 0 .75rem; font: 700 var(--t-cuerpo)/1.3 var(--fuente-titulo); }
+.quien thead th:first-child { color: var(--texto-2); font-size: var(--t-chico); font-weight: 400; vertical-align: bottom; }
+.quien tbody th { font: 400 var(--t-cuerpo)/1.4 var(--fuente-texto); color: var(--texto-2); }
+.quien td { font: 400 var(--t-cuerpo)/1.4 var(--fuente-titulo); }
+.quien tbody tr:last-child > * { border-bottom: 1px solid var(--linea); }
+.quien__lado > * + * { margin-top: 1.25rem; }
+.quien__lado figure { margin: 0; }
+.quien__lado figcaption { margin-top: 1rem; }
+.muestra { display: block; overflow: hidden; aspect-ratio: var(--p); width: 100%; }
+.muestra img { width: calc(100% / var(--w)); max-width: none; height: auto; transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%)); }
+
+/* ---------- Material ---------- */
+.material { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 5vw, 6rem); align-items: start; }
+.material > div > * + * { margin-top: 1.25rem; }
+.material dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3.5rem); }
+.material dl > div { border-top: 1px solid var(--linea); padding-top: 1.25rem; }
+.material dt { font: 700 var(--t-2)/1.15 var(--fuente-titulo); letter-spacing: var(--tr-titulo); margin-bottom: .75rem; }
+.material dd { color: var(--texto-2); }
+
+@media (max-width: 900px) {
+  .propia, .quien__cuerpo, .material { grid-template-columns: minmax(0, 1fr); }
+  .quien__lado figure { max-width: 480px; }
+  .molde__cuerpo { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+@media (max-width: 600px) { .material dl { grid-template-columns: minmax(0, 1fr); } .quien th, .quien td { padding-right: .75rem; } }
+
+/* En teléfono y iPad de pie la pieza se queda arriba y el texto pasa por debajo */
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  .js .molde__cuerpo { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+  .js .molde__texto { display: contents; }
+  .js .molde ol { order: 2; padding-bottom: 4svh; }
+  .js .molde__vista { order: 1; z-index: 1; height: 42svh; background: var(--navy); margin-inline: calc(-1 * var(--e-margen)); }
+  .js .molde__vista > div { max-height: 40svh; width: min(100%, 50svh); }
+  .js .molde li, .js .molde li:first-child { min-height: 46svh; }
+}
