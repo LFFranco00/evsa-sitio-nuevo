@@ -265,3 +265,6 @@ if (!quieto && cuerpo) {
   addEventListener('scroll', espera, { passive: true }); addEventListener('resize', espera); new ResizeObserver(espera).observe(cuerpo); /* también sin scroll: llega la letra o se cierra un renglón y lo de abajo sube */
   document.addEventListener('focusin', (e) => { const p = e.target.closest('.espera'); if (p) limpia(p); });
 }
+
+/* ---------- Si después una página no abre, sw.js muestra /500 en lugar del aviso del navegador. Solo en el sitio publicado ---------- */
+if (location.hostname.endsWith('evsamexico.com')) navigator.serviceWorker?.register('/sw.js').catch(() => {});

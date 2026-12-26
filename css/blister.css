@@ -2,39 +2,72 @@
 :root { --cabeza: 73px; }
 @media (max-width: 768px) { :root { --cabeza: 61px; } }
 
-/* ---------- Del molde a su línea: el texto baja y la pieza, fija a un lado, avanza con él (js/blister.js) ----------
-   Sin JavaScript o con menos movimiento: la pila terminada y los cuatro pasos, sin nada fijo */
+/* ---------- Aviso del encabezado: quien busca que EVSA empaque su producto se va a Capacidades ---------- */
+.lleva { display: grid; grid-template-columns: auto minmax(0, 1fr) 20px; align-items: center; gap: 1rem; width: fit-content; max-width: 100%; min-height: 3rem; margin-top: 1rem; padding: .625rem 1.25rem .625rem 1rem; border-radius: calc(var(--boton-alto) / 4); font: 400 var(--t-chico)/1.35 var(--fuente-texto); text-decoration: none; transition: background-color var(--d-1); }
+.lleva:hover { background: color-mix(in srgb, var(--texto) 5%, var(--fondo)); }
+.lleva img { width: auto; height: 3.25rem; }
+.lleva b, .lleva u { font-family: var(--fuente-titulo); font-weight: 700; }
+.lleva b { display: block; }
+.lleva span span { color: var(--texto-2); }
+.lleva u { color: var(--acento); text-underline-offset: .2em; display: inline-block; }
+.lleva:hover u { text-decoration-thickness: 2px; }
+.lleva svg { width: 20px; height: 20px; transition: transform var(--d-2) var(--c-entrada); }
+.lleva:hover svg { transform: translateX(4px); }
+@media screen and (prefers-reduced-motion: no-preference) { .lleva { animation: llega var(--d-3) var(--c-entrada) calc(80ms + 3 * var(--escalon)) backwards; } }
+
+/* ---------- Del molde a su línea ----------
+   Sin JavaScript, con menos movimiento o si no cabe en la pantalla: los cuatro pasos en lista y la pila terminada, sin nada fijo */
 .molde { padding-block: var(--e-seccion); scroll-margin-top: var(--cabeza); }
 .molde__cuerpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(2rem, 4vw, 5rem); align-items: center; }
 .molde h2 { max-width: 12em; margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
-.molde ol { counter-reset: paso; }
 .molde li { padding-block: clamp(1rem, 1.6vw, 1.75rem); border-top: 1px solid var(--linea); }
 .molde h3 { font-size: var(--t-3); margin-bottom: .5rem; }
 .molde li p { color: var(--texto-2); }
 .molde__vista > div { position: relative; aspect-ratio: 1.25; max-height: var(--tope); margin-inline: auto; }
 .molde__vista :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.molde__vista canvas { visibility: hidden; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%); } /* las piezas que caen entran de a poco, sin orilla */
-.molde__vista .lista canvas { visibility: visible; } .molde__vista .lista img { visibility: hidden; }
+.molde__vista canvas, .molde__avance { display: none; }
 
+/* Escena: js/blister.js pone .molde--escena. La pantalla se queda fija, se lee una etapa a la vez y la pieza avanza a su cuadro */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .js .molde { padding-block: var(--e-seccion) 0; }
-  .js .molde__cuerpo { align-items: start; }
-  .js .molde h2 { margin-bottom: 0; }
-  .js .molde li { min-height: max(17rem, 56svh); display: grid; align-items: center; padding: 0; border: 0; }
-  .js .molde li:first-child { min-height: max(15rem, 46svh); }
-  .js .molde ol { padding-bottom: 20svh; } /* la pieza se queda quieta hasta terminar el último paso */
-  .js .molde li > div { padding-left: 1.5rem; border-left: 2px solid var(--linea); transition: border-color var(--d-2); }
-  .js .molde li.activo > div { border-color: var(--naranja); }
-  .js .molde h3 { font-size: var(--t-2); color: var(--texto-2); transition: color var(--d-2); }
-  .js .molde li.activo h3 { color: var(--texto); }
-  .js .molde__vista { position: sticky; top: var(--cabeza); height: calc(100svh - var(--cabeza)); display: grid; align-items: center; }
-  .js .molde__vista > div { width: min(100%, var(--tope) * 1.5); max-height: none; } /* la imagen trae aire: la pieza ocupa menos del 80% */
+  .molde--escena { --etapa: clamp(14rem, 35svh, 18.5rem); padding-block: 0; height: calc(100svh - var(--cabeza) + 3.8 * var(--etapa)); } /* lo que cuesta cada etapa. El 3.8 es RECORRIDO en blister.js */
+  .molde--escena .molde__cuerpo { position: sticky; top: var(--cabeza); height: calc(100svh - var(--cabeza)); padding-block: var(--aire); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(2rem, 4vw, 5rem); }
+  .molde--escena .molde__avance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; max-width: 20rem; margin-bottom: clamp(1rem, 2vw, 1.75rem); }
+  .molde__avance i { height: 3px; border-radius: 2px; overflow: hidden; background: var(--linea); }
+  .molde__avance i::before { content: ""; display: block; height: 100%; background: var(--acento); transform: scaleX(var(--p, 0)); transform-origin: 0 0; }
+  /* los cuatro textos ocupan el mismo lugar: primero se va uno y luego llega el otro */
+  .molde--escena ol { display: grid; }
+  .molde--escena li { grid-area: 1 / 1; padding: 0; border: 0; opacity: 0; transform: translateY(var(--viaje)); pointer-events: none; transition: opacity 90ms linear, transform 0s 90ms; }
+  .molde--escena li.pasado { transform: translateY(calc(-1 * var(--viaje))); }
+  .molde--escena li.activo { opacity: 1; transform: none; pointer-events: auto; transition: opacity 150ms 90ms linear, transform 150ms 90ms var(--c-entrada); }
+  .molde--escena h3 { font-size: var(--t-2); margin-bottom: .75rem; }
+  .molde--escena li p { font-size: var(--t-entrada); line-height: var(--il-entrada); text-wrap: balance; }
+  .molde--escena .molde__vista > div { width: min(100%, var(--tope) * 1.25); max-height: none; }
+  .molde--escena .molde__vista img { display: none; }
+  .molde--escena .molde__vista canvas { display: block; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%); } /* las piezas que caen entran de a poco, sin orilla */
 }
 
 /* ---------- Máquina propia ---------- */
 .propia { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(2rem, 5vw, 6rem); align-items: center; }
 .propia .clip { aspect-ratio: 16 / 9; }
 .propia > div > * + * { margin-top: 1.25rem; }
+
+/* ---------- Qué piezas forma: dos grupos de seis tarjetas, con la pieza en grande ---------- */
+.piezas { padding-top: 0; scroll-margin-top: var(--cabeza); }
+.piezas__cabeza { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 1.25rem clamp(2rem, 5vw, 6rem); align-items: end; }
+.piezas h3 { font-size: var(--t-2); margin-top: clamp(2.5rem, 4vw, 4rem); }
+.piezas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.piezas li { display: flex; flex-direction: column; padding: 1.5rem clamp(1.25rem, 1.8vw, 1.75rem) 1.75rem; background: var(--papel); border-radius: var(--r-3); }
+.piezas li { overflow: hidden; }
+.piezas li img { --lado: clamp(1.25rem, 1.8vw, 1.75rem); width: calc(100% + 2 * var(--lado)); max-width: none; height: auto; aspect-ratio: 5 / 4; object-fit: cover; margin: -1.25rem calc(-1 * var(--lado)) .25rem; } /* de orilla a orilla: el mockup trae aire arriba y abajo */
+.piezas li img[src*="/blister-"] { object-fit: contain; } /* va parado: no se recorta */
+.piezas h4 { font: 700 var(--t-3)/1.25 var(--fuente-titulo); }
+.piezas li p { margin-top: .375rem; }
+.piezas li .nota { margin-top: .75rem; font-family: var(--fuente-titulo); }
+.piezas .piezas__otra { justify-content: flex-end; background: var(--navy); color: var(--texto); }
+.piezas__otra h4 { font-size: var(--t-2); }
+.piezas__otra .boton { margin-top: 1.5rem; }
+.piezas__pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 3rem; margin-top: 2rem; }
+.piezas__pie p { color: var(--texto-2); }
 
 /* ---------- Quién sella ---------- */
 .quien__cuerpo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 5vw, 6rem); align-items: end; }
@@ -59,20 +92,44 @@
 .material dl > div { border-top: 1px solid var(--linea); padding-top: 1.25rem; }
 .material dt { font: 700 var(--t-2)/1.15 var(--fuente-titulo); letter-spacing: var(--tr-titulo); margin-bottom: .75rem; }
 .material dd { color: var(--texto-2); }
+.material dl > :first-child { grid-column: 1 / -1; }
+.material dl > :first-child dd { max-width: 42ch; font-size: var(--t-entrada); line-height: var(--il-entrada); }
+.material dl > :not(:first-child) dt { font-size: var(--t-3); margin-bottom: .5rem; }
 
 @media (max-width: 900px) {
+  .piezas__cabeza { grid-template-columns: minmax(0, 1fr); }
+  .piezas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .propia, .quien__cuerpo, .material { grid-template-columns: minmax(0, 1fr); }
   .quien__lado figure { max-width: 480px; }
   .molde__cuerpo { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
+/* En teléfono: la pieza a la izquierda y su texto al lado, para no hacer la página eterna */
+@media (max-width: 600px) {
+  .piezas ul { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .piezas li { display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: .75rem; align-items: center; padding: 1rem 1rem 1rem .125rem; }
+  .piezas li img { width: 100%; margin: 0; aspect-ratio: 1; }
+  .piezas .piezas__otra { grid-template-columns: minmax(0, 1fr); padding: 1.75rem 1.5rem; }
+}
 @media (max-width: 600px) { .material dl { grid-template-columns: minmax(0, 1fr); } .quien th, .quien td { padding-right: .75rem; } }
 
-/* En teléfono y iPad de pie la pieza se queda arriba y el texto pasa por debajo */
-@media screen and (prefers-reduced-motion: no-preference) and (max-width: 900px) {
-  .js .molde__cuerpo { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
-  .js .molde__texto { display: contents; }
-  .js .molde ol { order: 2; padding-bottom: 4svh; }
-  .js .molde__vista { order: 1; z-index: 1; height: 42svh; background: var(--navy); margin-inline: calc(-1 * var(--e-margen)); }
-  .js .molde__vista > div { max-height: 40svh; width: min(100%, 50svh); }
-  .js .molde li, .js .molde li:first-child { min-height: 46svh; }
+/* Escena de pie (teléfono y iPad): título, pieza y etapa, uno debajo de otro. La pieza toma el lugar que sobra */
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 900px) and (max-aspect-ratio: 1 / 1) {
+  .molde--escena .molde__cuerpo { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 0; }
+  .molde--escena .molde__texto { display: contents; }
+  .molde--escena h2 { grid-row: 1; margin-bottom: 0; }
+  .molde--escena .molde__vista { grid-row: 2; align-self: stretch; display: grid; grid-template: 100% / 100%; place-items: center; margin-inline: calc(-1 * var(--e-margen)); container-type: size; overflow: clip; }
+  .molde--escena .molde__vista > div { width: min(100%, 40svh); width: min(112cqw, 125cqh, var(--tope) * 1.25); margin: 0; } /* el cuadro trae aire a los lados */
+  .molde--escena .molde__avance { grid-row: 3; width: 100%; max-width: none; }
+  .molde--escena ol { grid-row: 4; }
+  .molde--escena h3 { margin-bottom: .5rem; }
+  .molde--escena li p { font-size: var(--t-cuerpo); }
+}
+/* Escena en pantallas bajas (teléfono acostado) */
+@media screen and (prefers-reduced-motion: no-preference) and (max-height: 500px) and (min-aspect-ratio: 1 / 1) {
+  .molde--escena .molde__cuerpo { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 1rem; }
+  .molde--escena h2, .molde--escena h3 { font-size: var(--t-3); }
+  .molde--escena h2 { margin-bottom: .75rem; color: var(--texto-2); }
+  .molde--escena h3 { margin-bottom: .375rem; }
+  .molde--escena li p { font-size: var(--t-cuerpo); }
+  .molde--escena .molde__avance { margin-bottom: .75rem; }
 }

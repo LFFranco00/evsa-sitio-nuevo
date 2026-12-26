@@ -71,10 +71,10 @@
   --t-2: clamp(1.625rem, 1.3823rem + 1.0356vw, 2.625rem);          /*  26 | 30.1 |  42 */
   --t-3: clamp(1.25rem, 1.159rem + .3883vw, 1.625rem);             /*  20 | 21.5 |  26 */
   --t-dato: clamp(2.25rem, 1.8252rem + 1.8123vw, 4rem);            /*  36 | 43.1 |  64 */
-  --t-entrada: clamp(1.1875rem, 1.1117rem + .3236vw, 1.5rem);      /*  19 | 20.3 |  24 */
-  --t-cuerpo: clamp(1.0625rem, 1.0322rem + .1294vw, 1.1875rem);    /*  17 | 17.5 |  19 */
-  --t-chico: clamp(.9375rem, .9223rem + .0647vw, 1rem);            /*  15 | 15.3 |  16 */
-  --t-nota: .875rem;                                               /*  14 |   14 |  14, mínimo */
+  --t-entrada: clamp(1.25rem, 1.1742rem + .3236vw, 1.5625rem);     /* 20 | 21.3 | 25 */
+  --t-cuerpo: clamp(1.125rem, 1.0795rem + .1942vw, 1.3125rem);     /* 18 | 18.8 | 21 */
+  --t-chico: clamp(1rem, .9772rem + .0971vw, 1.0938rem);           /* 16 | 16.4 | 17.5 */
+  --t-nota: clamp(.9375rem, .9223rem + .0647vw, 1rem);             /* 15 | 15.3 | 16, mínimo */
 
   /* Interlineado. El manual pide 120% [M p.33 y 34]; se conserva en títulos y se abre en cuerpo */
   --il-display: 1.04;    /* [P] */

@@ -1,0 +1,125 @@
+/* EVSA · Termoformados a la medida. Lo compartido está en base.css */
+
+/* Las imágenes traen aire alrededor: aquí se recortan a la pieza. --p proporción, --w ancho de la pieza dentro de la imagen, --x y --y dónde empieza.
+   Ninguna pasa de --tope de alto */
+.muestra { display: block; overflow: hidden; aspect-ratio: var(--p); width: min(100%, var(--tope) * var(--p)); }
+.muestra img { width: calc(100% / var(--w)); max-width: none; height: auto; max-height: none; border-radius: 0; transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%)); }
+main figure { margin: 0; }
+main figcaption { font: 400 var(--t-chico)/1.45 var(--fuente-titulo); color: var(--texto-2); }
+main figcaption b, .charolas__mas b { display: block; font-size: var(--t-cuerpo); color: var(--texto); }
+
+/* ---------- Encabezado: dos piezas sobre papel, hasta la orilla de la pantalla como los videos de otras páginas ---------- */
+.mesa { container-type: size; position: relative; height: min(var(--tope), max(20rem, 62svh)); border-radius: var(--r-3) 0 0 var(--r-3); overflow: hidden; }
+.mesa .muestra { position: absolute; }
+.mesa__1 { width: min(62cqw, 85cqh * var(--p)); left: 4cqw; top: 4cqh; }
+.mesa__2 { width: min(50cqw, 54cqh * var(--p)); right: 3cqw; bottom: 4cqh; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .mesa { --orilla-foto: var(--r-3) 0 0 var(--r-3); animation: abre 900ms var(--c-entrada) backwards; }
+}
+
+/* ---------- Datos de cada pieza: para qué, material y cuándo ---------- */
+.datos { margin-top: clamp(1.5rem, 2.4vw, 2.25rem); }
+.datos > div { display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--linea); }
+.datos > div:last-child { border-bottom: 1px solid var(--linea); }
+.datos dt { font: 700 var(--t-chico)/1.5 var(--fuente-titulo); }
+.datos dd { margin: 0; font-size: var(--t-chico); line-height: 1.5; color: var(--texto-2); text-wrap: pretty; }
+main h2 + .entrada { margin-top: 1.25rem; }
+
+/* ---------- Charolas: una grande y tres más, del mismo alto y cada una con su ancho ---------- */
+.charolas__cuerpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 5vw, 6rem); align-items: start; }
+.charolas__cuerpo figure { display: grid; justify-items: center; gap: 1rem; }
+.charolas__cuerpo figcaption { width: min(100%, var(--tope) * 1.18); } /* alineado con la charola de arriba */
+.charolas__mas { display: grid; grid-template-columns: 182fr 141fr 136fr; gap: 2rem clamp(2rem, 4.5vw, 5.5rem); margin-top: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+.charolas__mas p { margin-top: 1rem; font: 400 var(--t-chico)/1.45 var(--fuente-titulo); color: var(--texto-2); }
+
+/* ---------- Insertos: el estuche al centro ---------- */
+.insertos { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 11fr) minmax(0, 6fr); gap: 2rem clamp(1.5rem, 3.4vw, 4rem); align-items: center; }
+.insertos .datos { margin: 0; }
+.insertos .datos > div { grid-template-columns: minmax(0, 1fr); gap: .125rem; }
+
+/* ---------- Clamshells y domos, lado a lado, y el blíster abajo ---------- */
+.pareja { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1rem, 1.6vw, 1.75rem); padding-bottom: var(--e-seccion); }
+.placa { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(1.75rem, 3vw, 3rem); padding: clamp(1.75rem, 3vw, 3.25rem); border-radius: var(--r-3); }
+.placa figure { display: grid; justify-items: center; }
+.placa--1 .muestra { max-width: 40rem; }
+.placa--2 figure { margin-inline: calc(clamp(1.75rem, 3vw, 3.25rem) * -.6); } /* el domo se acerca a la orilla de su placa */
+.placa--3 { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; gap: 1.5rem clamp(1.5rem, 4vw, 5rem); align-items: center; padding-block: clamp(1.5rem, 2.2vw, 2.25rem); }
+.placa--3 p { margin-top: .75rem; color: var(--texto-2); }
+.avisos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 5vw, 6rem); margin-top: clamp(1rem, 2vw, 2rem); }
+.avisos dt, .incluye dt { font: 700 var(--t-3)/1.25 var(--fuente-titulo); letter-spacing: -.01em; }
+.avisos > div, .incluye dl > div { padding-top: 1rem; border-top: 1px solid var(--linea); }
+.avisos dd, .incluye dd { margin: .5rem 0 0; max-width: var(--ancho-lectura); color: var(--texto-2); }
+
+/* ---------- Ayuda para elegir ---------- */
+.elegir { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 7rem); align-items: start; }
+.elegir > div > p { margin-top: 1.25rem; }
+.elegir .tabla tbody th { width: 60%; font: 400 var(--t-entrada)/1.35 var(--fuente-texto); }
+.elegir .tabla td { vertical-align: middle; }
+.elegir .tabla a { font: 700 var(--t-3)/1.25 var(--fuente-titulo); letter-spacing: -.01em; }
+.elegir .tabla a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Tamaño: el molde y una pieza, dibujados a la misma escala. 1 mm = --mm ---------- */
+.tamano { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 5vw, 6rem); align-items: center; }
+.tamano > div > * + * { margin-top: 1.25rem; }
+.escala { --cota: 2.5rem; container-type: inline-size; }
+.escala__dibujo { --mm: min((100cqw - 2 * var(--cota) - 2rem) / 1100, var(--tope) / 760); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4rem 2rem; padding: 2.75rem 0 2.75rem; }
+.escala__dibujo > * { position: relative; margin-left: var(--cota); }
+.escala__molde { width: calc(780 * var(--mm)); height: calc(590 * var(--mm)); border: 2px solid var(--texto); border-radius: var(--r-1); background: color-mix(in srgb, var(--texto) 7%, transparent); }
+.escala__molde > i { position: absolute; left: calc(40 * var(--mm)); bottom: calc(40 * var(--mm)); width: calc(216 * var(--mm)); height: calc(279 * var(--mm)); display: grid; place-items: center; padding: .25rem; background: var(--papel); color: var(--navy); font: 700 var(--t-nota)/1.2 var(--fuente-titulo); text-align: center; }
+.escala__pieza { width: calc(320 * var(--mm)); height: calc(140 * var(--mm)); }
+.escala__pieza svg { width: 100%; height: 100%; overflow: visible; }
+.escala small { position: absolute; left: 0; top: calc(100% + .75rem); white-space: nowrap; font: 400 var(--t-nota)/1.35 var(--fuente-titulo); color: var(--texto-2); }
+.escala figcaption { margin-top: 1rem; font-size: var(--t-nota); }
+/* Cota: línea naranja con sus topes y la medida al centro. En la pieza, que es baja, la medida va dentro del perfil */
+.cota { position: absolute; display: grid; place-items: center; border: solid var(--acento); font: 700 var(--t-cuerpo)/1 var(--fuente-titulo); white-space: nowrap; }
+.cota span { background: var(--fondo); }
+.cota--ancho { inset: auto -2px calc(100% + .75rem); height: 1.25rem; border-width: 0 2px; background: linear-gradient(var(--acento), var(--acento)) center / 100% 2px no-repeat; }
+.cota--ancho span { padding-inline: .75rem; }
+.cota--alto { inset: -2px calc(100% + .75rem) -2px auto; width: 1.25rem; border-width: 2px 0; background: linear-gradient(var(--acento), var(--acento)) center / 2px 100% no-repeat; }
+.cota--alto span { writing-mode: vertical-rl; rotate: 180deg; padding-inline: .75rem; }
+.escala__pieza > .cota { inset-block: 0; }
+.escala__pieza > strong { position: absolute; inset: 0 0 12%; display: grid; place-items: center; font: 700 var(--t-cuerpo)/1 var(--fuente-titulo); white-space: nowrap; }
+
+.incluye dd, .avisos dd, .empacado__par figcaption { text-wrap: pretty; }
+.incluye { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.5rem clamp(2rem, 5vw, 6rem); margin-top: clamp(3rem, 5vw, 5.5rem); }
+.incluye h3 { font-size: var(--t-2); }
+.incluye p { margin-top: .625rem; color: var(--texto-2); }
+.incluye dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3.5rem); }
+
+/* ---------- La pieza sola o con el producto ---------- */
+.empacado { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 6vw, 7rem); align-items: center; }
+.empacado > div > p + p { margin-top: 1rem; }
+.empacado__par { display: grid; grid-template-columns: minmax(0, 643fr) minmax(0, 553fr); /* sus proporciones: así las dos miden lo mismo de alto */ gap: clamp(1.25rem, 3vw, 3.5rem); align-items: start; }
+.empacado__par .muestra { width: min(100%, 26rem * var(--p)); }
+.empacado__par figcaption { margin-top: 1.25rem; }
+.empacado__par figcaption b { font-size: var(--t-3); line-height: 1.25; margin-bottom: .25rem; }
+.empacado__par .enlace { display: inline-block; margin-top: .5rem; }
+
+@media (max-width: 1200px) {
+  .insertos { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .insertos > div { grid-area: 1 / 1; align-self: end; } .insertos .datos { grid-area: 2 / 1; align-self: start; } .insertos figure { grid-area: 1 / 2 / span 2; }
+}
+@media (max-width: 900px) {
+  .mesa { border-radius: 0; height: min(var(--tope), 62vw); }
+  .charolas__cuerpo, .pareja, .elegir, .tamano, .incluye, .empacado { grid-template-columns: minmax(0, 1fr); }
+  /* en tableta cada placa va a lo ancho, con la pieza a un lado */
+  .placa--1, .placa--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2rem; }
+  .placa--2 figure { margin-inline: 0; }
+  .placa--3 { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+  .placa--3 figure { grid-row: 1 / span 2; } .placa--3 .boton { justify-self: start; }
+  .placa .datos > div { grid-template-columns: 5.25rem minmax(0, 1fr); gap: .75rem; }
+}
+@media (max-width: 768px) { .elegir .tabla tbody th { width: auto; } }
+@media (max-width: 600px) {
+  .mesa { height: min(var(--tope), 80vw); }
+  .mesa__1 { width: 60cqw; } .mesa__2 { width: 48cqw; }
+  .charolas__mas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+  .charolas__mas li:first-child { grid-column: 1 / -1; }
+  .insertos, .placa--1, .placa--2, .placa--3 { grid-template-columns: minmax(0, 1fr); }
+  .insertos > *, .insertos figure, .insertos .datos, .placa--3 figure { grid-area: auto; }
+  .placa { gap: 1.5rem; padding: 1.5rem 1.25rem 1.75rem; }
+  .placa--2 figure { order: -1; }
+  .datos > div { grid-template-columns: 5.25rem minmax(0, 1fr); gap: .75rem; }
+  .avisos, .incluye dl { grid-template-columns: minmax(0, 1fr); }
+  .escala__dibujo { --mm: calc((100cqw - var(--cota)) / 785); } /* el dibujo en dos pisos, a la misma escala */
+}
