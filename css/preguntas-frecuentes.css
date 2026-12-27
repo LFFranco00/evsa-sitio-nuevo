@@ -1,0 +1,7 @@
+/* EVSA · preguntas frecuentes. Lo común (preguntas que se abren y fila de temas) vive en base.css */
+.temas { display: grid; gap: clamp(3rem, 6vw, 6rem); }
+/* cada tema con una muestra de lo que se habla: quien baja rápido sabe en cuál va */
+.tema { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.tema img { flex: none; width: clamp(72px, 8vw, 120px); height: clamp(72px, 8vw, 120px); padding: .25rem; object-fit: contain; border-radius: var(--r-2); background: var(--papel); }
+.tema + .entrada { margin-top: 1rem; }
+.tema + .pregs { margin-top: clamp(1.25rem, 2.4vw, 2.25rem); }

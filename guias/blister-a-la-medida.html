@@ -29,9 +29,11 @@
 <link rel="preload" href="/evsa-sitio-nuevo/fuentes/HankenGrotesk-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/evsa-sitio-nuevo/css/tokens.css">
 <link rel="stylesheet" href="/evsa-sitio-nuevo/css/base.css">
+<link rel="stylesheet" href="/evsa-sitio-nuevo/css/guias.css">
 <noscript><style>picture + video { display: none; }</style></noscript>
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="/evsa-sitio-nuevo/js/base.js"></script>
+<script type="module" src="/evsa-sitio-nuevo/js/guias.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.evsamexico.com/guias/blister-a-la-medida#pagina","url":"https://www.evsamexico.com/guias/blister-a-la-medida","name":"Blíster a la medida: tipos, rPET o PVC y molde","description":"Qué tipo de blíster le conviene, cómo elegir entre PET 100% reciclado (rPET) y PVC, qué define el molde y cuándo comprar solo el blíster.","inLanguage":"es-MX","isPartOf":{"@id":"https://www.evsamexico.com/#website"},"about":{"@id":"https://www.evsamexico.com/#organization"},"primaryImageOfPage":"https://www.evsamexico.com/img/og/guias-blister-a-la-medida.jpg","breadcrumb":{"@id":"https://www.evsamexico.com/guias/blister-a-la-medida#migas"}},{"@type":"BreadcrumbList","@id":"https://www.evsamexico.com/guias/blister-a-la-medida#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.evsamexico.com/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://www.evsamexico.com/guias"},{"@type":"ListItem","position":3,"name":"Blíster a la medida","item":"https://www.evsamexico.com/guias/blister-a-la-medida"}]},{"@type":"Article","@id":"https://www.evsamexico.com/guias/blister-a-la-medida#articulo","headline":"Blíster a la medida: tipos, materiales y cuándo mandarlo a empacar","description":"Qué tipo de blíster le conviene, cómo elegir entre PET 100% reciclado (rPET) y PVC, qué define el molde y cuándo comprar solo el blíster.","image":"https://www.evsamexico.com/img/og/guias-blister-a-la-medida.jpg","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","@id":"https://www.evsamexico.com/#organization","name":"EVSA Packing & Logistics","url":"https://www.evsamexico.com/"},"publisher":{"@type":"Organization","@id":"https://www.evsamexico.com/#organization","name":"EVSA Packing & Logistics","url":"https://www.evsamexico.com/"},"mainEntityOfPage":{"@id":"https://www.evsamexico.com/guias/blister-a-la-medida#pagina"},"inLanguage":"es-MX"}]}</script>
 </head>
 
@@ -48,8 +50,7 @@
         <nav class="menu__paginas" aria-label="Principal">
           <a href="/evsa-sitio-nuevo/capacidades" data-pieza="blister-baterias"><span>Capacidades</span></a>
           <a href="/evsa-sitio-nuevo/blister" data-pieza="blister"><span>Blíster</span></a>
-          <a href="/evsa-sitio-nuevo/#proyectos" data-pieza="multipaquete-regalo"><span>Proyectos</span></a>
-          <a href="/evsa-sitio-nuevo/planta" data-pieza="exhibidor-blisters"><span>Planta</span></a>
+          <a href="/evsa-sitio-nuevo/ubicacion" data-pieza="exhibidor-blisters"><span>Ubicación</span></a>
           <a href="/evsa-sitio-nuevo/calidad" data-pieza="loteo"><span>Calidad</span></a>
           <a href="/evsa-sitio-nuevo/sobre-evsa" data-pieza="manga-six-pack"><span>Nosotros</span></a>
           <a href="/evsa-sitio-nuevo/guias" data-pieza="etiquetado" aria-current="page"><span>Guías</span></a>
@@ -66,7 +67,7 @@
     <div class="cabeza__acciones">
       <a class="boton boton--1" href="/evsa-sitio-nuevo/contacto">Contáctenos</a>
       <a class="idioma" href="/evsa-sitio-nuevo/en/guides/custom-blister-packs" hreflang="en" lang="en" aria-label="English version" title="English version"><img src="/evsa-sitio-nuevo/img/banderas/es.webp" width="192" height="192" alt=""></a>
-      <button class="boton boton--2 cabeza__abrir" type="button" aria-expanded="false" aria-controls="menu"><span class="cabeza__palabras"><span>Menú</span><span aria-hidden="true">Cerrar</span></span><i aria-hidden="true"></i></button>
+      <button class="boton boton--2 cabeza__abrir" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i></button>
     </div>
   </div>
 </header>
@@ -96,9 +97,9 @@
 <h2 id="tipos">¿Qué tipo de blíster le conviene?</h2>
 <p>Depende de tres cosas: cuánto pesa la pieza, cuánto espacio impreso necesita y si va a sellar con máquina.</p>
 <table class="tabla"><thead><tr><th>Tipo</th><th>Le conviene si</th><th>No tanto si</th></tr></thead><tbody>
-<tr><th scope="row">Sellado a tarjeta</th><td data-col="Le conviene si">La pieza es ligera, va colgada y se empaca en volumen</td><td data-col="No tanto si">El producto debe verse también por atrás</td></tr>
-<tr><th scope="row">Atrapado entre dos tarjetas</th><td data-col="Le conviene si">Quiere cubrir la orilla del plástico y tener más cartón impreso</td><td data-col="No tanto si">Busca la menor cantidad de cartón</td></tr>
-<tr><th scope="row">Tipo almeja</th><td data-col="Le conviene si">El producto se ve por los dos lados o no quiere sellar a tarjeta</td><td data-col="No tanto si">Necesita mucho texto. Le hará falta un inserto impreso</td></tr>
+<tr><th scope="row"><span class="con-muestra"><img src="/evsa-sitio-nuevo/img/empaques/blister-baterias-640.webp" width="640" height="640" alt="" loading="lazy"><span>Sellado a tarjeta</span></span></th><td data-col="Le conviene si">La pieza es ligera, va colgada y se empaca en volumen</td><td data-col="No tanto si">El producto debe verse también por atrás</td></tr>
+<tr><th scope="row"><span class="con-muestra"><img src="/evsa-sitio-nuevo/img/empaques/blister-rastrillo-640.webp" width="640" height="640" alt="" loading="lazy"><span>Atrapado entre dos tarjetas</span></span></th><td data-col="Le conviene si">Quiere cubrir la orilla del plástico y tener más cartón impreso</td><td data-col="No tanto si">Busca la menor cantidad de cartón</td></tr>
+<tr><th scope="row"><span class="con-muestra"><img src="/evsa-sitio-nuevo/img/empaques/blister-almeja-640.webp" width="640" height="640" alt="" loading="lazy"><span>Tipo almeja</span></span></th><td data-col="Le conviene si">El producto se ve por los dos lados o no quiere sellar a tarjeta</td><td data-col="No tanto si">Necesita mucho texto. Le hará falta un inserto impreso</td></tr>
 </tbody></table>
 <p>La almeja (<span lang="en">clamshell</span>) son dos mitades de plástico, unidas por un costado, que cierran sobre el producto. EVSA también hace blíster tipo folder, a la medida de su producto.</p>
 <figure class="foto entra"><img src="/evsa-sitio-nuevo/img/empaques/blister-tipos-1024.webp" srcset="/evsa-sitio-nuevo/img/empaques/blister-tipos-640.webp 640w, /evsa-sitio-nuevo/img/empaques/blister-tipos-1024.webp 1024w, /evsa-sitio-nuevo/img/empaques/blister-tipos-1500.webp 1500w" sizes="(max-width: 900px) 92vw, 46rem" width="1024" height="765" alt="Seis blísters de muestra: rastrillo, kit de viaje, dos de baterías y uno de cepillos interdentales con tarjeta impresa, y un blíster transparente tipo almeja" loading="lazy"><figcaption>Cinco muestras con tarjeta impresa y, al frente a la izquierda, una tipo almeja: puro plástico, sin tarjeta.</figcaption></figure>
@@ -117,7 +118,7 @@
 <p>El molde es la pieza que da forma a la lámina caliente. Se hace para un producto y un acomodo: si cambia el tamaño, el número de piezas o el lugar del colgador, hay que ajustarlo o hacer otro.</p>
 <figure class="foto entra"><img src="/evsa-sitio-nuevo/img/planta/lamina-de-blister-1600.webp" srcset="/evsa-sitio-nuevo/img/planta/lamina-de-blister-800.webp 800w, /evsa-sitio-nuevo/img/planta/lamina-de-blister-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 46rem" width="1600" height="1067" alt="Una lámina transparente con varias cavidades sale de una termoformadora azul mientras una persona la recibe"><figcaption>La termoformadora de EVSA entrega la lámina con las cavidades ya formadas.</figcaption></figure>
 <p>Para diseñarlo, reúna esto:</p>
-<ul>
+<ul class="desliza">
 <li><b>El producto final,</b> no un dibujo. Si hay variación entre piezas, mande la más grande y la más chica.</li>
 <li><b>Cuántas piezas lleva</b> cada blíster y en qué posición deben verse.</li>
 <li><b>Cómo se exhibe:</b> colgado, de pie o dentro de un exhibidor.</li>
@@ -129,7 +130,7 @@
 
 <h2 id="prototipo">¿Qué probar en el prototipo?</h2>
 <p>Apruebe una pieza física, con su producto y su tarjeta, antes de producir. EVSA hace prototipos para presentaciones nuevas. Revise seis puntos:</p>
-<ol>
+<ol class="desliza">
 <li>El producto entra sin forzarlo y no se mueve al agitar el empaque.</li>
 <li>El sello aguanta. Al despegarlo, el cartón debe desgarrarse. Si el plástico se separa limpio, revise el sellado.</li>
 <li>Cuelga derecho, con el peso real.</li>
@@ -139,7 +140,7 @@
 </ol>
 
 <h2 id="comprar-o-empacar">¿Comprar el blíster o mandarlo a empacar?</h2>
-<table class="tabla"><thead><tr><th>Su situación</th><th>Le conviene</th></tr></thead><tbody>
+<table class="tabla tabla--par"><thead><tr><th>Su situación</th><th>Le conviene</th></tr></thead><tbody>
 <tr><th scope="row">Ya tiene selladora, personal y espacio</th><td data-col="Le conviene">Comprar solo el blíster</td></tr>
 <tr><th scope="row">El producto no puede salir de su planta</th><td data-col="Le conviene">Comprar solo el blíster</td></tr>
 <tr><th scope="row">Su línea está llena o es una campaña con fecha</th><td data-col="Le conviene">Mandarlo a empacar</td></tr>
@@ -150,9 +151,11 @@
 
 <h2 id="al-recibirlo">¿Qué revisar cuando recibe el blíster?</h2>
 <p>Compare cada lote contra la muestra aprobada antes de subirlo a la línea. Revise que las piezas se separen sin atorarse, que la orilla esté plana, que no haya rayas al frente y que el producto entre igual que en el prototipo.</p>
+<figure class="muestra"><div><img src="/evsa-sitio-nuevo/img/empaques/blister-charolas-640.webp" width="640" height="640" alt="Un blíster de seis cavidades de pie y varios apilados, transparentes y sin producto" loading="lazy"></div><figcaption>Blíster apilado, como llega a la línea.</figcaption></figure>
 <p>Fije desde el pedido cuántas piezas va a muestrear. Como referencia, EVSA revisa los materiales que recibe con muestreo ANSI nivel S2 y AQL 0.065, y registra el lote. Vea <a href="/evsa-sitio-nuevo/calidad#recepcion">cómo inspeccionamos</a>.</p>
 <h2 id="otras-piezas">¿Y si necesita un clamshell, una charola, un domo o un inserto?</h2>
 <p>Se forman igual que el blíster: una lámina caliente toma la forma de un molde. EVSA también forma clamshells, charolas, domos e insertos a la medida.</p>
+<figure class="muestra"><div><img src="/evsa-sitio-nuevo/img/empaques/pieza-clamshell-moras-640.webp" width="640" height="640" alt="Clamshell transparente con ventilas y etiqueta EVSA, lleno de moras azules" loading="lazy"><img src="/evsa-sitio-nuevo/img/empaques/pieza-charola-comida-640.webp" width="640" height="640" alt="Charola azul marino con tres divisiones y su tapa transparente levantada" loading="lazy"><img src="/evsa-sitio-nuevo/img/empaques/pieza-domo-panaderia-640.webp" width="640" height="640" alt="Pastel de chocolate bajo un domo transparente, sobre una base azul marino" loading="lazy"></div></figure>
 <p>Vea <a href="/evsa-sitio-nuevo/termoformados">qué pieza le conviene</a> o la <a href="/evsa-sitio-nuevo/guias/termoformado-a-la-medida">guía de termoformado</a>, con el tamaño de molde y los materiales.</p>
 <div class="fuentes"><p>Fuentes, en inglés: <a href="https://www.rohrer.com/blog/plastics-glossary/" target="_blank" rel="noopener">plásticos para empaque termoformado</a>, Rohrer. <a href="https://now.aiccbox.org/?p=5553" target="_blank" rel="noopener">Sellado de tarjetas de blíster</a>, AICC. <a href="https://plasticsrecycling.org/apr-design-hub/apr-design-guide/pvc-rigid/" target="_blank" rel="noopener">Guía de PVC rígido</a> y <a href="https://plasticsrecycling.org/apr-design-hub/apr-design-guide/pet-rigid/" target="_blank" rel="noopener">guía de PET rígido</a>, Association of Plastic Recyclers. <a href="https://formlabs.com/global/blog/prototyping-vacuum-forming/" target="_blank" rel="noopener">Diseño de moldes para termoformado</a>, Formlabs.</p></div>
 </article></div>
@@ -165,10 +168,10 @@
 
 <section class="seccion" aria-labelledby="t-mas"><div class="caja">
 <h2 id="t-mas">Siga con estas guías</h2>
-<ul class="guias">
-<li><a href="/evsa-sitio-nuevo/guias/manga-blister-o-etiqueta"><b>Manga, blíster o etiqueta: cuál le conviene a su producto</b><span>Cuál le conviene según lo que su producto necesita.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
-<li><a href="/evsa-sitio-nuevo/guias/promociones-y-exhibidores"><b>Cómo empacar una promoción: multipaquetes, kits y exhibidores</b><span>Qué definir para que un paquete llegue listo a la tienda.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
-<li><a href="/evsa-sitio-nuevo/guias/que-necesita-para-empezar"><b>Qué necesita para empezar un proyecto de empaque</b><span>Los datos para la primera plática y lo que define el costo.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+<ul class="guias guias--fotos">
+<li><a href="/evsa-sitio-nuevo/guias/manga-blister-o-etiqueta"><img src="/evsa-sitio-nuevo/img/empaques/manga-six-pack-640.webp" width="640" height="640" alt="" loading="lazy"><b>Manga, blíster o etiqueta: cuál le conviene a su producto</b><span>Cuál le conviene según lo que su producto necesita.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+<li><a href="/evsa-sitio-nuevo/guias/promociones-y-exhibidores"><img src="/evsa-sitio-nuevo/img/empaques/multipaquete-regalo-640.webp" width="640" height="640" alt="" loading="lazy"><b>Cómo empacar una promoción: multipaquetes, kits y exhibidores</b><span>Qué definir para que un paquete llegue listo a la tienda.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+<li><a href="/evsa-sitio-nuevo/guias/que-necesita-para-empezar"><img src="/evsa-sitio-nuevo/img/empaques/kit-viaje-640.webp" width="640" height="640" alt="" loading="lazy"><b>Qué necesita para empezar un proyecto de empaque</b><span>Los datos para la primera plática y lo que define el costo.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
 </ul></div></section>
 <section class="cierre" data-superficie="verde"><div class="caja"><div><h2>¿Tiene un producto que necesita blíster?</h2><p class="entrada">Cuéntenos qué pieza es, cuántas necesita y si las empaca usted o nosotros.</p></div><a class="boton boton--1" href="/evsa-sitio-nuevo/contacto">Hablemos de su proyecto</a></div></section>
 </main>
@@ -178,7 +181,7 @@
     <div class="pie__cuerpo">
       <div class="pie__logo"><img src="/evsa-sitio-nuevo/img/marca/logo-oscuro.svg" width="1156" height="342" alt="EVSA Packing &amp; Logistics" loading="lazy"><p>Co-packer mexicano desde 2004. Protegemos la imagen detrás de cada gran producto.</p></div>
       <div><h2>Capacidades</h2><ul><li><a href="/evsa-sitio-nuevo/capacidades#mangas">Mangas termoencogibles</a></li><li><a href="/evsa-sitio-nuevo/capacidades#blister">Empaque de blíster</a></li><li><a href="/evsa-sitio-nuevo/blister">Blíster</a></li><li><a href="/evsa-sitio-nuevo/termoformados">Termoformados</a></li><li><a href="/evsa-sitio-nuevo/capacidades#multipaquetes">Multipaquetes</a></li><li><a href="/evsa-sitio-nuevo/capacidades#etiquetado">Etiquetado</a></li><li><a href="/evsa-sitio-nuevo/capacidades#reempaque">Reempaque</a></li><li><a href="/evsa-sitio-nuevo/capacidades#exhibidores">Exhibidores</a></li><li><a href="/evsa-sitio-nuevo/capacidades#loteo">Loteo</a></li><li><a href="/evsa-sitio-nuevo/capacidades#maquila-ligera">Maquila ligera</a></li></ul></div>
-      <div><h2>Conózcanos</h2><ul><li><a href="/evsa-sitio-nuevo/#proyectos">Proyectos</a></li><li><a href="/evsa-sitio-nuevo/capacidades#industrias">Industrias</a></li><li><a href="/evsa-sitio-nuevo/planta">Planta</a></li><li><a href="/evsa-sitio-nuevo/calidad">Calidad</a></li><li><a href="/evsa-sitio-nuevo/sobre-evsa">Nosotros</a></li><li><a href="/evsa-sitio-nuevo/guias">Guías</a></li><li><a href="/evsa-sitio-nuevo/preguntas-frecuentes">Preguntas frecuentes</a></li></ul></div>
+      <div><h2>Conózcanos</h2><ul><li><a href="/evsa-sitio-nuevo/capacidades#proyectos">Proyectos</a></li><li><a href="/evsa-sitio-nuevo/capacidades#industrias">Industrias</a></li><li><a href="/evsa-sitio-nuevo/ubicacion">Ubicación</a></li><li><a href="/evsa-sitio-nuevo/calidad">Calidad</a></li><li><a href="/evsa-sitio-nuevo/compras">Datos para compras</a></li><li><a href="/evsa-sitio-nuevo/sobre-evsa">Nosotros</a></li><li><a href="/evsa-sitio-nuevo/guias">Guías</a></li><li><a href="/evsa-sitio-nuevo/preguntas-frecuentes">Preguntas frecuentes</a></li></ul></div>
       <div class="pie__contacto"><h2>Contacto</h2>
         <address>Autopista México-Querétaro km&nbsp;30, Bodega&nbsp;2A<br>Parque Industrial San Martín Obispo Park&nbsp;II<br>Cuautitlán Izcalli, Estado de México, C.P.&nbsp;54763</address>
         <ul><li><a href="mailto:mfranco@evsamexico.com">mfranco@evsamexico.com</a></li><li><a href="https://www.linkedin.com/company/evsa-packing-logistics" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="/evsa-sitio-nuevo/contacto">Hablemos de su proyecto</a></li></ul></div>

@@ -42,7 +42,7 @@ export const ingles = document.documentElement.lang.startsWith('en'), t = (es, e
       if (a) { zona.style.setProperty('--e', '300ms'); setTimeout(() => zona.style.removeProperty('--e'), 600); } /* al abrir, el empaque espera a los primeros nombres */
       const hueco = innerWidth - raiz.clientWidth; document.body.style.paddingRight = a && hueco ? hueco + 'px' : ''; /* con barra de scroll visible, quitarla no recorre la página */
       m.classList.toggle('abierto', a); raiz.classList.toggle('con-menu', a); b.setAttribute('aria-expanded', a); detras.forEach((e) => { e.inert = a; });
-      $$('.cabeza__palabras span', b).forEach((s, i) => s.setAttribute('aria-hidden', a === !i)); barra.content = a ? '#1A1948' : '#FFFFFF';
+      barra.content = a ? '#1A1948' : '#FFFFFF';
       if (a) { dentro.scrollTop = 0; $$('.va', m).forEach((x) => x.classList.remove('va')); para(zona.dataset.pieza); }
     };
     b.onclick = () => { const a = !abierto(); pon(a); if (a) ($('[aria-current]', m) || $('.menu__paginas a', m)).focus({ preventScroll: true }); else b.focus({ preventScroll: true }); };
@@ -68,6 +68,55 @@ export const ingles = document.documentElement.lang.startsWith('en'), t = (es, e
     });
     addEventListener('pagehide', () => pon(false, true)); /* al regresar con "atrás" la página vuelve sin el menú encima */
     addEventListener('resize', () => { if (abierto() && getComputedStyle(b).display === 'none') pon(false, true); });
+  }
+}
+
+/* ---------- Preguntas: en teléfono y iPad de pie se ve la lista y cada respuesta se abre al tocarla ----------
+   Sirve para cualquier <dl class="pregs">. En pantallas anchas siguen abiertas. La forma está en base.css */
+{
+  const grupos = $$('.pregs > div').map((d, i) => ({ d, titulo: $('dt h3', d) || $('dt', d), r: $('dd', d), i })).filter((x) => x.titulo && x.r), angosta = matchMedia('(max-width: 900px)');
+  if (grupos.length) {
+    const abre = (x, a) => { x.b?.setAttribute('aria-expanded', a); if (a) x.r.removeAttribute('hidden'); else x.r.setAttribute('hidden', 'until-found'); };
+    const pedida = () => { const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))), x = e && grupos.find((g) => g.d === e || g.d.contains(e)); if (x?.b) abre(x, true); };
+    const arma = () => {
+      for (const x of grupos) {
+        if (angosta.matches && !x.b) {
+          x.r.id ||= 'respuesta-' + x.i; const b = x.b = document.createElement('button'), s = document.createElement('span');
+          b.type = 'button'; b.className = 'pregs__abre'; b.setAttribute('aria-controls', x.r.id); s.append(...x.titulo.childNodes); b.append(s, document.createElement('i')); x.titulo.append(b);
+          b.onclick = () => abre(x, b.getAttribute('aria-expanded') !== 'true'); x.r.addEventListener('beforematch', () => abre(x, true)); abre(x, false);
+        } else if (!angosta.matches && x.b) { x.titulo.replaceChildren(...x.b.firstChild.childNodes); x.b = null; x.r.removeAttribute('hidden'); }
+      }
+      $$('.pregs').forEach((l) => l.classList.toggle('pregs--lista', angosta.matches)); pedida();
+    };
+    arma(); angosta.addEventListener('change', arma); addEventListener('hashchange', pedida);
+    addEventListener('click', (e) => { const a = e.target.closest?.('a[href*="#"]'); if (a && a.hash === location.hash && a.pathname === location.pathname) pedida(); }); /* el mismo enlace otra vez: la dirección no cambia */
+  }
+}
+
+/* ---------- Índice de guías, preguntas y aviso: marca en qué parte va. En teléfono y iPad de pie es una barra que se abre ---------- */
+{
+  const n = $('.articulo > .indice');
+  if (n) {
+    const enlaces = $$('a', n), fila = n.matches('.indice--temas'), partes = enlaces.map((a) => document.getElementById(a.hash.slice(1))), texto = n.parentElement, rotulo = $('p', n)?.textContent; let b, donde, aqui = -2, pide;
+    if (!fila) {
+      const lista = document.createElement('div'); lista.className = 'indice__lista'; lista.id = 'indice-lista'; lista.hidden = true;
+      n.insertAdjacentHTML('beforeend', '<button class="indice__abre" type="button" aria-expanded="false" aria-controls="indice-lista"><span></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button><i class="indice__avance"></i>');
+      b = $('.indice__abre', n); donde = $('span', b); n.append(lista);
+      const angosta = matchMedia('(max-width: 900px)'), pon = (a) => { b.setAttribute('aria-expanded', a); lista.hidden = !a; };
+      const arma = () => { pon(false); if (angosta.matches) lista.append(...enlaces); else b.before(...enlaces); }; arma(); angosta.addEventListener('change', arma);
+      b.onclick = () => pon(lista.hidden); lista.addEventListener('click', (e) => { if (e.target.closest('a')) pon(false); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lista.hidden) { pon(false); b.focus(); } });
+      addEventListener('pointerdown', (e) => { if (!lista.hidden && !n.contains(e.target)) pon(false); });
+      n.addEventListener('focusout', (e) => { if (!lista.hidden && e.relatedTarget && !n.contains(e.relatedTarget)) pon(false); });
+    }
+    const mira = () => {
+      pide = 0; const linea = innerHeight * .4, q = texto.getBoundingClientRect(); let k = -1; partes.forEach((e, i) => { if (e && e.getBoundingClientRect().top < linea) k = i; });
+      n.style.setProperty('--p', entre(-q.top / Math.max(1, q.height - innerHeight)).toFixed(3));
+      if (k === aqui) return; aqui = k; enlaces.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (donde) donde.textContent = k < 0 ? rotulo : enlaces[k].textContent;
+      if (fila && n.scrollWidth > n.clientWidth) { const a = enlaces[Math.max(0, k)]; n.scrollTo({ left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior: quieto ? 'instant' : 'smooth' }); }
+    };
+    mira(); for (const g of ['scroll', 'resize']) addEventListener(g, () => { pide ||= requestAnimationFrame(mira); }, { passive: true });
   }
 }
 
@@ -226,6 +275,7 @@ if (!quieto && cuerpo) {
     ['sube', 'h2, h3, .nos-grande, .ligera__frase, .etiq__cifra'],
     ['llega', '.texto li, .fuentes, section p:not(.texto p), figcaption, address, .acciones, .parada__texto > .enlace, section .boton, .entra'],
   ];
+  if (matchMedia('(max-width: 600px)').matches) REPARTO.unshift(['llega', '.desliza, .texto .tabla:not(.tabla--par)']); /* en teléfono son tarjetas que se deslizan: entran juntas */
   const FUERA = '#portada, dialog, .solo-lector, .migas, .indice, .salto, .ruta, .alcance__vista';
   for (const [gesto, donde] of REPARTO) for (const e of $$(donde, cuerpo)) if (!e.closest('[data-gesto], ' + FUERA) && !$('[data-gesto]', e) && getComputedStyle(e).clipPath === 'none') e.dataset.gesto = gesto; /* un recorte propio es un texto solo para lector */
 

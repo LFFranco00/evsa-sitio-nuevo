@@ -4,6 +4,10 @@
    - Si la escena no cabe en la pantalla o no hay cuadros, quedan la lista completa y la imagen fija. */
 import { $, $$, quieto, entre } from './base.js';
 import { Secuencia, alLienzo } from './secuencia.js';
+import { desliza } from './telefono.js';
+/* En teléfono, cada grupo de piezas se desliza con el dedo */
+$$('.piezas ul').forEach((u) => desliza(u, u.previousElementSibling.textContent));
+
 const zona = $('.molde');
 if (!quieto && zona) {
   const CUADROS = 60, CLAVE = [0, 28, 38, 59]; // el cuadro de cada etapa. En el 39 ya asoma arriba la siguiente pieza que cae

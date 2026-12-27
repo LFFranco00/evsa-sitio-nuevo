@@ -1,8 +1,27 @@
-/* EVSA · /sobre-evsa: la historia en tres logos se arma con el scroll.
+/* EVSA · /sobre-evsa: las tarjetas de valores y la historia en tres logos, que se arma con el scroll. De la historia:
    - Los logos salen de sus propios archivos (los mismos <img>). Cada pieza se descubre con un recorte que sigue su trazo: nada se estira, gira ni cambia de color.
    - Al terminar se quita lo de aquí y queda el <img>, igual que el archivo. Sin JavaScript o con menos movimiento, el <img> nunca se toca.
    - El scroll no se detiene. Avanza una vez y no se regresa. Con calma, cada logo se toma sus 700 ms; con prisa se apura lo necesario: ninguno sale de la pantalla a medias. */
-import { $, $$, quieto, entre } from './base.js';
+import { $, $$, quieto, entre, t as di } from './base.js';
+
+/* ---------- Valores: en teléfono y iPad parado son tarjetas que se pasan con el dedo (la forma está en el css) ----------
+   Aquí van la barra, que dice cuánto se ha visto, y las dos flechas, para el teclado y para quien no desliza. Sin JavaScript las tarjetas se pasan igual */
+{
+  const tira = $('.nos-valores');
+  if (tira) {
+    const mando = document.createElement('div'), flecha = (d) => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`; mando.className = 'nos-mando';
+    mando.innerHTML = `<div class="nos-mando__barra" aria-hidden="true"><i></i></div><button type="button" aria-label="${di('Valor anterior', 'Previous value')}">${flecha('M12 4l-6 6 6 6')}</button><button type="button" aria-label="${di('Valor siguiente', 'Next value')}">${flecha('M8 4l6 6-6 6')}</button>`;
+    tira.after(mando); const barra = $('i', mando), [antes, sigue] = $$('button', mando);
+    const paso = (d) => { const [a, b] = tira.children; tira.scrollBy({ left: d * (b.offsetLeft - a.offsetLeft), behavior: quieto ? 'instant' : 'smooth' }); };
+    antes.onclick = () => paso(-1); sigue.onclick = () => paso(1);
+    const pinta = () => {
+      const x = tira.scrollLeft, todo = tira.scrollWidth, ve = tira.clientWidth; if (todo <= ve) return;
+      barra.style.setProperty('--ve', ve / todo * 100 + '%'); barra.style.setProperty('--va', entre(x / (todo - ve)) * (todo / ve - 1) * 100 + '%');
+      antes.setAttribute('aria-disabled', x < 8); sigue.setAttribute('aria-disabled', x > todo - ve - 8);
+    };
+    tira.addEventListener('scroll', pinta, { passive: true }); addEventListener('resize', pinta); pinta();
+  }
+}
 
 /* Una pieza: { de: qué dibujos del archivo, en: la zona que le toca, va: por dónde pasa la pluma, w: su ancho, t: [empieza, termina], desde: de dónde llega } */
 const arco = (cx, cy, r, a, b, n = 28) => Array.from({ length: n + 1 }, (_, i) => { const g = (a + (b - a) * i / n) * Math.PI / 180; return [cx + r * Math.cos(g), cy + r * Math.sin(g)]; });

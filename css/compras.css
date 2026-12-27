@@ -1,0 +1,205 @@
+/* EVSA · Compras: una hoja de datos para quien tiene un formato de alta abierto al lado.
+   La pregunta va a la izquierda y la respuesta a la derecha; cada dato tiene su botón de copiar (compras.js) y todo se puede imprimir. */
+.com-inicio, .com-tramo { --com-aire: clamp(2.75rem, min(5vw, 10vh), 5.5rem); --com-letra: clamp(1.0625rem, 1rem + .18vw, 1.25rem); }
+
+/* ---------- Inicio: al entrar ya se ve la ficha completa ---------- */
+.com-inicio { padding-bottom: var(--com-aire); }
+.com-inicio > .caja { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 1.75rem clamp(2rem, 4vw, 5rem); }
+.com-inicio .migas { margin-bottom: clamp(1rem, 1.8vw, 2rem); }
+.com-inicio h1 { font-size: min(calc(var(--t-display) * .8), 7vh); max-width: none; }
+.com-inicio .entrada { margin-top: 1.25rem; }
+.com-ficha { --com-renglon: clamp(.4375rem, 1.04vh, .75rem); grid-area: 1 / 2 / span 2; align-self: start; padding: clamp(1.25rem, min(2vw, 3.4vh), 2.25rem) clamp(1.25rem, 2.2vw, 2.5rem); border-radius: var(--r-3); }
+.com-ficha__cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; margin-bottom: clamp(.5rem, 1.4vh, .875rem); }
+.js .com-ficha__cabeza { min-height: var(--boton2-alto); }
+.com-ficha h2 { font-size: var(--t-3); line-height: 1.25; }
+
+/* Índice: a dónde ir por lo que falta */
+.com-indice ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); }
+.com-indice a { display: flex; align-items: center; height: 100%; min-height: 44px; padding-block: .5rem; border-top: 1px solid var(--linea); font: 700 var(--t-chico)/1.25 var(--fuente-titulo); text-decoration: none; }
+.com-indice a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+
+.com-imprime { margin-top: 1.25rem; min-height: 32px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.com-imprime:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Tabla de dato y respuesta ---------- */
+.com-datos, .com-sellos { width: 100%; border-collapse: collapse; font-family: var(--fuente-titulo); }
+.com-datos thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.com-datos th, .com-datos td { padding: var(--com-renglon, 1rem) 0; border-top: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.com-datos th { width: 1%; padding-right: 1.25rem; white-space: nowrap; font-weight: 400; font-size: var(--t-chico); line-height: 1.5; color: var(--texto-2); }
+.com-datos td { position: relative; font-weight: 600; font-size: var(--com-letra); line-height: 1.4; }
+.js .com-datos td { padding-right: 2.5rem; } /* el lugar del botón se aparta desde el principio: al llegar no mueve el texto */
+.com-tramo .com-datos th { padding-right: 2.5rem; }
+.com-tramo .com-datos tr:last-child > * { border-bottom: 1px solid var(--linea); }
+
+/* Copiar: dos cuadros encimados, con las proporciones del símbolo de EVSA */
+.com-copia { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; color: var(--texto-2); transition: background-color var(--d-1), color var(--d-1); }
+.com-copia:hover { background: color-mix(in srgb, var(--texto) 12%, transparent); color: var(--texto); }
+.com-copia svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.com-copia .ya, .com-copia.lista .no { display: none; }
+.com-copia.lista { color: var(--texto); }
+.com-copia.lista .ya { display: block; stroke-width: 2.5; }
+:is(td, p) > .com-copia { position: absolute; right: -8px; top: calc(var(--com-renglon, 1rem) + .7em - 18px); }
+p > .com-copia { --com-renglon: 0px; }
+.com-todo { display: inline-grid; justify-self: start; }
+.com-todo span { grid-area: 1 / 1; }
+.com-todo span + span, .com-todo.lista span { visibility: hidden; }
+.com-todo.lista span + span { visibility: visible; }
+
+/* ---------- Tramos: pregunta y respuesta ---------- */
+.com-tramo { padding-block: var(--com-aire); }
+#servicios { padding-top: 0; scroll-margin-top: calc(var(--ancla) + 2rem); } /* sigue en blanco: el aire ya lo puso el inicio */
+.com-tramo > .caja { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 4vw, 5rem); align-items: start; }
+.com-tramo h2 { font-size: var(--t-2); line-height: 1.15; }
+.com-pregunta { display: grid; gap: 1rem; max-width: 34rem; position: sticky; top: calc(var(--ancla) + 1rem); } /* la pregunta acompaña a la tabla larga */
+
+.com-lista { display: grid; font: 600 var(--com-letra)/1.4 var(--fuente-titulo); }
+.com-lista li { padding: .875rem 0; border-top: 1px solid var(--linea); }
+.com-lista li:last-child { border-bottom: 1px solid var(--linea); }
+
+/* Certificados: el sello real, a menos de la mitad de su tamaño, junto a su renglón */
+.com-sellos th, .com-sellos td { padding: .875rem 1.5rem .875rem 0; border-top: 1px solid var(--linea); text-align: left; vertical-align: middle; line-height: 1.4; font-size: var(--com-letra); }
+.com-sellos tr > :last-child { padding-right: 0; }
+.com-sellos tbody tr:last-child > * { border-bottom: 1px solid var(--linea); }
+.com-sellos thead th { border-top: 0; padding-block: 0 .75rem; font-weight: 400; font-size: var(--t-chico); color: var(--texto-2); }
+.com-sellos tbody th { width: 42%; font-weight: 700; }
+.com-sello, .com-eti { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 1.25rem; align-items: center; min-height: 64px; }
+.com-sello img, .com-eti img { width: auto; height: var(--h); margin-inline: auto; mix-blend-mode: multiply; }
+.com-eti { padding-top: 1.25rem; }
+
+/* El lote: la foto toma el alto de lo que se lee a su lado */
+.com-lote > .caja { align-items: stretch; }
+.com-lote .foto { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.com-lote .foto img { height: 0; min-height: 100%; object-position: 46% 50%; }
+.com-lote h2 + p { margin-top: 1rem; }
+.com-lote table { margin-block: 1.75rem 1.25rem; }
+
+/* Clientes */
+.com-nombres { position: relative; max-width: none; font: 700 var(--t-3)/1.4 var(--fuente-titulo); letter-spacing: -.01em; }
+.js .com-nombres { padding-right: 2.5rem; }
+.com-pruebas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 2.4vw, 2.5rem); margin-top: clamp(1.75rem, 2.6vw, 2.75rem); }
+.com-pruebas > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding-top: 1rem; border-top: 1px solid var(--linea); }
+.com-pruebas dt { font: 400 var(--t-chico)/1.4 var(--fuente-titulo); color: var(--texto-2); }
+.com-pruebas dd { margin: .5rem 0 0; }
+.com-pruebas b { display: block; margin-bottom: .375rem; font: 700 var(--t-2)/1.1 var(--fuente-titulo); letter-spacing: var(--tr-titulo); color: var(--acento); text-wrap: balance; }
+
+.com-preguntas > .caja { display: block; }
+/* Sin la clase .pregs: base.js las cierra en teléfono y aquí las respuestas son de un renglón o dos, y se vienen a leer */
+.com-pregs { margin-top: clamp(1.5rem, 2.4vw, 2.5rem); border-bottom: 1px solid var(--linea); }
+.com-pregs > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .5rem clamp(2rem, 4vw, 5rem); padding-block: clamp(1rem, 1.5vw, 1.5rem); border-top: 1px solid var(--linea); scroll-margin-top: var(--ancla); }
+.com-pregs h3 { font-size: var(--t-3); line-height: 1.3; }
+.com-pregs dd { margin: 0; }
+
+.com-correo { margin-top: 1rem; }
+
+/* ---------- iPad acostado: la ficha gana ancho y la tabla de certificados usa toda la caja ---------- */
+@media (max-width: 1180px) {
+  .com-inicio > .caja, .com-tramo > .caja { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 2rem; }
+  .com-inicio h1 { font-size: min(calc(var(--t-display) * .68), 7vh); }
+  .com-inicio .entrada { font-size: var(--t-cuerpo); }
+  #certificados > .caja { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  #certificados .com-pregunta { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; max-width: none; }
+}
+
+/* ---------- iPad y ventana a medias, junto al formato: una sola columna; la ficha sigue a dos ---------- */
+@media (max-width: 900px) {
+  .com-inicio > .caja, .com-tramo > .caja { grid-template-columns: minmax(0, 1fr); }
+  .com-inicio > .caja { grid-template-rows: none; gap: 1.5rem; }
+  .com-inicio h1 { font-size: min(calc(var(--t-display) * .8), 7vh); }
+  .com-inicio .entrada { font-size: var(--t-entrada); }
+  .com-ficha { grid-area: auto; }
+  .com-indice ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .com-pregunta { position: static; max-width: none; }
+  .com-imprime { display: none; }
+  .com-lote .foto { order: 1; } /* primero los datos */
+  .com-lote .foto img { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+}
+
+/* ---------- Teléfono: primero la ficha y después el índice. Cada renglón pone el nombre sobre su dato ---------- */
+@media (max-width: 600px) {
+  .com-inicio h1 { font-size: 2rem; }
+  .com-inicio .entrada { margin-top: .875rem; font-size: var(--t-cuerpo); line-height: 1.45; }
+  .com-indice { order: 1; }
+  .com-indice ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .com-indice a { min-height: 52px; }
+  .com-ficha { --com-renglon: .625rem; margin-inline: -.5rem; padding: 1.125rem 1.125rem .5rem; }
+
+  .com-datos, .com-datos :is(tbody, tr, th, td), .com-sellos, .com-sellos :is(tbody, tr, th, td) { display: block; width: auto; }
+  .com-datos tr { position: relative; padding-block: var(--com-renglon, .75rem); border-top: 1px solid var(--linea); }
+  .com-tramo .com-datos tr:last-child, .com-sellos tbody tr:last-child { border-bottom: 1px solid var(--linea); }
+  .com-datos :is(th, td), .com-tramo .com-datos tr:last-child > *, .com-sellos tbody :is(th, td), .com-sellos tbody tr:last-child > * { width: auto; padding: 0; border: 0; white-space: normal; }
+  .com-datos td { position: static; }
+  .js .com-datos :is(th, td) { padding-right: 3rem; }
+  .com-copia { width: 44px; height: 44px; border-radius: 11px; }
+  td > .com-copia { top: 50%; right: -12px; margin-top: -22px; }
+  p > .com-copia { top: -8px; right: -12px; }
+
+  /* el sello a la izquierda, a la altura de sus tres respuestas */
+  .com-sellos thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .com-sellos tbody tr { position: relative; min-height: 94px; padding: 1rem 0 1rem 120px; border-top: 1px solid var(--linea); }
+  .com-sello { display: block; min-height: 0; }
+  .com-sello img { position: absolute; left: 0; top: 1rem; width: 104px; object-fit: contain; }
+  .com-sellos td { font-size: var(--t-chico); }
+  .com-sellos td:last-child { color: var(--texto-2); }
+  .com-eti { grid-template-columns: 104px minmax(0, 1fr); gap: 1rem; align-items: start; }
+
+  .com-pruebas { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .com-pruebas > div + div { margin-top: 1.25rem; }
+  .com-pregs > div { grid-template-columns: minmax(0, 1fr); }
+  .com-tramo .enlace { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* ---------- Imprimir: se adjunta a expedientes. Tinta sobre blanco, con el logo arriba, sin menú ni botones, y cada enlace con su dirección ---------- */
+@media print {
+  @page { margin: 12mm 15mm; }
+  :root { --t-cuerpo: 10pt; --t-chico: 9pt; --t-nota: 8.5pt; --t-entrada: 11pt; --t-3: 12pt; --t-2: 13pt; --t-1: 13pt; }
+  .cabeza__fila > :not(.cabeza__logo), .pie, .saltar, .orilla, .migas, .com-indice, .com-imprime, .com-copia, .com-todo, .com-lote .foto, .cierre .boton { display: none !important; }
+  .cabeza { position: static; border: 0; }
+  .cabeza .caja, main .caja { width: 100%; }
+  .cabeza__fila { height: auto; justify-content: space-between; padding-bottom: 10pt; }
+  .cabeza__logo img { width: 110px; }
+  .cabeza__fila::after { content: 'www.evsamexico.com/compras'; font: 400 9pt/1 var(--fuente-titulo); }
+  :lang(en) .cabeza__fila::after { content: 'www.evsamexico.com/en/procurement'; }
+
+  .com-inicio, .com-tramo { --com-aire: 0; --com-letra: 10pt; }
+  main [data-superficie] { --fondo: #fff; --texto: var(--navy); --texto-2: #4C4C70; --acento: var(--navy); --linea: #BFBEC7; background: none !important; color: var(--navy); }
+  main .pag, main .com-tramo, main .cierre { padding: 0 0 11pt; }
+  main .com-inicio, main #servicios { padding-bottom: 8pt; }
+  .com-inicio > .caja, .com-tramo > .caja, .cierre .caja { display: block; }
+  .com-inicio h1 { font-size: 20pt; }
+  .com-inicio .entrada { margin: 4pt 0 8pt; }
+  .com-ficha { padding: 0; margin: 0; border-radius: 0; }
+  .com-ficha__cabeza { min-height: 0 !important; margin-bottom: 5pt; }
+  main h2, .com-ficha h2 { font-size: 13pt; break-after: avoid; }
+  .com-pregunta { position: static; gap: 3pt; max-width: none; margin-bottom: 6pt; }
+  main p { max-width: none; }
+
+  .com-datos th, .com-datos td { padding-block: 2.5pt; }
+  .com-datos th { width: 30%; }
+  .js .com-datos td, .js .com-nombres { padding-right: 0; }
+  .com-lista { grid-template-columns: 1fr 1fr; column-gap: 18pt; }
+  .com-lista li { padding-block: 2.5pt; }
+  .com-lista li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .com-sellos th, .com-sellos td { padding-block: 1.25pt; line-height: 1.3; }
+  .com-sellos thead th { padding-block: 0 2pt; }
+  .com-sellos tbody th { width: 37%; }
+  .com-pregunta p:not(:has(a)) { font-size: 9.5pt; line-height: 1.4; }
+  .com-sello, .com-eti { grid-template-columns: 62px 1fr; gap: 10px; min-height: 31px; }
+  .com-sello img, .com-eti img { height: calc(var(--h) * .48); }
+  .com-eti { padding-top: 3pt; }
+  .com-eti p { font-size: 9.5pt; line-height: 1.35; }
+  .com-lote h2 + p { margin-top: 3pt; }
+  .com-lote table { margin-block: 6pt; }
+  .com-nombres { font-size: 11pt; }
+  .com-pruebas { grid-template-columns: repeat(3, 1fr); gap: 0 14pt; margin-top: 8pt; }
+  .com-pruebas > div { padding-top: 5pt; }
+  .com-pruebas dd { margin-top: 2pt; }
+  .com-pregs { margin-top: 6pt; }
+  .com-pregs > div { grid-template-columns: 5fr 7fr; gap: 14pt; padding-block: 3.5pt; }
+  .com-pregs h3 { font-size: 10pt; }
+  .cierre h2 { margin-bottom: 3pt; }
+  .com-correo { margin-top: 3pt; }
+
+  .com-ficha, #servicios, #lote, #clientes, .cierre, main tr, .com-pregs > div { break-inside: avoid; }
+  .enlace { font-size: 9pt; color: var(--navy); }
+  .enlace::after { content: ' (www.evsamexico.com' attr(href) ')'; font-weight: 400; }
+}

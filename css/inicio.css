@@ -23,6 +23,7 @@
 .prisa a:hover { text-decoration-thickness: 2px; }
 /* En iPad y laptop chica la columna es angosta: con esto los dos botones caben en un renglón, en los dos idiomas. De 1280 en adelante crecen las preguntas rápidas y los nombres de los empaques, sin un renglón de más */
 @media (min-width: 769px) and (max-width: 1359px) { .copia .acciones .boton { padding-inline: .95em; } }
+@media (min-width: 601px) and (max-width: 768px) { .acciones { gap: .5rem; } .acciones .boton { --b-letra: 1rem; padding-inline: .8em; } }
 @media (min-width: 1280px) { .prisa a { font-size: 1.0625rem; } .portada .nombre { min-height: 40px; font-size: var(--boton2-letra); } }
 
 /* La palabra que cambia va en una pastilla naranja, como en el sitio actual */
@@ -41,7 +42,7 @@
 .nombre:hover { background: var(--boton-fondo-hover, #2b2a63); text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   .js .nombre { opacity: 0; visibility: hidden; transform: translate(-50%, calc(-50% + 10px)); transition: opacity var(--d-2) var(--c-entrada), transform var(--d-2) var(--c-entrada), visibility 0s var(--d-2); }
-  .js .portada { min-height: calc(2.85 * (100svh - var(--cabeza))); background: var(--papel); }
+  .js .portada { min-height: calc(2.35 * (100svh - var(--cabeza))); background: var(--papel); }
   .js .escena { position: sticky; top: var(--cabeza); height: calc(100svh - var(--cabeza)); }
   .js .actos { display: grid; height: 100%; align-items: center; }
   .js .acto { grid-area: 1 / 1; padding: 0; transition: visibility 0s .3s; visibility: hidden; }
@@ -108,8 +109,8 @@ html:not(.js) .etapa svg { display: none; }
 .lamina.lista img { visibility: hidden; }
 .suelto .clip { position: absolute; right: 0; bottom: 0; width: 44%; aspect-ratio: 16 / 10; outline: 8px solid var(--navy); }
 .suelto .clip__pausa { background: #fff; color: var(--navy); }
-/* Las otras piezas ya formadas: sigue al panel del blíster, sin detener el scroll */
-.formadas { padding-block: clamp(1.5rem, 3vw, 2.5rem) var(--e-seccion); }
+/* Las otras piezas ya formadas: sigue al panel del blíster, sin detener el scroll. En azul, para que se lea como una sola sección con él (así lo quiere el dueño); después va #confianza, en blanco */
+.formadas { margin-top: -1px; padding-block: clamp(1.5rem, 3vw, 2.5rem) var(--e-seccion); } /* 1 px encima, para que no salga una raya entre los dos azules */
 .formadas__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; margin-bottom: 1.5rem; }
 .formadas ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
 .formadas li a { display: block; height: 100%; color: inherit; text-decoration: none; }
@@ -117,15 +118,16 @@ html:not(.js) .etapa svg { display: none; }
 .formadas .muestra { display: block; overflow: hidden; aspect-ratio: var(--p); width: 100%; }
 .formadas .muestra img { width: calc(100% / var(--w)); max-width: none; height: auto; transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%)); }
 .formadas b { display: block; font: 700 var(--t-3)/1.3 var(--fuente-titulo); }
-.formadas li a > span { font: 400 var(--t-chico)/1.4 var(--fuente-titulo); color: var(--texto-2); }
+.formadas li a > span { display: block; font: 400 var(--t-chico)/1.4 var(--fuente-titulo); color: var(--texto-2); }
 @media (hover: hover) { .formadas li a:hover b { text-decoration: underline; text-underline-offset: .2em; } }
-@media (max-width: 768px) { .formadas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .875rem; } }
+@media (max-width: 600px) { .formadas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .875rem; } }
 
 /* Etapas y lámina llenan la pantalla y se quedan fijas mientras corre su animación (js/candado.js, que maneja su alto).
    Todo cabe entre el encabezado y la orilla: el dibujo toma el lugar que dejan los textos y los espacios se miden con el alto de la pantalla */
 @media screen and (prefers-reduced-motion: no-preference) {
   .js .alcance, .js .suelto { padding-block: 0; scroll-margin-top: calc(var(--ancla) - 15px); }
-  .js .alcance > .caja, .js .suelto > .caja { position: sticky; top: var(--cabeza); min-height: calc(100svh - var(--cabeza)); padding-block: clamp(1rem, 3.4vh, 3.5rem); }
+  .js .alcance > .caja, .js .suelto > .caja { position: sticky; top: var(--cabeza); min-height: calc(100svh - var(--cabeza)); padding-block: clamp(1.75rem, 3.8vh, 3.5rem); }
+  .js .alcance > .caja { padding-block: clamp(2.25rem, 4.6vh, 3.5rem) clamp(1.25rem, 3vh, 3.5rem); } /* arriba, el lugar del indicador (.paradas) y su aire */
   .js .alcance__vista, .js .suelto__vista { align-self: stretch; aspect-ratio: auto; min-height: 150px; padding: 0; }
   .js .alcance__vista img, .js .alcance__vista canvas, .js .lamina img, .js .lamina canvas { object-fit: contain; }
   .js .alcance h2, .js .suelto h2 { font-size: min(var(--t-1), 5.9vh); margin-bottom: clamp(.5rem, 1.8vh, 1.25rem); }
@@ -139,7 +141,7 @@ html:not(.js) .etapa svg { display: none; }
   .js .suelto .clip { width: min(36%, 30vh); opacity: 0; visibility: hidden; transition: opacity .5s linear, visibility 0s .5s; }
   .js .suelto.formada .clip { opacity: 1; visibility: visible; transition-delay: 0s; }
 }
-@media screen and (prefers-reduced-motion: no-preference) and (max-width: 768px), screen and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px), screen and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
   .js .alcance > .caja, .js .suelto > .caja { grid-template-columns: minmax(0, 1fr); gap: clamp(.5rem, 1.5vh, 1.25rem); }
   .js .alcance > .caja { grid-template-rows: auto minmax(0, 1fr) auto auto auto; }
   .js .suelto > .caja { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
@@ -151,27 +153,28 @@ html:not(.js) .etapa svg { display: none; }
   .js .suelto h2 { margin: 0; } .js .suelto__vista { order: 1; } .js .suelto dl { order: 2; margin: 0; } .js .suelto .acciones { order: 3; }
 }
 @media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) {
-  .js .suelto h2 { font-size: 1.75rem; }
+  .js .suelto h2 { font-size: min(1.75rem, var(--t-1)); }
   .js .suelto dl > div { display: flex; gap: 0 .25rem; padding-block: .375rem; } .js .suelto dt { flex: 0 0 5rem; } .js .suelto dd + dd::before { content: "· "; }
   .js .suelto .acciones { gap: .5rem; } .js .suelto .boton { flex: 1 1 auto; padding-inline: .5rem; }
   .js .alcance__panel > .boton { justify-self: stretch; }
 }
-/* Pantallas bajas: el lugar es para el dibujo, y ocupa también el margen vacío de la imagen */
-@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 740px) { .js .alcance__vista img, .js .alcance__vista canvas { transform: scale(1.18); transform-origin: 50% 96%; } }
 @media (min-width: 1280px) { .js .acto--1 p { max-width: 19em; } } /* el blíster llega por la izquierda: así no pasa sobre el texto */
 @media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 740px), screen and (prefers-reduced-motion: no-preference) and (max-height: 640px) { .js .alcance .entrada { display: none; } }
 @media screen and (prefers-reduced-motion: no-preference) and (max-height: 760px) { .js .suelto .clip { display: none; } }
 /* En teléfonos bajos se queda lo principal, para que la pantalla quepa y se detenga */
-@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 655px) { .js .alcance .resumen, .js .suelto dl { display: none; } }
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 700px), screen and (prefers-reduced-motion: no-preference) and (max-width: 345px) and (max-height: 760px) { .js .alcance .resumen, .js .suelto dl { display: none; } }
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 601px) and (max-width: 900px) and (max-height: 650px) and (min-aspect-ratio: 1/1) { .js .suelto dl { display: none; } }
 @media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 580px) { .js .suelto .boton--2 { display: none; } .js .alcance > .caja, .js .suelto > .caja { padding-block: .5rem; } }
 /* En laptop el dibujo y el video guardan el mismo aire que las demás secciones; el texto, que va centrado, puede acercarse más si la ventana es muy baja */
-@media screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (min-aspect-ratio: 1/1) { .js .alcance > .caja, .js .suelto > .caja { padding-block: 1.5rem; } .js .alcance__vista, .js .suelto__vista { margin-block: calc(var(--aire) - 1.5rem); } }
-@media screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (max-height: 700px) { .js .etapa__mas > p { padding-bottom: .625rem; } .js .alcance .resumen { margin-block: .5rem; } }
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 601px) and (min-aspect-ratio: 1/1) { .js .alcance > .caja { padding-block: 2rem 1rem; } .js .suelto > .caja { padding-block: 1.5rem; } .js .alcance__vista, .js .suelto__vista { margin-block: calc(var(--aire) - 1.5rem); } }
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 601px) and (max-height: 750px) { .js .etapa__mas > p { padding-bottom: .625rem; } .js .alcance .resumen { margin-block: .5rem; } .js .alcance h2 { margin-bottom: .5rem; } .js .alcance .etapas { margin-top: .5rem; } }
 /* Con lugar para el video, la lámina sube un poco y no se enciman. En iPad acostado el texto pide media pantalla */
 @media screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (min-height: 761px) and (min-aspect-ratio: 1/1) { .js .lamina { top: -5%; bottom: 14%; } }
-@media screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (max-width: 1180px) and (min-aspect-ratio: 1/1) { .js .alcance > .caja { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; } }
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 601px) and (max-width: 1180px) and (min-aspect-ratio: 1/1) { .js .alcance > .caja { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; } }
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 1181px) { .js .alcance h2, .js .suelto h2 { font-size: min(var(--t-1), 5.9vh, 3.35vw); } } /* el título en dos renglones también en el iPad grande */
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 601px) and (max-width: 1000px) and (min-aspect-ratio: 1/1) { .js .alcance h2, .js .suelto h2 { font-size: max(3.9vw, 1.875rem); } .js .etapa__mas .solo-ancho { display: none; } .js .suelto dl > div { grid-template-columns: 4.75rem minmax(0, 1fr); gap: .5rem; } }
 /* En celular y iPad parado las cuatro etapas van en un renglón, como las tecnologías, y el texto de la elegida abajo: así el dibujo tiene lugar */
-@media (max-width: 768px), (max-aspect-ratio: 1/1) {
+@media (max-width: 600px), (max-aspect-ratio: 1/1) {
   .js .etapas { position: relative; display: flex; gap: 6px; border: 0; padding-bottom: calc(var(--mas, 6rem) + .625rem); }
   .js .etapas li, .js .etapas li.baja { position: static; flex: 1 1 auto; margin: 0; padding: 0; border: 0; transform: none; transition: none; } /* sin transición: al girar el teléfono se miden los textos y deben tener ya su ancho */
   .js .etapa { min-height: 44px; justify-content: center; border: 1px solid var(--borde); border-radius: 11px; font-size: var(--t-chico); transition: background-color var(--d-2), color var(--d-2); }
@@ -179,8 +182,20 @@ html:not(.js) .etapa svg { display: none; }
   .js .etapa svg { display: none; }
   .js .etapa__mas { top: calc(44px + .625rem); } .js .etapa__mas > p { max-width: none; padding: 0; }
 }
+/* La cámara: en teléfono y iPad el dibujo se acerca y se centra mientras hay lugar, y se aleja cuando la taza entra por arriba. --cuadro lo pone inicio.js.
+   Plano y cartón van del cuadro 0 al 28; la caja cerrada llega en el 62 y la tarima, en el 89 */
+@supports (width: 1cqw) {
+  @media screen and (max-width: 1180px) and (prefers-reduced-motion: no-preference), screen and (max-aspect-ratio: 3/2) and (prefers-reduced-motion: no-preference) {
+    .js .alcance__vista { container-type: size; }
+    .js .alcance__vista canvas { --plano: clamp(0, (44 - var(--cuadro, 0)) / 16, 1); --caja: clamp(0, min((var(--cuadro, 0) - 56) / 6, (74 - var(--cuadro, 0)) / 10), 1); --tarima: clamp(0, (var(--cuadro, 0) - 74) / 12, 1);
+      margin: auto; width: min(100cqw, 100cqh * 1.12); height: auto; aspect-ratio: 1075 / 960;
+      transform: scale(calc(1 + .22 * var(--plano) + .3 * var(--caja) + .2 * var(--tarima))) translate(calc(var(--plano) * 2.5%), calc(var(--plano) * -17% + var(--tarima) * 4%)); }
+  }
+}
 
 .respuestas dd .respuestas__fin { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: .875rem; }
+
+@media (max-width: 385px) { :root { --t-1: 1.75rem; } } @media (max-width: 345px) { :root { --t-1: 1.6rem; } .js .etapas { gap: 4px; } .js .etapa { font-size: .9375rem; } } /* los títulos, en dos renglones también en los teléfonos angostos */
 
 /* ---------- Clientes ---------- */
 .clientes { padding-block: clamp(2.5rem, 4vw, 4rem); }
@@ -201,6 +216,7 @@ html:not(.js) .etapa svg { display: none; }
 .lista-tec li:last-child button { border-bottom: 1px solid var(--linea); }
 .lista-tec b { font: 700 var(--t-2)/1.15 var(--fuente-titulo); letter-spacing: var(--tr-titulo); }
 .lista-tec span { font: 400 var(--t-chico)/1.3 var(--fuente-titulo); text-align: right; }
+.lista-tec img { display: none; } /* solo en teléfono */
 .lista-tec button:hover, .lista-tec button[aria-selected='true'] { color: var(--navy); }
 .lista-tec button[aria-selected='true'] b { color: var(--verde); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .22em; }
 /* Cambio automático cada 5 segundos: la raya de la elegida se llena y, al terminar, js/inicio.js pasa a la siguiente */
@@ -250,7 +266,9 @@ html:not(.js) .etapa svg { display: none; }
   .js .mesa .clip { bottom: 0; width: calc(100cqw - 83.4cqh - 1rem); }
   .js .pieza { height: 100%; }
 }
-@media (min-width: 901px) and (max-height: 760px) { .js .pieza canvas { height: 84%; } } /* aquí la indicación puede pedir dos renglones */
+@media (max-width: 1199px) { .pieza__pista i { display: none; } } /* con lo largo pisaba la muestra */
+@media (min-width: 901px) and (max-width: 1100px) { .js .lista-tec b { font-size: min(4.5vh, 2.35vw); } } /* nombre y apodo en el mismo renglón */
+@media (min-width: 1200px) and (max-height: 760px) { .js .pieza canvas { height: 84%; } } /* aquí la indicación puede pedir dos renglones */
 
 /* ---------- 4. De andén a andén ----------
    El scroll es el dron: las cenitales van una bajo otra y la ruta es una línea recta. El marcador se queda fijo con
@@ -265,6 +283,15 @@ html:not(.js) .etapa svg { display: none; }
 .parada__num { display: grid; place-items: center; width: 40px; height: 40px; border: 5px solid var(--naranja); border-radius: 10px; font-size: 1.0625rem; line-height: 1; }
 .parada .entrada { max-width: 30rem; }
 .parada .boton { margin-top: .5rem; }
+/* Co-packing: la foto es larga, así que el texto la acompaña: los pasos se reparten a lo largo y cada uno queda junto a su parte de la línea.
+   El rótulo del marcador cambia con los <i data-estado> del HTML, que dicen dónde empieza cada parte */
+.parada--3 { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding-block: 2.5rem; }
+.parada--3 .parada__texto { position: static; padding: 0; }
+.pasos { display: contents; }
+.paso { display: grid; gap: .75rem; justify-items: start; max-width: 30rem; }
+.paso__titulo { font: 700 var(--t-3)/1.25 var(--fuente-titulo); }
+.paso .dato { margin-top: .5rem; }
+.vista > i { position: absolute; left: 0; width: 1px; }
 .dato { display: grid; gap: .25rem; }
 .dato b { font: 700 var(--t-dato)/1 var(--fuente-titulo); letter-spacing: var(--tr-display); }
 .dato span { font: 400 var(--t-chico)/1.4 var(--fuente-titulo); color: var(--texto-2); max-width: 22rem; }
@@ -277,7 +304,7 @@ html:not(.js) .etapa svg { display: none; }
 .arte__marco::before { inset: -14px; border: 1px dashed #767591; }
 .vista--entrada, .vista--pasillo, .vista--salida { aspect-ratio: 4 / 3; }
 .vista--entrada { border-radius: var(--r-3) var(--r-3) 0 0; }
-.vista--linea { aspect-ratio: 1067 / 1600; }
+.vista--linea { aspect-ratio: 1067 / 2544; align-self: stretch; width: 100%; min-width: 0; } .vista--linea > img { object-position: 54% 50%; } /* la línea completa: única imagen que pasa del 80% de la pantalla, a pedido del dueño. Su centro está al 54%, por donde baja .ruta */
 .vista--salida { border-radius: 0 0 var(--r-3) var(--r-3); }
 .vista--pasillo video { object-position: 47.5% 50%; }
 .muro { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--navy); }
@@ -287,25 +314,6 @@ html:not(.js) .etapa svg { display: none; }
 .marca__caja { width: 52px; height: 52px; border-radius: 13px; background: #fff; border: 6px solid var(--navy); display: grid; place-items: center; color: var(--navy); }
 .marca__caja svg { width: 24px; height: 24px; }
 .marca__estado { margin-left: 8px; min-height: 40px; display: flex; align-items: center; padding: 0 .875rem; border-radius: 10px; background: var(--navy); color: #fff; font: 700 var(--t-chico)/1 var(--fuente-titulo); }
-
-/* ---------- 3. Proyectos ---------- */
-.proyectos h2 + p { margin-top: 1rem; }
-.casos { margin-top: clamp(2rem, 3.4vw, 3.5rem); border-bottom: 1px solid var(--linea); }
-.caso { border-top: 1px solid var(--linea); }
-.caso summary { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr) 24px; gap: 1rem 2rem; align-items: center; min-height: 88px; padding-block: 1rem; cursor: pointer; list-style: none; }
-.caso summary::-webkit-details-marker { display: none; }
-.caso__sector { font: 700 var(--t-3)/1.2 var(--fuente-titulo); letter-spacing: -.01em; }
-.caso__cifra { font: 700 var(--t-3)/1.25 var(--fuente-titulo); color: var(--acento); letter-spacing: -.01em; }
-.caso__logos { display: flex; gap: 1rem; justify-content: flex-end; }
-.caso__logos img { height: 36px; width: auto; max-width: 130px; object-fit: contain; mix-blend-mode: multiply; }
-.caso__mas { width: 20px; height: 20px; transition: transform var(--d-2) var(--c-entrada); }
-.caso[open] .caso__mas { transform: rotate(45deg); }
-.caso__cuerpo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem; padding: .5rem 0 2.5rem; align-items: start; }
-.caso__cuerpo > div { display: grid; gap: 1.25rem; justify-items: start; }
-.caso__cuerpo figure { display: grid; gap: .625rem; }
-.caso__cuerpo figure img { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--r-3); }
-.caso--sin .caso__cuerpo { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-.caso--sin .caso__cuerpo > div { grid-column: 2; }
 
 /* ---------- Textos de cada tecnología: todos están en la página; con JavaScript se ve el elegido ---------- */
 .tec { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; margin-top: 1.5rem; }
@@ -334,31 +342,41 @@ html:not(.js) .lista-tec, html:not(.js) .mesa__vista { display: none; }
   .lista-tec.sola button[aria-selected='true']::after { bottom: 0; height: 3px; background: var(--naranja); }
   .mesa .clip { width: 100%; }
 }
-@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .js .actos { align-items: start; padding-top: 1.75rem; }
-  /* ya sin botones arriba, los empaques suben a acompañar el mensaje */
-  .js .familia { transform: translateY(calc(var(--c, 0) * -9svh)); }
+@media (min-width: 601px) { .acto--2 .solo-ancho, .etapa__mas .solo-ancho { display: inline; } } /* aquí sí caben */
+@media (max-width: 600px) {
+  /* Las siete se ven juntas al llegar, de dos en dos y cada una con su muestra (img/mini/tec-*, minis.py), y debajo cabe el video. En el octavo lugar, "También hacemos maquila ligera"
+     va como nota, sin recuadro, para que no parezca otra manera; el resto de la nota baja después del video y su texto */
+  .maneras h2 + p { margin-top: .75rem; }
+  .js .maneras__cuerpo { gap: 1rem; margin-top: 1.25rem; }
+  .js .maneras__cuerpo > div:first-child, .js .bolsa { display: contents; }
+  .js .lista-tec, .js .bolsa__mas { grid-area: 1 / 1; } .js .mesa { order: 1; } .js .bolsa > span:first-child { order: 2; margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
+  .js .lista-tec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 50px; gap: 6px; }
+  .lista-tec li { display: grid; }
+  .lista-tec button, .lista-tec li:last-child button { justify-content: flex-start; gap: 7px; min-height: 0; padding: 0 4px; border-color: var(--linea); border-radius: 12px; color: var(--navy); }
+  .lista-tec li button[aria-selected='true'] { border-color: var(--navy); }
+  .lista-tec img { display: block; flex: none; width: 38px; height: 40px; padding: 3px; object-fit: contain; border-radius: 8px; background: var(--papel); }
+  .lista-tec b { font-size: clamp(.84rem, 4.1vw, 1rem); line-height: 1.12; }
+  .js .bolsa__mas { position: relative; align-self: end; justify-self: end; display: block; align-content: center; width: calc(50% - 3px); height: 50px; padding-left: .625rem; line-height: 1.25; }
+  .js .bolsa__mas a::after { content: ""; position: absolute; inset: 0; } /* se toca todo el lugar */
+  .js .bolsa__mas a + span { display: none; }
+  .clientes h2 + p { display: none; } .clientes h2 { margin-bottom: 1.5rem; } /* los logos ya dicen los nombres */
+  .parada--1 .nota { display: none; } /* así la manga extendida se ve junto con su texto */
+  /* Primero los sellos y luego el texto: así cada pantalla tiene algo que ver */
+  #confianza .pastilla { gap: 1.25rem; }
+  #confianza .pastilla > div { display: contents; }
+  #confianza .pastilla ul { order: 1; margin-block: .5rem; }
+  #confianza .pastilla p { order: 2; margin: 0; }
 }
-
-@media (min-width: 769px) and (max-aspect-ratio: 1/1) {
-  .copia { width: min(100%, 38rem); }
-  .familia { --alto: auto; width: min(100vw, 64svh); right: 0; bottom: 4vh; height: auto; }
-}
-@media (min-width: 769px) and (max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) { .js .actos { align-items: start; padding-top: 6svh; } .js .familia { transform: translateY(calc(var(--c, 0) * -9svh)); } }
+@media (min-width: 769px) and (max-aspect-ratio: 1/1) { .copia { width: min(100%, 38rem); } }
 /* ---------- Aire según el alto de la ventana ----------
    Entre el encabezado y lo que se lee, y entre eso y la orilla de abajo, queda --aire (tokens.css). Por un ancla se llega con la sección justo bajo el encabezado */
 main > section[id] { scroll-margin-top: var(--cabeza); }
 @media (min-width: 769px) and (min-height: 501px) and (min-aspect-ratio: 1/1) { .acto h1 { font-size: min(calc(var(--t-display) * .84), 7.6vh); } }
 @media (min-width: 1200px) and (min-height: 501px) and (max-height: 900px) { .copia h1 { width: 42vw; } } /* un renglón menos: el título puede salirse de su columna, los productos quedan más abajo */
+@media (max-width: 600px) { #contacto .contacto__cuerpo { padding-top: 1.75rem; } }
+@media (min-width: 601px) and (max-aspect-ratio: 1/1), (min-width: 601px) and (max-width: 900px) { #contacto .contacto__cuerpo { padding-block: 2.5rem; } } /* la ficha entraba a 16 px de la orilla */
+@media (max-width: 1320px) { #confianza .pastilla { width: calc(100% - 2 * var(--e-margen)); } } /* su orilla, la misma que la de las demás secciones */
 @media (min-width: 901px) and (max-height: 900px) { #confianza { display: grid; align-content: center; min-height: calc(100svh - var(--cabeza)); padding-block: 1.5rem; } }
-@media (min-width: 901px) and (max-height: 900px) {
-  .proyectos h2 + p { max-width: none; }
-  .casos { margin-top: clamp(1.25rem, 3.4vh, 3.5rem); }
-  .caso summary { min-height: 72px; padding-block: .75rem; }
-  .caso__cuerpo { padding-bottom: 1.5rem; }
-}
-/* La foto del caso mide lo que deja la ventana: al llegar se ve el primer caso completo, con su pie */
-@media (min-width: 901px) and (max-height: 1080px) { .caso:not(.caso--sin) .caso__cuerpo { grid-template-columns: minmax(0, 1fr) min(66%, 140vh - 25rem); } }
 /* Pantallas bajas (iPad acostado, laptop chica): se aprietan los espacios para que las respuestas rápidas quepan completas */
 @media (max-height: 820px) and (min-width: 769px) { .copia h1 { margin-bottom: 1.125rem; } .copia .acciones { gap: .5rem; margin-top: 1.375rem; } .prisa { margin-top: 1.375rem; } .prisa p { margin-bottom: .25rem; } }
 @media (max-height: 720px) and (min-width: 1200px) { .prisa ul { width: 42vw; } .prisa li:nth-child(n+5) { display: none; } }
@@ -370,63 +388,145 @@ main > section[id] { scroll-margin-top: var(--cabeza); }
   .acto h1, .acto h2 { font-size: 1.625rem; } .copia h1, .copia h2 { margin-bottom: .625rem; }
   .copia .acciones { margin-top: .875rem; }
 }
-@media (max-width: 768px) {
-  .copia { width: 100%; }
-  .copia h1 { margin-bottom: .875rem; }
-  .copia .acciones { margin-top: 1.25rem; }
-  .prisa { display: none; }
-  .acto h1, .acto h2 { font-size: 2.375rem; }
-  .familia { --alto: auto; width: min(102vw, 50svh); right: -1vw; bottom: 3vh; height: auto; }
-  .js .nombre { display: none; }
+@media (max-width: 600px), (max-width: 768px) and (max-aspect-ratio: 1/1) {
   .alcance > .caja { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .alcance__panel { display: contents; }
   .alcance__vista { order: 1; margin: -2.25rem calc(-.5 * var(--e-margen)) 0; pointer-events: none; }
   .alcance__panel > .etapas { order: 2; margin-top: 0; } .alcance__panel > .resumen { order: 3; margin: .5rem 0; } .alcance__panel > .boton { order: 4; }
   .alcance h2 { margin-bottom: .75rem; }
+}
+@media (max-width: 768px) {
+  .copia { width: 100%; }
+  .copia h1 { margin-bottom: .875rem; }
+  .copia .acciones { margin-top: 1.25rem; }
+  .prisa { display: none; }
+  .acto h1, .acto h2 { font-size: clamp(1.625rem, 8.9vw, 2.375rem); }
+  .familia { --alto: auto; width: min(102vw, 50svh); right: -1vw; bottom: 3vh; height: auto; }
+  .nombre, .acto--2 .solo-ancho { display: none; }
   html:not(.js) .suelto > .caja { grid-template-columns: minmax(0, 1fr); }
   html:not(.js) .suelto__vista { padding-bottom: 27vw; }
   html:not(.js) .suelto .clip { width: 62%; }
   .pieza { width: 33%; }
   .mesa__vista { padding-bottom: 5.5rem; }
-  .tec { grid-template-columns: minmax(0, 1fr); }
   /* La tira va a todo el ancho. Los textos son bloques sólidos y la ruta pasa por debajo de ellos */
   .tira { width: 100%; grid-template-columns: minmax(0, 1fr); }
   .tira > * { grid-column: 1; }
   .tira > .parada--1 { grid-row: 1; } .tira > .vista--arte { grid-row: 2; } .tira > .parada--2 { grid-row: 3; } .tira > .par { grid-row: 4; }
-  .tira > .parada--3 { grid-row: 5; } .tira > .vista--linea { grid-row: 6; } .tira > .parada--4 { grid-row: 7; } .tira > .vista--salida { grid-row: 8; }
+  .tira > .parada--3 { grid-row: 5; } .tira > .vista--linea { grid-row: 6; } .tira > .parada--4 { grid-row: 8; } .tira > .vista--salida { grid-row: 9; }
   .parada { position: relative; z-index: 3; background: var(--navy); }
   .parada__texto { position: static; padding: 2.5rem var(--e-margen) 2rem; }
   .parada--1 .parada__texto { padding-top: 0; }
+  .parada--3 { display: block; padding: 0; } .parada--3 .parada__texto { padding: 2.5rem var(--e-margen) 2rem; }
+  .paso { max-width: none; padding: 0 var(--e-margen) 2rem; }
   .vista { border-radius: 0; }
-  .vista--arte { margin: .5rem calc(var(--e-margen) + 6px) 1.5rem; border-radius: var(--r-3); }
+  .vista--arte { margin: .5rem var(--e-margen) 1.5rem; border-radius: var(--r-3); }
   .vista--entrada, .vista--salida, .vista--pasillo { aspect-ratio: 1; }
   .vista--linea .muro, .vista--salida .muro { display: none; }
-  .tira > .ruta { grid-row: 4 / 9; margin: 34% 0 35% 54%; }
+  .tira > .ruta { grid-row: 4 / 10; margin: 34% 0 35% 54%; }
   .marca { flex-direction: row-reverse; transform: translateX(calc(-100% + 26px)); }
   .marca__estado { margin: 0 8px 0 0; }
-  .caso summary { grid-template-columns: minmax(0, 1fr) 24px; gap: .375rem 1rem; }
-  .caso__sector { grid-column: 1; }
-  .caso__cifra { grid-column: 1; grid-row: 2; }
-  .caso__logos { grid-column: 1; grid-row: 3; justify-content: flex-start; margin-top: .25rem; }
-  .caso__logos img { height: 28px; }
-  .caso__mas { grid-column: 2; grid-row: 1; }
-  .caso__cuerpo, .caso--sin .caso__cuerpo { grid-template-columns: minmax(0, 1fr); }
-  .caso--sin .caso__cuerpo > div { grid-column: 1; }
-  .caso__cuerpo figure img { aspect-ratio: 4 / 3; }
 }
+/* Una columna: los pasos son el subtítulo de la foto. La tarjeta se queda abajo mientras la línea pasa y cambia con el marcador; al final descansa debajo de la foto (de ahí su margen), para que el último paso se alcance a leer.
+   Sin JavaScript o con menos movimiento se leen seguidos, antes de la foto */
+@media screen and (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .js .tira > .parada--3 { display: contents; }
+  .js .parada--3 > * { grid-column: 1; }
+  .js .parada--3 > .parada__texto { grid-row: 5; position: relative; top: 0; z-index: 3; background: var(--navy); }
+  .js .tira > .vista--linea { margin-bottom: 12.75rem; }
+  /* .pasos mide lo que la foto y su descanso, para que la tarjeta no salga de ahí (fija en la tira, flotaba sobre el título de la etapa) */
+  .js .pasos { grid-row: 6; z-index: 3; display: grid; padding-inline: var(--e-margen); pointer-events: none; }
+  .js .pasos .paso { grid-area: 1 / 1; position: sticky; bottom: max(1rem, env(safe-area-inset-bottom)); align-self: end; align-content: start; gap: .25rem; box-sizing: border-box; width: 100%; max-width: 32rem; min-height: 10.75rem; margin-block: 1rem; padding: 1rem 1.125rem; border: 1px solid var(--linea); border-radius: var(--r-2); background: var(--navy); opacity: 0; transition: opacity 0s linear .25s; }
+  .js .pasos .paso.va { z-index: 1; opacity: 1; pointer-events: auto; transition: opacity .25s linear; } /* la que se va espera a que la nueva la cubra: el fondo no parpadea */
+  .js .pasos .paso__titulo { font-size: 1.0625rem; }
+  .js .pasos .paso p:not([class]) { font-size: .9375rem; line-height: 1.45; }
+  .js .pasos .dato { display: block; margin: 0; } .js .pasos .dato :is(b, span) { font: 700 var(--t-chico)/1.4 var(--fuente-titulo); letter-spacing: 0; color: var(--texto); }
+  .js .pasos .paso__ir { display: none; } /* en la tarjeta no cabe; Calidad está en el menú */
+  .js .paso--otras { grid-row: 7; position: relative; z-index: 3; margin-top: -1rem; padding-top: 2.5rem; background: var(--navy); } /* sube 1rem para que la línea no asome bajo la tarjeta */
+}
+@media screen and (min-width: 601px) and (max-width: 768px) and (prefers-reduced-motion: no-preference) { .js .tira > .vista--linea { margin-bottom: 11.5rem; } .js .pasos .paso { min-height: 9.5rem; } }
+@media screen and (max-width: 345px) and (prefers-reduced-motion: no-preference) { .js .tira > .vista--linea { margin-bottom: 14.75rem; } .js .pasos .paso { min-height: 12.75rem; } }
 /* Tableta parada: las cenitales en 4:3, para que ninguna pase de la pantalla */
+@media (min-width: 601px) and (max-width: 768px) {
+  /* el texto a la izquierda y sus datos a la derecha, para llenar el ancho */
+  .parada__texto { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+  .parada__etapa { grid-column: 1 / -1; }
+  .parada__texto > .entrada { grid-row: 2 / span 2; }
+  .parada__texto > .entrada:last-child { grid-column: 1 / -1; max-width: none; }
+}
 @media (min-width: 561px) and (max-width: 768px) {
   .vista--entrada, .vista--salida, .vista--pasillo { aspect-ratio: 4 / 3; }
   .tira > .ruta { margin: 25.5% 0 26% 54%; }
 }
 /* Teléfono: el video gana alto y la placa solo le tapa la esquina. La muestra no toca su letrero */
+/* En la portada los dos botones caben en un renglón desde 360 px */
+@media (max-width: 600px) { .tec { grid-template-columns: minmax(0, 1fr); } .acto .acciones { gap: .5rem; } .acto .boton { padding-inline: .8em; } }
+@media (max-width: 420px) { .acto .boton:lang(en) { padding-inline: .6em; } }
+@media (max-width: 385px) { .acto .boton { --b-letra: .9375rem; padding-inline: .6em; } .acto .boton:lang(en) { padding-inline: .45em; } }
+@media (max-width: 345px) and (max-height: 700px) { .acto .boton--2 { display: none; } }
 @media (max-width: 560px) {
   .mesa .clip { aspect-ratio: 3 / 2; }
   .pieza { width: 40%; }
   .pieza canvas { height: 85%; }
+  .vista--linea { aspect-ratio: 1 / 3.3; } /* se recortan los lados, no el largo: la línea llena el ancho y se ve de principio a fin */
 }
 
-@media (max-width: 768px) and (max-height: 760px) { .acto .boton--2 { display: none; } .js #familia { bottom: 0; width: min(100vw, 46svh); } }
+/* ---------- Portada en teléfono, iPad y ventanas medianas ----------
+   Los productos miden lo que mide .caja: su orilla izquierda y la derecha caen en el mismo margen que el texto. En el dibujo ocupan de 1.4% a 94.8% del ancho
+   de su caja y su centro cae en 48.1% (y a 35.3% de abajo hacia arriba): de ahí salen los números. Abajo queda lugar para la barra de avance */
+@media screen and (max-width: 600px) and (prefers-reduced-motion: no-preference), screen and (max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  /* De pie: el texto arriba y los productos abajo, centrados. Lo que cae desde arriba aparece ya debajo del texto y no encima */
+  .js .actos { align-items: start; padding-top: clamp(1.75rem, 6svh, 5rem); }
+  .js .copia { width: 100%; }
+  .js .acto--2 { padding-top: var(--baja, 0px); }
+  .js .familia { left: 50%; right: auto; bottom: clamp(3rem, 8svh, 7rem); width: min((100% - 2 * var(--e-margen)) * 1.07, (100svh - var(--texto-alto, 30rem)) / .6); height: auto; transform: translate(-48.1%, calc(var(--c, 0) * var(--sube, -5svh))) scale(var(--ahora)); --ahora: calc(1 + var(--c, 0) * (var(--crece, 1) - 1)); transform-origin: 48.1% 100%; } /* --sube, --crece, --v0 y --v1 los mide inicio.js */
+  .js .familia .nombre { transform: translate(-50%, calc(-50% + 10px)) scale(calc(1 / var(--ahora))); } .js .cerrada .familia .nombre { transform: translate(-50%, -50%) scale(calc(1 / var(--ahora))); }
+  .js .familia canvas { --piso: max(13%, var(--v0, 0%) + var(--c, 0) * var(--v1, 0%)); --velo: calc(35% - clamp(0, (var(--c, 0) - .05) * 6, 1) * (35% - var(--piso))); mask-image: linear-gradient(transparent var(--velo), #000 calc(var(--velo) + 8%)); }
+}
+@media screen and (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .js .actos { padding-top: clamp(1.75rem, 4.6svh, 2.75rem); } .js .familia { --texto-alto: 26.5rem; bottom: clamp(3rem, 21svh - 5.5rem, 7rem); }
+  .js .acto--2 h2, .js .alta .acto--1 h2 { font-size: clamp(2.5rem, 13.4vw, 3.5rem); line-height: 1.02; } /* el cierre llena el lugar que en la primera pantalla ocupan el párrafo y los botones */
+}
+/* Teléfono acostado: dos columnas y sin nombres, que ahí no caben */
+@media screen and (min-width: 601px) and (max-width: 1199px) and (max-height: 500px) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .js .actos { align-items: center; padding-top: 0; }
+  .js .copia { width: 47%; } .js .acto h1, .js .acto h2 { font-size: 1.625rem; }
+  .js .familia { left: auto; right: var(--e-margen); bottom: 50%; width: min((100% - 2 * var(--e-margen)) * .5, (100svh - 6rem) / .62); height: auto; transform: translate(5.2%, 35.3%); }
+}
+@media screen and (min-height: 501px) and (prefers-reduced-motion: no-preference) {
+  .js .familia .nombre { display: inline-flex; }
+  .js .acto--2 .solo-ancho { display: inline; }
+}
+/* Teléfono: los nombres, más chicos y repartidos para que ninguno pise a otro. Se tocan en 44 px */
+@media screen and (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .js .familia .nombre { min-height: 33px; padding: .25rem .4375rem; border-radius: 8px; font-size: .9375rem; line-height: 1.1; text-align: center; }
+  .js .familia .nombre::before { inset: -6px -2px; }
+  .js .familia .nombre[data-tec='1'] { width: 5.35em; padding-inline: .25rem; white-space: normal; text-wrap: balance; justify-content: center; --x: 12.4% !important; --y: 50% !important; } /* angosto, para no tapar el logotipo del exhibidor */
+  .js .familia .nombre[data-tec='5'] { --x: 37% !important; --y: 40.5% !important; } .js .familia .nombre[data-tec='0'] { --y: 27% !important; } .js .familia .nombre[data-tec='4'] { --y: 53% !important; }
+  .js .familia .nombre[data-tec='2'] { --x: 32.5% !important; --y: 101% !important; } .js .familia .nombre[data-tec='6'] { --x: 57% !important; --y: 101% !important; } .js .familia .nombre[data-tec='3'] { --x: 76.5% !important; --y: 101% !important; }
+}
+@media screen and (max-width: 385px) and (prefers-reduced-motion: no-preference) { .js .familia .nombre { font-size: .875rem; } }
+@media screen and (max-width: 345px) and (prefers-reduced-motion: no-preference) { .js .familia .nombre { padding-inline: .375rem; font-size: .8125rem; } }
+.js .sin-nombres .familia .nombre, .js .sin-nombres .acto--2 .solo-ancho { display: none; } /* aquí se encimarían */
+@media screen and (min-width: 601px) and (max-width: 1199px) and (prefers-reduced-motion: no-preference) { .js .familia .nombre[data-tec='1'] { width: 5.9em; padding: .375rem .25rem; line-height: 1.1; white-space: normal; text-wrap: balance; text-align: center; justify-content: center; --x: 12% !important; --y: 52.5% !important; } } /* en dos renglones: dentro del margen, sin tocar el texto ni tapar el logotipo del exhibidor */
+@media screen and (min-width: 601px) and (max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .js .acto h1, .js .acto h2 { font-size: min(var(--t-display), 7svh); }
+  .js .copia :is(h1, h2) { margin-bottom: 1.25rem; }
+  .js .copia .entrada { max-width: 34rem; }
+  .js .copia .acciones { margin-top: 1.75rem; }
+  .js .prisa { display: none; } /* su lugar es de los productos */
+}
+/* Acostado: dos columnas, y los productos centrados en alto con el texto */
+@media screen and (min-width: 601px) and (max-width: 1199px) and (min-aspect-ratio: 1/1) and (min-height: 501px) and (prefers-reduced-motion: no-preference), screen and (min-width: 1200px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) and (prefers-reduced-motion: no-preference) {
+  .js .actos { align-items: center; padding-top: 0; }
+  .js .copia { width: 41%; }
+  .js .familia { left: auto; right: var(--e-margen); bottom: 50%; width: min((100% - 2 * var(--e-margen)) * .6, (100svh - 11rem) / .66); height: auto; transform: translate(5.2%, 35.3%); }
+  .js .familia canvas { mask-image: linear-gradient(to right, transparent 3%, #000 9.5%); }
+}
+@media screen and (min-width: 601px) and (max-width: 1000px) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .js .prisa { display: none; }
+  .js .familia .nombre { padding-inline: .625rem; font-size: .9375rem; }
+  .js .familia .nombre[data-tec='5'] { --x: 37% !important; --y: 41% !important; } .js .familia .nombre[data-tec='2'] { --x: 32% !important; } .js .familia .nombre[data-tec='6'] { --x: 55% !important; } .js .familia .nombre[data-tec='3'] { --x: 76% !important; }
+}
 
 /* ---------- Menos movimiento: nada fijo, un cuadro que funciona solo ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -464,3 +564,21 @@ html:not(.js) #familia .nombre { display: none; }
   html:not(.js) #familia { display: none; }
   html:not(.js) .familia--fin { position: relative; right: 0; bottom: auto; width: 100%; margin: -8vw 0 0; }
 }
+
+/* ---------- Avance de las pantallas que se detienen ----------
+   Una raya en partes, justo bajo el encabezado, que se llena con la animación (js/candado.js le pone --x a cada parte): tres en la portada, cuatro en etapas, una en la lámina.
+   Se apoya en la escena y en los márgenes de .caja, no en lo que haya adentro: ocupa el aire de arriba, donde ningún tamaño lleva texto. Solo se ve mientras la pantalla está fija */
+.paradas { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .paradas { position: absolute; z-index: 4; top: min(12px, 1.2vh); left: max(var(--e-margen), (100% - var(--ancho-escenario)) / 2); right: max(var(--e-margen), (100% - var(--ancho-escenario)) / 2); display: flex; gap: 8px; height: 4px; pointer-events: none; opacity: 0; transition: opacity .3s linear; }
+  .js .caja > .paradas { left: 0; right: 0; }
+  .js .paradas.activa { opacity: 1; }
+  .paradas i { flex: 1 1 0; overflow: hidden; border-radius: 2px; background: color-mix(in srgb, var(--texto) 20%, transparent); }
+  .paradas i::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--naranja); transform: scaleX(var(--x, 0)); transform-origin: 0 50%; }
+}
+@media screen and (max-width: 600px) and (max-height: 655px) { .js .paradas { top: 6px; height: 3px; } }
+@media screen and (max-height: 580px) { .js .paradas { top: 3px; height: 3px; } } /* aquí las escenas solo dejan 8 px arriba */
+/* Etapas no cabía por unos pixeles en varias ventanas de laptop (1280x720, 1280x800, 1366x720) y en 360x640, y por eso ahí no se detenía */
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 1181px) and (max-height: 900px) { .js .alcance h2 { font-size: min(var(--t-1), 5.9vh, 3.3vw); } }
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (min-height: 701px) and (max-height: 760px) and (min-aspect-ratio: 1/1), screen and (prefers-reduced-motion: no-preference) and (min-width: 769px) and (max-width: 1439px) and (min-height: 701px) and (max-height: 800px) and (min-aspect-ratio: 1/1) { .js .etapa { min-height: 44px; } .js .etapa__mas > p { padding-bottom: .625rem; } .js .alcance .etapas { margin-top: .625rem; } .js .alcance .resumen { margin-block: .5rem; } }
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 655px) { .js .alcance > .caja { gap: .375rem; } .js .alcance__vista { min-height: 140px; } }

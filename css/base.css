@@ -77,8 +77,8 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 .saltar:focus { top: 1rem; }
 .cabeza { position: sticky; top: 0; z-index: 20; background: var(--blanco); border-bottom: 1px solid #DADAE2; }
 .cabeza__fila { display: flex; align-items: center; gap: clamp(1.5rem, 2.6vw, 3rem); height: 72px; }
-.cabeza__logo { padding-block: .25rem; }
-.cabeza__logo img { width: clamp(156px, 12.8vw, 204px); height: auto; } /* en teléfono toma el lugar que dejan los botones */
+.cabeza__logo { display: inline-flex; align-items: center; min-height: 44px; }
+.cabeza__logo img { width: clamp(156px, 12.8vw, 204px); height: auto; }
 /* Desde 1101 px el menú es una barra: solo se ven los nombres. Abajo de eso es el panel de más adelante */
 .menu { margin-left: auto; background: none; color: inherit; --foco: var(--navy); }
 .menu__dentro, .menu__zona { display: contents; }
@@ -110,13 +110,8 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
   html:not(.js) .menu__paginas { flex-wrap: wrap; gap: 0 1.25rem; }
   .cabeza__acciones { margin-left: auto; }
 
-  /* El botón: dos barras y su palabra. Queda encima de la película y en su mismo lugar; mide lo que mide "Cerrar", así no brinca al cambiar */
-  .js .cabeza__abrir { display: inline-flex; gap: .625rem; position: relative; z-index: 2; }
-  .cabeza__palabras { display: grid; overflow: hidden; line-height: 1.5; text-align: right; }
-  .cabeza__palabras span { grid-area: 1 / 1; }
-  .cabeza__palabras span + span, [aria-expanded='true'] > .cabeza__palabras span { transform: translateY(105%); }
-  [aria-expanded='true'] > .cabeza__palabras span:first-child { transform: translateY(-105%); }
-  [aria-expanded='true'] > .cabeza__palabras span + span { transform: none; }
+  /* El botón: solo dos barras, sin palabra (pedido del dueño). Un cuadro igual al de la bandera, encima de la película y en su mismo lugar. Abierto es una cruz */
+  .js .cabeza__abrir { display: inline-flex; position: relative; z-index: 2; width: var(--b-alto); padding: 0; }
   .cabeza__abrir i { position: relative; width: 20px; height: 20px; }
   .cabeza__abrir i::before, .cabeza__abrir i::after { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; border-radius: 1px; background: currentColor; transform: translateY(-4px); }
   .cabeza__abrir i::after { transform: translateY(4px); }
@@ -125,7 +120,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
   .cabeza__abrir[aria-expanded='true'] i::before { transform: rotate(45deg); }
   .cabeza__abrir[aria-expanded='true'] i::after { transform: rotate(-45deg); }
 
-  .js .menu { --nombre: min(13.4vw, 6.4dvh, 4rem); --renglon: max(1.18em, min(8.2dvh, 1.5em)); --aire: 1.5rem; --foco: var(--papel);
+  .js .menu { --nombre: min(13.4vw, 6.4dvh, 4rem); --renglon: max(1.18em, min(1.6em, (100dvh - 15.5rem) / 7)); --aire: 1.5rem; --foco: var(--papel);
     position: fixed; inset: 0; z-index: 1; display: grid; grid-template-rows: auto minmax(0, 1fr); margin: 0; background: var(--navy); color: #fff; visibility: hidden; opacity: 0;
     --m-arr: var(--b-arr, 12px); --m-der: var(--b-der, 20px); --m-aba: var(--b-aba, 90vh); --m-izq: var(--b-izq, 80vw); --m-rad: var(--r-2);
     clip-path: inset(var(--m-arr) var(--m-der) var(--m-aba) var(--m-izq) round var(--m-rad)); }
@@ -154,17 +149,18 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 }
 /* iPad y ventana mediana: nombres a la izquierda, el empaque en grande a la derecha y todo el pie en un renglón */
 @media (min-width: 600px) and (max-width: 1100px) and (min-height: 501px) {
-  .js .menu { --nombre: min(10.4vw, 8.2dvh, 7rem); --aire: 2.25rem; }
+  .js .menu { --nombre: min(10.4vw, 8.2dvh, 6.25rem); --renglon: max(1.18em, min(1.6em, (100dvh - 13rem) / 7)); --aire: 2.25rem; }
   .js .menu__zona { padding-bottom: 1.75rem; }
   .js .menu__pieza { width: 42%; height: min(100% - 1rem, 60dvh); }
   .menu__pie .boton { flex: none; }
   .menu__idioma { margin-left: auto; }
 }
-/* Teléfono acostado: dos renglones, de cuatro y de tres nombres */
+/* Teléfono acostado: tres renglones de tres nombres, con el empaque a la derecha */
 @media (min-width: 480px) and (max-width: 1100px) and (max-height: 500px) {
-  .js .menu { --nombre: min(4.4vw, 14dvh); --renglon: max(48px, 1.55em); --aire: .75rem; }
-  .js .menu__paginas { grid-template-columns: repeat(4, auto); justify-content: start; column-gap: clamp(1.25rem, 3.6vw, 2.5rem); }
-  .js .menu__pieza { width: 10.5%; height: min(100%, 14rem); }
+  .js .menu { --nombre: min(4.8vw, 10dvh); --renglon: max(48px, 1.75em); --aire: 1rem; }
+  .js .menu__zona { align-items: center; padding-block: .5rem; }
+  .js .menu__paginas { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: clamp(1.25rem, 4.4vw, 3rem); }
+  .js .menu__pieza { width: 20%; height: 100%; }
   .js .menu__pie { padding-block: .75rem max(.75rem, env(safe-area-inset-bottom)); }
   .menu__pie .boton { flex: none; }
   .menu__idioma { margin-left: auto; }
@@ -173,7 +169,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 @media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
   .cabeza__abrir { transition: color 100ms 240ms, border-color 100ms 240ms, background-color var(--d-1), transform var(--d-1); }
   .cabeza__abrir[aria-expanded='true'] { transition-delay: 0s; }
-  .cabeza__palabras span, .cabeza__abrir i::before, .cabeza__abrir i::after { transition: transform 280ms var(--c-entrada); }
+  .cabeza__abrir i::before, .cabeza__abrir i::after { transition: transform 280ms var(--c-entrada); }
   .js .menu { transition: --m-aba 300ms cubic-bezier(.5, 0, .15, 1), --m-izq 240ms 90ms cubic-bezier(.5, 0, .15, 1), --m-arr 240ms 90ms, --m-der 240ms 90ms, --m-rad 100ms 60ms, opacity 80ms 260ms, visibility 0s 340ms; }
   .js .menu.abierto { transition: --m-izq 320ms cubic-bezier(.5, 0, .1, 1), --m-arr 200ms var(--c-entrada), --m-der 200ms var(--c-entrada), --m-aba 520ms 100ms cubic-bezier(.6, 0, .1, 1), --m-rad 160ms 420ms, opacity 0s, visibility 0s; }
   .js .menu__paginas span { transform: translateY(105%); transition: transform 0s 340ms; }
@@ -336,6 +332,22 @@ dialog::backdrop { background: rgb(26 25 72 / .72); }
 .pregs dd { margin: 0; }
 .pregs dd p + p { margin-top: .75rem; }
 .pregs :target, .pregs > div:target dt { color: var(--acento); }
+/* Teléfono y iPad de pie: la lista de preguntas a la vista y cada respuesta se abre al tocarla (base.js pone el botón). El texto sigue en el HTML,
+   buscar en la página lo encuentra y lo abre, y un enlace a una pregunta la abre al llegar. Sin JavaScript se leen todas abiertas */
+@media (max-width: 900px) {
+  .js .pregs > div { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+  .js .pregs:not(.pregs--lista) dd { display: none; } /* mientras llega base.js, para que nada brinque */
+  .pregs__abre { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 1rem; align-items: center; width: 100%; min-height: 64px; padding: 1rem 0; font: inherit; letter-spacing: inherit; text-align: left; text-wrap: pretty; }
+  .pregs__abre i { position: relative; height: 20px; color: var(--acento); }
+  .pregs__abre i::before, .pregs__abre i::after { content: ""; position: absolute; left: 2px; right: 2px; top: 9px; height: 2px; border-radius: 1px; background: currentColor; transition: transform var(--d-2) var(--c-entrada); }
+  .pregs__abre i::after { transform: rotate(90deg); }
+  .pregs__abre[aria-expanded='true'] i::after { transform: none; }
+  .pregs--lista dd { padding: 0 2.25rem 1.5rem 0; }
+  .pregs--lista dd[hidden] { display: block; height: 0; padding: 0; overflow: hidden; content-visibility: hidden; }
+  .pregs--lista dd > * { animation: llega var(--d-2) var(--c-entrada); }
+  @supports not (content-visibility: hidden) { .pregs--lista dd[hidden] { display: none; } }
+}
+@media print { .pregs--lista dd[hidden] { display: block; height: auto; content-visibility: visible; } }
 
 /* Artículo: índice a la izquierda, texto a la derecha */
 .articulo { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 6rem); align-items: start; padding-bottom: var(--e-seccion); }
@@ -343,6 +355,33 @@ dialog::backdrop { background: rgb(26 25 72 / .72); }
 .indice p { font-weight: 700; margin-bottom: .5rem; }
 .indice a { display: block; padding: .5rem 0; text-decoration: none; color: var(--texto-2); }
 .indice a:hover { color: var(--texto); text-decoration: underline; }
+.indice [aria-current] { color: var(--texto); font-weight: 700; }
+.indice__abre, .indice__avance { display: none; }
+/* Teléfono y iPad de pie: el índice es una barra bajo el encabezado. Dice en qué parte va, se abre al tocarla y una línea marca cuánto falta (base.js).
+   Sin JavaScript se queda como lista, arriba del texto */
+@media (max-width: 900px) {
+  html.js:has(.articulo > .indice) { --ancla: 133px; }
+  .js .articulo { display: block; } /* en grid la barra solo se quedaría pegada dentro de su renglón */
+  .js .articulo > .indice { position: sticky; top: 61px; z-index: 10; margin: 0 calc(-1 * var(--e-margen)) 2rem; padding: 0; min-height: 53px; background: var(--blanco); border-block: 1px solid var(--linea); }
+  .js .indice > p, .js .indice:not(.indice--temas) > a { display: none; }
+  .indice__abre { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 1rem; align-items: center; width: 100%; height: 51px; padding-inline: var(--e-margen); font: 700 var(--t-chico)/1.2 var(--fuente-titulo); text-align: left; }
+  .indice__abre span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .indice__abre svg { width: 20px; height: 20px; transition: transform var(--d-2) var(--c-entrada); }
+  .indice__abre[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .indice__avance { display: block; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--verde); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+  .indice__lista { position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 130px); overflow: auto; overscroll-behavior: contain; padding: .5rem var(--e-margen) 1rem; background: var(--blanco); border-bottom: 1px solid var(--linea); box-shadow: var(--sombra-capa); animation: llega var(--d-2) var(--c-entrada); }
+  .indice__lista[hidden] { display: none; }
+  .indice__lista a { display: flex; align-items: center; min-height: 48px; }
+  .indice__lista a + a { border-top: 1px solid var(--linea); }
+  /* En Preguntas los temas van siempre a la vista, en una fila que se recorre con el dedo */
+  .js .articulo > .indice--temas { display: flex; gap: .5rem; padding: .5rem var(--e-margen); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: var(--e-margen); scrollbar-width: none; }
+  .js .indice--temas a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--borde); border-radius: 11px; font-weight: 700; color: var(--texto); }
+  .js .indice--temas [aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; text-decoration: none; }
+  .texto h2, .texto h3, .articulo section[id], .pregs > div { scroll-margin-top: calc(var(--ancla) + .5rem); }
+}
+@media (min-width: 769px) and (max-width: 900px) { html.js:has(.articulo > .indice) { --ancla: 145px; } .js .articulo > .indice { top: 73px; } }
+/* Teléfono acostado: la pantalla es baja y dos barras fijas se comen el texto, así que el índice baja con la página */
+@media (max-width: 900px) and (max-height: 500px) { html.js:has(.articulo > .indice) { --ancla: 88px; } .js .articulo > .indice { position: relative; top: 0; } }
 .texto { max-width: 46rem; }
 .texto > * + * { margin-top: 1.25rem; }
 .texto p, .texto li { max-width: none; }
@@ -403,7 +442,7 @@ dialog::backdrop { background: rgb(26 25 72 / .72); }
 .pie address { font-style: normal; font-size: var(--t-chico); line-height: 1.55; }
 .pie address + ul { margin-top: .75rem; }
 .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: clamp(2.5rem, 4vw, 4rem); padding-top: 1.25rem; border-top: 1px solid var(--linea); }
-.pie__legal a { text-decoration: none; }
+.pie__legal a { display: inline-block; padding-block: .875rem; margin-block: -.875rem; text-decoration: none; } /* 44 px para el dedo, sin mover el renglón */
 
 /* El contenido termina en una orilla redonda y descubre el pie, que está debajo. Solo en escritorio y si el pie cabe completo en la ventana (mide hasta 613 px,
    más el encabezado). base.js pone .debajo cuando falta una pantalla para el final; antes el pie está en su lugar, así "buscar en la página" y los enlaces llegan a él */
@@ -419,7 +458,8 @@ main { position: relative; }
 /* ---------- Tableta y celular ---------- */
 @media (max-width: 1024px) {
   .pie__cuerpo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pie__logo { grid-column: 1 / -1; }
+  .pie__logo { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem 2.5rem; }
+  .pie__logo p { margin: 0; max-width: 34ch; }
 }
 @media (max-width: 900px) {
   /* sin espacio a los lados, el mapa va debajo de la ficha y no detrás */
@@ -436,8 +476,14 @@ main { position: relative; }
 @media (max-width: 768px) {
   .cabeza__fila { height: 60px; }
   html { --ancla: 76px; }
-  .cabeza__acciones .boton { min-height: 44px; padding: 0 .875rem; }
-  .idioma { width: 44px; height: 44px; }
+  /* Teléfono y iPad chico: 40 px a la vista en los 60 del encabezado, para que no se vea apretado. El toque sigue siendo de 44 o más (::after) */
+  .cabeza__logo img { width: clamp(7rem, 34vw, 8.75rem); }
+  .cabeza__acciones { align-items: center; }
+  .cabeza__acciones .boton { position: relative; --b-alto: 40px; padding: 0 .875rem; }
+  .cabeza__acciones .cabeza__abrir { padding: 0; }
+  .cabeza__acciones .boton::after { content: ""; position: absolute; inset: -4px; }
+  .idioma { width: 44px; height: 44px; padding: 2px; border: 0; background: none; overflow: visible; }
+  .idioma img { border: 2px solid var(--navy); border-radius: 10px; background: var(--blanco); }
   .solo-ancho { display: none; }
   .pastilla { gap: 32px; padding: 32px 20px; }
   .pastilla ul, .pastilla ul:has(> :nth-child(7)) { --por: 2; --hueco: 12px; row-gap: 24px; }
@@ -448,9 +494,6 @@ main { position: relative; }
   .guias a { grid-template-columns: minmax(0, 1fr) 20px; }
   .guias span { grid-column: 1; }
   .guias svg { grid-column: 2; grid-row: 1; }
-  .pie__cuerpo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pie__contacto { grid-column: 1 / -1; }
-  .pie__cuerpo { column-gap: 1rem; } .pie ul { font-size: .9375rem; } .pie__legal { column-gap: 1rem; } /* cada nombre en un renglón desde 390 px */
   .tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tabla, .tabla tbody, .tabla tr, .tabla th, .tabla td, .tabla caption { display: block; }
   .tabla tr { border-top: 1px solid var(--linea); padding-block: 1rem; }
@@ -463,15 +506,20 @@ main { position: relative; }
 @media (min-width: 561px) and (max-width: 768px) { .pastilla ul, .pastilla ul:has(> :nth-child(7)) { --por: 3; } }
 @media (min-width: 740px) and (max-width: 768px) { .pastilla ul:has(> :nth-child(7)) { --por: 4; } } /* iPad vertical: ya caben cuatro y tres, sin dejar el de ETI solo en su renglón */
 @media (max-width: 560px) { :root { --e-seccion: 3.25rem; } } /* entre dos bloques del mismo color el aire se ve doble */
-/* En celular el botón son solo las dos barras: así caben logo, Contáctenos y bandera desde 320 px. Con el menú abierto ya hay lugar y la palabra "Cerrar" sale a su lado */
+@media (max-width: 600px) { /* pie en teléfono: dos columnas de enlaces y el contacto abajo */
+  .pie__cuerpo { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  .pie__contacto { grid-column: 1 / -1; }
+  .pie__logo { display: block; } .pie__logo p { margin-top: 1.25rem; max-width: 28ch; }
+  .pie ul { font-size: .9375rem; } .pie__legal { column-gap: 1rem; } /* cada nombre en un renglón desde 390 px */
+}
+/* En celular la bandera vive dentro del menú, con su palabra ("English"): así logo, Contáctenos y las dos barras respiran */
+@media (max-width: 600px) {
+  .cabeza__acciones .idioma { display: none; }
+  .cabeza__acciones { gap: .75rem; }
+  .cabeza__fila { gap: .75rem; }
+}
 @media (max-width: 480px) {
   .boton { padding-inline: 1.2em; } /* así dos botones cortos siguen cabiendo juntos */
-  .cabeza__fila { gap: .625rem; }
-  .cabeza__acciones { gap: .375rem; }
-  .cabeza__acciones .boton--1 { padding: 0 .625rem; } /* lo que cede el botón lo gana el logo */
-  .cabeza__acciones .cabeza__abrir { width: 44px; padding: 0; }
-  .cabeza__palabras { position: absolute; right: calc(100% + 10px); opacity: 0; pointer-events: none; transition: opacity var(--d-1); }
-  [aria-expanded='true'] > .cabeza__palabras { opacity: 1; pointer-events: auto; transition-delay: var(--d-1); } /* espera a que la película pase por debajo */
 }
 /* Formulario en tableta: más apretado, para que quepa en la pantalla del iPad acostado. El aviso de privacidad va junto al botón */
 @media (max-width: 1024px), (max-width: 1400px) and (pointer: coarse), (min-width: 901px) and (max-height: 1080px) {
@@ -492,6 +540,16 @@ main { position: relative; }
 @media (min-width: 901px) { /* en /contacto el mapa llena la ventana: el pie no se asoma cortado */
   .contacto:first-child { display: grid; min-height: calc(100svh - 73px); }
   .ficha { align-self: flex-start; }
+}
+/* iPad de pie: hay alto de sobra, así que la ficha recupera su aire */
+@media (min-width: 601px) and (max-width: 1400px) and (min-height: 1000px) and (orientation: portrait) {
+  .contacto__cuerpo { padding-block: 2rem 2.5rem; gap: 2.5rem; }
+  .ficha { padding: 2rem; }
+  .ficha > p { margin-bottom: 1.5rem; }
+  .ficha form { gap: 1.125rem 1.25rem; }
+  .campo { gap: .375rem; }
+  .campo input, .campo textarea, .campo select { min-height: 50px; }
+  .campo textarea { height: 7.5rem; }
 }
 /* En laptop la ficha y el mapa llenan la pantalla, con el mismo aire arriba y abajo */
 @media (min-width: 901px) and (max-height: 1080px) {
@@ -528,7 +586,7 @@ main { position: relative; }
 @media (max-width: 600px) {
   .contacto { scroll-margin-top: calc(var(--ancla) - 1rem); }
   .contacto__cuerpo { padding-block: 1rem 1.5rem; }
-  .ficha { width: auto; margin-inline: -.5rem; padding: 1.125rem 1.125rem 1.25rem; }
+  .ficha { width: auto; padding: 1.25rem 1.125rem; }
   .ficha__titulo { font-size: 1.5rem; margin-bottom: .375rem; }
   .ficha > p { font-size: 1rem; line-height: 1.4; margin-bottom: .875rem; }
   .js .ficha:has([data-paso='2']) > p { display: none; } .js .ficha:has([data-paso='2']) > .ficha__titulo { margin-bottom: .875rem; }
@@ -557,9 +615,7 @@ main { position: relative; }
   .avance li { transition: border-color var(--d-2), color var(--d-2); }
 }
 @media (max-width: 350px) {
-  .cabeza .caja { width: calc(100% - 24px); }
-  .cabeza__fila { gap: .625rem; }
-  .cabeza__acciones .boton--1 { padding: 0 .5rem; font-size: .875rem; }
+  .cabeza__acciones .boton--1 { padding: 0 .625rem; font-size: .875rem; } /* el margen es el mismo de la página: 20 px */
   .menu__pie .caja { font-size: .875rem; } /* idioma y correo en un renglón */
   .donde { grid-template-columns: minmax(0, 1fr); justify-items: start; }
 }

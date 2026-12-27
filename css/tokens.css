@@ -96,7 +96,7 @@
   --e-6: 4rem;    /* 64 */
   --e-7: 6rem;    /* 96 */
   --e-seccion: clamp(4rem, min(2.9078rem + 4.6602vw, 14vh), 8.5rem); /* 64 | 82.3 | 136. El tope de 14vh solo actúa en ventanas bajas: 107 en 1512x766 */
-  --tope: max(15rem, calc((100svh - 73px) * .8));                  /* lo más que ocupa una foto o un video: 80% de la ventana sin el encabezado. Siempre queda texto a la vista */
+  --tope: max(15rem, calc((100svh - 73px) * .8));                  /* lo más que ocupa una foto o un video: 80% de la ventana sin el encabezado. Siempre queda texto a la vista. Única excepción, a pedido del dueño: la línea de blíster completa de la portada (.vista--linea) */
   --alto-foto: min(var(--tope), max(20rem, 52svh));                                  /* tope de alto de las fotos y videos que acompañan a un título: que al entrar se vea el texto */
   --aire: clamp(1.5rem, 5.6vh, 4rem);                              /* lo que separa del encabezado y de la orilla de abajo a lo que llena la pantalla. En 650 | 766 | 970 px de alto: 36 | 43 | 54 */
   --e-margen: clamp(1.25rem, .3398rem + 3.8835vw, 5rem);           /*  20 | 35.3 |  80 */

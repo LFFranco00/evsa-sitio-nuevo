@@ -29,9 +29,11 @@
 <link rel="preload" href="/evsa-sitio-nuevo/fuentes/HankenGrotesk-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/evsa-sitio-nuevo/css/tokens.css">
 <link rel="stylesheet" href="/evsa-sitio-nuevo/css/base.css">
+<link rel="stylesheet" href="/evsa-sitio-nuevo/css/guias.css">
 <noscript><style>picture + video { display: none; }</style></noscript>
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="/evsa-sitio-nuevo/js/base.js"></script>
+<script type="module" src="/evsa-sitio-nuevo/js/guias.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.evsamexico.com/guias/etiquetado-de-producto-importado#pagina","url":"https://www.evsamexico.com/guias/etiquetado-de-producto-importado","name":"Etiquetado NOM de producto importado en México","description":"Qué norma aplica a cada tipo de producto, quién define el contenido de la etiqueta y cómo se reetiqueta un lote importado antes de venderlo.","inLanguage":"es-MX","isPartOf":{"@id":"https://www.evsamexico.com/#website"},"about":{"@id":"https://www.evsamexico.com/#organization"},"primaryImageOfPage":"https://www.evsamexico.com/img/og/guias-etiquetado-de-producto-importado.jpg","breadcrumb":{"@id":"https://www.evsamexico.com/guias/etiquetado-de-producto-importado#migas"}},{"@type":"BreadcrumbList","@id":"https://www.evsamexico.com/guias/etiquetado-de-producto-importado#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.evsamexico.com/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://www.evsamexico.com/guias"},{"@type":"ListItem","position":3,"name":"Etiquetado de producto importado","item":"https://www.evsamexico.com/guias/etiquetado-de-producto-importado"}]},{"@type":"Article","@id":"https://www.evsamexico.com/guias/etiquetado-de-producto-importado#articulo","headline":"Etiquetado de producto importado en México: normas y cómo se hace","description":"Qué norma aplica a cada tipo de producto, quién define el contenido de la etiqueta y cómo se reetiqueta un lote importado antes de venderlo.","image":"https://www.evsamexico.com/img/og/guias-etiquetado-de-producto-importado.jpg","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","@id":"https://www.evsamexico.com/#organization","name":"EVSA Packing & Logistics","url":"https://www.evsamexico.com/"},"publisher":{"@type":"Organization","@id":"https://www.evsamexico.com/#organization","name":"EVSA Packing & Logistics","url":"https://www.evsamexico.com/"},"mainEntityOfPage":{"@id":"https://www.evsamexico.com/guias/etiquetado-de-producto-importado#pagina"},"inLanguage":"es-MX"}]}</script>
 </head>
 
@@ -48,8 +50,7 @@
         <nav class="menu__paginas" aria-label="Principal">
           <a href="/evsa-sitio-nuevo/capacidades" data-pieza="blister-baterias"><span>Capacidades</span></a>
           <a href="/evsa-sitio-nuevo/blister" data-pieza="blister"><span>Blíster</span></a>
-          <a href="/evsa-sitio-nuevo/#proyectos" data-pieza="multipaquete-regalo"><span>Proyectos</span></a>
-          <a href="/evsa-sitio-nuevo/planta" data-pieza="exhibidor-blisters"><span>Planta</span></a>
+          <a href="/evsa-sitio-nuevo/ubicacion" data-pieza="exhibidor-blisters"><span>Ubicación</span></a>
           <a href="/evsa-sitio-nuevo/calidad" data-pieza="loteo"><span>Calidad</span></a>
           <a href="/evsa-sitio-nuevo/sobre-evsa" data-pieza="manga-six-pack"><span>Nosotros</span></a>
           <a href="/evsa-sitio-nuevo/guias" data-pieza="etiquetado" aria-current="page"><span>Guías</span></a>
@@ -66,7 +67,7 @@
     <div class="cabeza__acciones">
       <a class="boton boton--1" href="/evsa-sitio-nuevo/contacto">Contáctenos</a>
       <a class="idioma" href="/evsa-sitio-nuevo/en/guides/labeling-imported-products-for-mexico" hreflang="en" lang="en" aria-label="English version" title="English version"><img src="/evsa-sitio-nuevo/img/banderas/es.webp" width="192" height="192" alt=""></a>
-      <button class="boton boton--2 cabeza__abrir" type="button" aria-expanded="false" aria-controls="menu"><span class="cabeza__palabras"><span>Menú</span><span aria-hidden="true">Cerrar</span></span><i aria-hidden="true"></i></button>
+      <button class="boton boton--2 cabeza__abrir" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i></button>
     </div>
   </div>
 </header>
@@ -95,7 +96,7 @@
 
 <h2 id="que-norma">¿Qué norma le toca a su producto?</h2>
 <p>Depende de qué es, no de dónde viene. Si su producto tiene una norma propia, se usa esa. Si no la tiene, normalmente le toca la <span style="white-space:nowrap">NOM-050</span>, que es la general.</p>
-<table class="tabla"><thead><tr><th>Su producto</th><th>Norma de etiquetado</th></tr></thead><tbody>
+<table class="tabla tabla--par"><thead><tr><th>Su producto</th><th>Norma de etiquetado</th></tr></thead><tbody>
 <tr><th scope="row">De uso general, sin norma propia</th><td data-col="Norma"><a style="display:inline-block;padding-block:.375rem;margin-block:-.375rem" href="https://platiica.economia.gob.mx/normalizacion/nom-050-scfi-2004/" target="_blank" rel="noopener">NOM-050-SCFI-2004</a></td></tr>
 <tr><th scope="row">Alimentos y bebidas no alcohólicas</th><td data-col="Norma"><a style="display:inline-block;padding-block:.375rem;margin-block:-.375rem" href="https://platiica.economia.gob.mx/normalizacion/nom-051-scfi-ssa1-2010/" target="_blank" rel="noopener">NOM-051-SCFI/SSA1-2010</a></td></tr>
 <tr><th scope="row">Cosméticos</th><td data-col="Norma"><a style="display:inline-block;padding-block:.375rem;margin-block:-.375rem" href="https://platiica.economia.gob.mx/normalizacion/nom-141-ssa1-scfi-2012/" target="_blank" rel="noopener">NOM-141-SSA1/SCFI-2012</a></td></tr>
@@ -108,6 +109,7 @@
 
 <h2 id="que-dice">¿Qué debe decir la etiqueta?</h2>
 <p>La información va en español, se debe leer a simple vista y la etiqueta debe seguir puesta hasta la venta. Puede llevar otros idiomas además del español. Para un producto de uso general, la <span style="white-space:nowrap">NOM-050</span> pide como mínimo:</p>
+<figure class="muestra"><div><img src="/evsa-sitio-nuevo/img/empaques/etiquetado-640.webp" width="640" height="640" alt="Muestras de etiquetado: una lata y un tarro de crema con su etiqueta" loading="lazy"></div></figure>
 <ul>
 <li>Nombre genérico del producto, si no se reconoce a simple vista.</li>
 <li>Cantidad o contenido, cuando no se puede ver.</li>
@@ -118,10 +120,10 @@
 <li>Caducidad o consumo preferente, cuando corresponda.</li>
 </ul>
 <p>Las otras normas agregan lo suyo. Un cosmético declara ingredientes y lote. Un alimento lleva ingredientes, información nutrimental y, si le tocan, sellos al frente. Por eso una etiqueta aprobada para un producto no sirve de molde para otro.</p>
-
+<figure class="muestra"><div><img src="/evsa-sitio-nuevo/img/empaques/loteo-lata-640.webp" width="640" height="640" alt="Base de una lata con lote y caducidad impresos" loading="lazy"><img src="/evsa-sitio-nuevo/img/empaques/loteo-tapa-640.webp" width="640" height="640" alt="Tapa blanca con lote y fecha impresos" loading="lazy"></div><figcaption>Lote y fecha impresos en una lata y en una tapa.</figcaption></figure>
 <h2 id="quien-define">¿Quién traduce, quién aprueba y quién etiqueta?</h2>
 <p>EVSA puede traducir la etiqueta y la aplica. Usted revisa y aprueba el texto final, porque el responsable del contenido es el importador. Puede apoyarse en una unidad de inspección acreditada, que revisa la etiqueta contra la norma. EVSA no certifica el contenido legal.</p>
-<table class="tabla"><thead><tr><th>Paso</th><th>Quién lo hace</th></tr></thead><tbody>
+<table class="tabla tabla--par"><thead><tr><th>Paso</th><th>Quién lo hace</th></tr></thead><tbody>
 <tr><th scope="row">Identificar la norma y los datos que pide</th><td data-col="Quién">Usted, con su área regulatoria</td></tr>
 <tr><th scope="row">Traducir la etiqueta al español</th><td data-col="Quién">EVSA, o usted si ya tiene la traducción</td></tr>
 <tr><th scope="row">Aprobar el texto final</th><td data-col="Quién">Usted</td></tr>
@@ -135,7 +137,7 @@
 
 <h2 id="donde">¿Se puede etiquetar cuando el producto ya está en México?</h2>
 <p>A veces. Las reglas de comercio exterior de la Secretaría de Economía (regla 2.4.8) piden que muchas mercancías lleguen a la aduana con su etiqueta. Para buena parte de ellas, el importador puede elegir entre tres caminos:</p>
-<ol>
+<ol class="desliza">
 <li><b>Etiquetar en origen</b> y presentar en la aduana una constancia de una unidad de inspección acreditada.</li>
 <li><b>Etiquetar en un almacén general de depósito,</b> bajo depósito fiscal, con la unidad inspeccionando ahí.</li>
 <li><b>Etiquetar en un domicilio particular</b> en México, con inspección programada. Pide antigüedad en el padrón de importadores, un valor mínimo importado y un plazo.</li>
@@ -145,7 +147,7 @@
 
 <h2 id="antes-del-lote">¿Qué revisar antes de etiquetar el lote?</h2>
 <p>Apruebe una pieza terminada antes de autorizar las demás. Corregir una muestra toma minutos. Corregir un lote obliga a despegar, limpiar y volver a etiquetar.</p>
-<ol>
+<ol class="desliza">
 <li><b>Texto final y aprobado,</b> con fecha y nombre de quien lo aprobó.</li>
 <li><b>Qué tapa la etiqueta.</b> No debe cubrir el lote, la caducidad ni una advertencia del empaque original.</li>
 <li><b>Que no se contradiga</b> con el empaque de origen: contenido, ingredientes y país.</li>
@@ -164,16 +166,16 @@
 <section class="seccion" data-superficie="papel"><div class="caja"><h2>Preguntas sobre etiquetado</h2><dl class="pregs">
 <div id="encima"><dt><h3>¿Se puede pegar la etiqueta sobre el empaque original?</h3></dt><dd><p>Sí. Es lo usual cuando el producto llega con textos en otro idioma. La etiqueta debe quedar firme, legible y sin tapar datos que deban verse.</p></dd></div>
 <div id="traduccion"><dt><h3>¿EVSA traduce la etiqueta?</h3></dt><dd><p>Sí. Lo normal es que el producto llegue sin traducción, y EVSA puede hacerla a partir de la etiqueta original. Usted revisa y aprueba el texto final antes de imprimir. La traducción no comprueba que la etiqueta cumpla la norma: eso lo revisa una unidad de inspección acreditada.</p></dd></div>
-<div id="cuantas"><dt><h3>¿Cuántas piezas puede etiquetar EVSA?</h3></dt><dd><p>Ya etiquetamos cerca de 9 millones de unidades para Grupo Herdez, a unas 200 botellas por minuto. Es uno de <a href="/evsa-sitio-nuevo/#proyectos">nuestros proyectos</a>.</p></dd></div>
+<div id="cuantas"><dt><h3>¿Cuántas piezas puede etiquetar EVSA?</h3></dt><dd><p>Ya etiquetamos cerca de 9 millones de unidades para Grupo Herdez, a unas 200 botellas por minuto. Es uno de <a href="/evsa-sitio-nuevo/capacidades#proyectos">nuestros proyectos</a>.</p></dd></div>
 </dl>
 </div></section>
 
 <section class="seccion" aria-labelledby="t-mas"><div class="caja">
 <h2 id="t-mas">Siga con estas guías</h2>
-<ul class="guias">
-<li><a href="/evsa-sitio-nuevo/guias/promociones-y-exhibidores"><b>Cómo empacar una promoción: multipaquetes, kits y exhibidores</b><span>Qué definir si el producto importado va en paquete.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
-<li><a href="/evsa-sitio-nuevo/guias/manga-blister-o-etiqueta"><b>Manga, blíster o etiqueta: cuál le conviene a su producto</b><span>Cuándo basta una etiqueta y cuándo cambiar el empaque.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
-<li><a href="/evsa-sitio-nuevo/guias/certificaciones-de-empaque"><b>Certificaciones de un co-packer: qué significa cada una</b><span>Qué cubre cada una y qué pedirle a su proveedor.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+<ul class="guias guias--fotos">
+<li><a href="/evsa-sitio-nuevo/guias/promociones-y-exhibidores"><img src="/evsa-sitio-nuevo/img/empaques/multipaquete-regalo-640.webp" width="640" height="640" alt="" loading="lazy"><b>Cómo empacar una promoción: multipaquetes, kits y exhibidores</b><span>Qué definir si el producto importado va en paquete.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+<li><a href="/evsa-sitio-nuevo/guias/manga-blister-o-etiqueta"><img src="/evsa-sitio-nuevo/img/empaques/manga-six-pack-640.webp" width="640" height="640" alt="" loading="lazy"><b>Manga, blíster o etiqueta: cuál le conviene a su producto</b><span>Cuándo basta una etiqueta y cuándo cambiar el empaque.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+<li><a href="/evsa-sitio-nuevo/guias/certificaciones-de-empaque"><img src="/evsa-sitio-nuevo/img/empaques/manga-tarro-640.webp" width="640" height="640" alt="" loading="lazy"><b>Certificaciones de un co-packer: qué significa cada una</b><span>Qué cubre cada una y qué pedirle a su proveedor.</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
 </ul></div></section>
 <section class="cierre" data-superficie="verde"><div class="caja"><div><h2>¿Tiene un lote por etiquetar?</h2><p class="entrada">Cuéntenos qué producto es, cuántas piezas son y en qué idioma viene la etiqueta.</p></div><a class="boton boton--1" href="/evsa-sitio-nuevo/contacto">Hablemos de su proyecto</a></div></section>
 </main>
@@ -183,7 +185,7 @@
     <div class="pie__cuerpo">
       <div class="pie__logo"><img src="/evsa-sitio-nuevo/img/marca/logo-oscuro.svg" width="1156" height="342" alt="EVSA Packing &amp; Logistics" loading="lazy"><p>Co-packer mexicano desde 2004. Protegemos la imagen detrás de cada gran producto.</p></div>
       <div><h2>Capacidades</h2><ul><li><a href="/evsa-sitio-nuevo/capacidades#mangas">Mangas termoencogibles</a></li><li><a href="/evsa-sitio-nuevo/capacidades#blister">Empaque de blíster</a></li><li><a href="/evsa-sitio-nuevo/blister">Blíster</a></li><li><a href="/evsa-sitio-nuevo/termoformados">Termoformados</a></li><li><a href="/evsa-sitio-nuevo/capacidades#multipaquetes">Multipaquetes</a></li><li><a href="/evsa-sitio-nuevo/capacidades#etiquetado">Etiquetado</a></li><li><a href="/evsa-sitio-nuevo/capacidades#reempaque">Reempaque</a></li><li><a href="/evsa-sitio-nuevo/capacidades#exhibidores">Exhibidores</a></li><li><a href="/evsa-sitio-nuevo/capacidades#loteo">Loteo</a></li><li><a href="/evsa-sitio-nuevo/capacidades#maquila-ligera">Maquila ligera</a></li></ul></div>
-      <div><h2>Conózcanos</h2><ul><li><a href="/evsa-sitio-nuevo/#proyectos">Proyectos</a></li><li><a href="/evsa-sitio-nuevo/capacidades#industrias">Industrias</a></li><li><a href="/evsa-sitio-nuevo/planta">Planta</a></li><li><a href="/evsa-sitio-nuevo/calidad">Calidad</a></li><li><a href="/evsa-sitio-nuevo/sobre-evsa">Nosotros</a></li><li><a href="/evsa-sitio-nuevo/guias">Guías</a></li><li><a href="/evsa-sitio-nuevo/preguntas-frecuentes">Preguntas frecuentes</a></li></ul></div>
+      <div><h2>Conózcanos</h2><ul><li><a href="/evsa-sitio-nuevo/capacidades#proyectos">Proyectos</a></li><li><a href="/evsa-sitio-nuevo/capacidades#industrias">Industrias</a></li><li><a href="/evsa-sitio-nuevo/ubicacion">Ubicación</a></li><li><a href="/evsa-sitio-nuevo/calidad">Calidad</a></li><li><a href="/evsa-sitio-nuevo/compras">Datos para compras</a></li><li><a href="/evsa-sitio-nuevo/sobre-evsa">Nosotros</a></li><li><a href="/evsa-sitio-nuevo/guias">Guías</a></li><li><a href="/evsa-sitio-nuevo/preguntas-frecuentes">Preguntas frecuentes</a></li></ul></div>
       <div class="pie__contacto"><h2>Contacto</h2>
         <address>Autopista México-Querétaro km&nbsp;30, Bodega&nbsp;2A<br>Parque Industrial San Martín Obispo Park&nbsp;II<br>Cuautitlán Izcalli, Estado de México, C.P.&nbsp;54763</address>
         <ul><li><a href="mailto:mfranco@evsamexico.com">mfranco@evsamexico.com</a></li><li><a href="https://www.linkedin.com/company/evsa-packing-logistics" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="/evsa-sitio-nuevo/contacto">Hablemos de su proyecto</a></li></ul></div>

@@ -52,7 +52,7 @@
 .propia > div > * + * { margin-top: 1.25rem; }
 
 /* ---------- Qué piezas forma: dos grupos de seis tarjetas, con la pieza en grande ---------- */
-.piezas { padding-top: 0; scroll-margin-top: var(--cabeza); }
+.piezas { padding-top: 0; scroll-margin-top: calc(var(--cabeza) + clamp(2rem, 4vw, 3.5rem)); } /* sin aire arriba porque sigue en blanco: al llegar por #piezas el título no se pega al encabezado */
 .piezas__cabeza { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 1.25rem clamp(2rem, 5vw, 6rem); align-items: end; }
 .piezas h3 { font-size: var(--t-2); margin-top: clamp(2.5rem, 4vw, 4rem); }
 .piezas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
@@ -96,24 +96,82 @@
 .material dl > :first-child dd { max-width: 42ch; font-size: var(--t-entrada); line-height: var(--il-entrada); }
 .material dl > :not(:first-child) dt { font-size: var(--t-3); margin-bottom: .5rem; }
 
+/* ---------- iPad de pie (681 a 900) y teléfono (hasta 680) ---------- */
 @media (max-width: 900px) {
-  .piezas__cabeza { grid-template-columns: minmax(0, 1fr); }
-  .piezas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .propia, .quien__cuerpo, .material { grid-template-columns: minmax(0, 1fr); }
-  .quien__lado figure { max-width: 480px; }
-  .molde__cuerpo { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  /* El texto y los botones son piezas sueltas: así el video se acomoda junto a ellos (iPad) o entre ellos (teléfono) */
+  .pag__dos { gap: 0; }
+  .pag__dos > :first-child { display: contents; }
+  .pag .acciones .boton { flex: 1 1 auto; } /* llenan el renglón: dos botones de distinto ancho, uno sobre otro, se veían sueltos */
+  .lleva { width: auto; }
+  .molde__cuerpo, .quien__cuerpo, .material { grid-template-columns: minmax(0, 1fr); }
+  .molde__cuerpo { gap: 1.5rem; }
+  /* cada material con una pieza que lo usa, para que no sea pura letra (img/mini, minis.py) */
+  .material dl > div { position: relative; min-height: 6.75rem; padding-left: 6.25rem; }
+  .material dl > div::before { content: ""; position: absolute; left: 0; top: 1.25rem; width: 5rem; height: 5rem; background: var(--mini) center / contain no-repeat; }
+  .material dl > :nth-child(1) { --mini: url(/evsa-sitio-nuevo/img/mini/blister-charolas.webp); }
+  .material dl > :nth-child(2) { --mini: url(/evsa-sitio-nuevo/img/mini/pieza-charola-comida.webp); }
+  .material dl > :nth-child(3) { --mini: url(/evsa-sitio-nuevo/img/mini/pieza-charola-vivero.webp); }
+  .material dl > :nth-child(4) { --mini: url(/evsa-sitio-nuevo/img/mini/pieza-charola-medica.webp); }
+  .material dl > :nth-child(5) { --mini: url(/evsa-sitio-nuevo/img/mini/blister-almeja.webp); }
+  .material dl > :nth-child(4)::before { filter: brightness(.8) contrast(1.5); } /* es transparente: sin esto no se distingue */
 }
-/* En teléfono: la pieza a la izquierda y su texto al lado, para no hacer la página eterna */
-@media (max-width: 600px) {
-  .piezas ul { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-  .piezas li { display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: .75rem; align-items: center; padding: 1rem 1rem 1rem .125rem; }
-  .piezas li img { width: 100%; margin: 0; aspect-ratio: 1; }
-  .piezas .piezas__otra { grid-template-columns: minmax(0, 1fr); padding: 1.75rem 1.5rem; }
+@media (min-width: 681px) and (max-width: 900px) {
+  /* encabezado: el título a todo lo ancho; abajo, el texto y, junto a él, el video hasta la orilla */
+  .pag--video { padding-bottom: 3.5rem; }
+  .pag__dos { grid-template: repeat(5, auto) 1fr / repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-items: start; }
+  .pag h1 { grid-column: 1 / -1; font-size: 2.75rem; }
+  .pag--video .foto { grid-area: 2 / 2 / span 5; align-self: stretch; margin: 1.5rem calc(-1 * var(--e-margen)) 0 0; }
+  .pag--video .clip--hero { --orilla-foto: var(--r-3) 0 0 var(--r-3); aspect-ratio: auto; min-height: 20rem; border-radius: var(--orilla-foto); }
+
+  .propia { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .propia .clip { aspect-ratio: 1; }
+  .piezas__cabeza { gap: 2rem; align-items: start; }
+  .piezas ul { gap: 1rem; }
+  .piezas li { padding: 1.25rem 1.125rem 1.375rem; }
+  .piezas li img { --lado: 1.125rem; }
+  .piezas li p { font-size: var(--t-chico); line-height: 1.45; } .piezas li .nota { font-size: var(--t-nota); }
+  .piezas__otra .boton { padding-inline: 1em; }
+  .quien__lado { display: grid; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; align-items: start; }
+  .quien__lado > * + * { margin: 0; } .quien__lado figure { grid-row: span 2; }
+  .material > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 2rem; }
+  .material > div > * + * { margin: 0; } .material > div > h2 { grid-row: span 2; }
 }
-@media (max-width: 600px) { .material dl { grid-template-columns: minmax(0, 1fr); } .quien th, .quien td { padding-right: .75rem; } }
+@media (max-width: 680px) {
+  /* encabezado: el video entra a la primera pantalla y la segunda frase baja */
+  .pag { padding-top: 1rem; }
+  .pag--video { padding-bottom: 2.5rem; }
+  .migas { margin-bottom: 1rem; }
+  .pag h1 { font-size: clamp(1.875rem, 9.2vw, 2.25rem); }
+  .pag .entrada { margin-top: 1.25rem; }
+  .pag .acciones { margin-top: 1.5rem; }
+  .pag--video .foto { order: 1; margin-top: 1.75rem; }
+  .pag .entrada + .entrada { order: 2; margin-top: 1.5rem; }
+
+  .propia, .piezas__cabeza { grid-template-columns: minmax(0, 1fr); }
+  .propia { gap: 1.75rem; }
+
+  /* Piezas: cada grupo es una fila que se desliza con el dedo, de orilla a orilla. Se asoma la siguiente y la barra de abajo dice cuánto falta (telefono.js) */
+  .piezas ul { display: flex; gap: .75rem; margin-inline: calc(-1 * var(--e-margen)); padding-inline: var(--e-margen); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--e-margen); scrollbar-width: none; }
+  .piezas ul::-webkit-scrollbar { display: none; }
+  .piezas ul:focus-visible { outline-offset: -2px; }
+  .piezas li { flex: none; width: min(74%, 17.5rem); scroll-snap-align: start; padding-bottom: 1.5rem; }
+  .desliza__barra { display: none; height: 3px; margin-top: 1.25rem; border-radius: 2px; background: var(--linea); overflow: hidden; }
+  .desliza__barra.hay { display: block; }
+  .desliza__barra i { display: block; height: 100%; border-radius: inherit; background: var(--acento); }
+  .piezas__pie { margin-top: 2.25rem; }
+
+  /* la pieza va entre el título y la tabla */
+  .quien__cuerpo { gap: 0; }
+  .quien__cuerpo > div { display: contents; }
+  .quien__lado figure { order: 1; margin-bottom: 2rem; }
+  .quien { order: 2; } .quien__lado > p { order: 3; }
+  .quien th, .quien td { padding-right: .75rem; } .quien tr > :last-child { padding-right: 0; }
+
+  .material dl { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
 
 /* Escena de pie (teléfono y iPad): título, pieza y etapa, uno debajo de otro. La pieza toma el lugar que sobra */
-@media screen and (prefers-reduced-motion: no-preference) and (max-width: 900px) and (max-aspect-ratio: 1 / 1) {
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 1200px) and (max-aspect-ratio: 1 / 1) {
   .molde--escena .molde__cuerpo { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 0; }
   .molde--escena .molde__texto { display: contents; }
   .molde--escena h2 { grid-row: 1; margin-bottom: 0; }
@@ -122,8 +180,8 @@
   .molde--escena .molde__avance { grid-row: 3; width: 100%; max-width: none; }
   .molde--escena ol { grid-row: 4; }
   .molde--escena h3 { margin-bottom: .5rem; }
-  .molde--escena li p { font-size: var(--t-cuerpo); }
 }
+@media (max-width: 680px) { .molde--escena li p { font-size: var(--t-cuerpo); } }
 /* Escena en pantallas bajas (teléfono acostado) */
 @media screen and (prefers-reduced-motion: no-preference) and (max-height: 500px) and (min-aspect-ratio: 1 / 1) {
   .molde--escena .molde__cuerpo { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 1rem; }

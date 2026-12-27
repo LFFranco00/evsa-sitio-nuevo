@@ -29,7 +29,9 @@ main h2 + .entrada { margin-top: 1.25rem; }
 .charolas__cuerpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 5vw, 6rem); align-items: start; }
 .charolas__cuerpo figure { display: grid; justify-items: center; gap: 1rem; }
 .charolas__cuerpo figcaption { width: min(100%, var(--tope) * 1.18); } /* alineado con la charola de arriba */
-.charolas__mas { display: grid; grid-template-columns: 182fr 141fr 136fr; gap: 2rem clamp(2rem, 4.5vw, 5.5rem); margin-top: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+.charolas__mas { display: grid; grid-template-columns: 182fr 141fr 136fr; gap: 2rem clamp(2rem, 4.5vw, 5.5rem); margin-top: clamp(2.5rem, 5vw, 5rem); }
+.charolas__mas li { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-items: end; row-gap: 0; } /* las tres piezas paradas en la misma línea y sus textos a la misma altura */
+.charolas__mas p { align-self: start; }
 .charolas__mas p { margin-top: 1rem; font: 400 var(--t-chico)/1.45 var(--fuente-titulo); color: var(--texto-2); }
 
 /* ---------- Insertos: el estuche al centro ---------- */
@@ -93,33 +95,93 @@ main h2 + .entrada { margin-top: 1.25rem; }
 .empacado__par .muestra { width: min(100%, 26rem * var(--p)); }
 .empacado__par figcaption { margin-top: 1.25rem; }
 .empacado__par figcaption b { font-size: var(--t-3); line-height: 1.25; margin-bottom: .25rem; }
-.empacado__par .enlace { display: inline-block; margin-top: .5rem; }
+.empacado__par .enlace { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 1200px) {
   .insertos { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
   .insertos > div { grid-area: 1 / 1; align-self: end; } .insertos .datos { grid-area: 2 / 1; align-self: start; } .insertos figure { grid-area: 1 / 2 / span 2; }
 }
+/* iPad grande de pie: la mesa medía 850 px de alto y las piezas quedaban perdidas en ella */
+@media (min-width: 901px) and (max-width: 1200px) and (orientation: portrait) {
+  .mesa { height: 34rem; } .mesa__1 { width: 74cqw; } .mesa__2 { width: 58cqw; }
+}
+/* ---------- iPad de pie (681 a 900) y teléfono (hasta 680) ---------- */
 @media (max-width: 900px) {
-  .mesa { border-radius: 0; height: min(var(--tope), 62vw); }
-  .charolas__cuerpo, .pareja, .elegir, .tamano, .incluye, .empacado { grid-template-columns: minmax(0, 1fr); }
+  /* El texto y los botones son piezas sueltas: así la mesa se acomoda junto a ellos (iPad) o entre ellos (teléfono) */
+  .pag__dos { gap: 0; }
+  .pag__dos > :first-child { display: contents; }
+  .pag .acciones .boton { flex: 1 1 auto; } /* llenan el renglón: dos botones de distinto ancho, uno sobre otro, se veían sueltos */
+  .pareja, .elegir, .incluye { grid-template-columns: minmax(0, 1fr); }
   /* en tableta cada placa va a lo ancho, con la pieza a un lado */
   .placa--1, .placa--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2rem; }
   .placa--2 figure { margin-inline: 0; }
   .placa--3 { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
   .placa--3 figure { grid-row: 1 / span 2; } .placa--3 .boton { justify-self: start; }
   .placa .datos > div { grid-template-columns: 5.25rem minmax(0, 1fr); gap: .75rem; }
+  /* la tabla para elegir se vuelve una lista con la pieza a la izquierda (img/mini, minis.py). Se toca todo el renglón */
+  .elegir .tabla, .elegir .tabla :is(tbody, th, td) { display: block; }
+  .elegir .tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .elegir .tabla tr { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 6.25rem; padding: .75rem 0 .75rem 6.5rem; border-top: 1px solid var(--linea); }
+  .elegir .tabla tr:last-child { border-bottom: 1px solid var(--linea); }
+  .elegir .tabla tbody tr > * { width: auto; padding: 0; border: 0; }
+  .elegir .tabla tbody th { font-size: var(--t-chico); }
+  .elegir .tabla td::before { content: none; }
+  .elegir .tabla td a { display: flex; align-items: center; min-height: 2.25rem; padding: 0; } .elegir .tabla a::after { content: ""; position: absolute; inset: 0; }
+  .elegir tr::before { content: ""; position: absolute; left: 0; top: calc(50% - 2.5rem); width: 5rem; height: 5rem; background: var(--mini) center / contain no-repeat; }
+  .elegir tbody tr:nth-child(1) { --mini: url(/evsa-sitio-nuevo/img/mini/blister-baterias.webp); }
+  .elegir tbody tr:nth-child(2) { --mini: url(/evsa-sitio-nuevo/img/mini/pieza-inserto-estuche.webp); }
+  .elegir tbody tr:nth-child(3) { --mini: url(/evsa-sitio-nuevo/img/mini/pieza-clamshell-moras.webp); }
+  .elegir tbody tr:nth-child(4) { --mini: url(/evsa-sitio-nuevo/img/mini/pieza-charola-comida.webp); }
+  .elegir tbody tr:nth-child(5) { --mini: url(/evsa-sitio-nuevo/img/mini/pieza-domo-panaderia.webp); }
 }
-@media (max-width: 768px) { .elegir .tabla tbody th { width: auto; } }
-@media (max-width: 600px) {
-  .mesa { height: min(var(--tope), 80vw); }
+@media (min-width: 681px) and (max-width: 900px) {
+  /* encabezado: el título a todo lo ancho; abajo, el texto y, junto a él, las piezas hasta la orilla */
+  .pag--video { padding-bottom: 3.5rem; }
+  .pag__dos { grid-template: repeat(5, auto) 1fr / repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-items: start; }
+  .pag h1 { grid-column: 1 / -1; font-size: 2.75rem; }
+  .pag--video .foto { grid-area: 2 / 2 / span 5; position: relative; align-self: stretch; min-height: min(24rem, var(--tope)); margin: 1.5rem calc(-1 * var(--e-margen)) 0 0; }
+  .mesa { position: absolute; inset: 0; height: auto; } /* así llena el alto del texto y las piezas se miden contra él */
+  .mesa__1 { width: min(82cqw, 60cqh * var(--p)); left: 4cqw; top: 4cqh; }
+  .mesa__2 { width: min(66cqw, 44cqh * var(--p)); right: 4cqw; bottom: 4cqh; }
+
+  .charolas__cuerpo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .charolas__cuerpo .datos > div { grid-template-columns: 5.25rem minmax(0, 1fr); gap: .75rem; }
+  .elegir > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 2rem; }
+  .elegir > div > p { margin: 0; } .elegir > div > h2 { grid-row: span 2; }
+  .elegir .tabla tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  .elegir .tabla tr:nth-last-child(2) { border-bottom: 1px solid var(--linea); }
+
+  .tamano { grid-template-columns: minmax(0, 1fr); }
+  .tamano > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; align-items: start; }
+  .tamano > div > * + * { margin: 0; } .tamano h2 { grid-column: 1 / -1; } .tamano h2 + .entrada { grid-row: span 3; margin: 0; }
+  .empacado { gap: 2rem; }
+  .empacado__par { gap: 1.25rem; }
+}
+@media (max-width: 680px) {
+  /* encabezado: las piezas entran a la primera pantalla y la segunda frase baja */
+  .pag { padding-top: 1rem; }
+  .pag--video { padding-bottom: 2.5rem; }
+  .migas { margin-bottom: 1rem; }
+  .pag h1 { font-size: clamp(1.875rem, 9.2vw, 2.25rem); }
+  .pag .entrada { margin-top: 1.25rem; }
+  .pag .acciones { margin-top: 1.5rem; }
+  .pag--video .foto { order: 1; margin-top: 1.75rem; }
+  .pag .entrada + .entrada { order: 2; margin-top: 1.5rem; }
+  .mesa { border-radius: 0; height: min(var(--tope), 74vw); }
   .mesa__1 { width: 60cqw; } .mesa__2 { width: 48cqw; }
+
+  .charolas__cuerpo, .tamano, .empacado, .insertos, .placa--1, .placa--2, .placa--3, .avisos, .incluye dl { grid-template-columns: minmax(0, 1fr); }
+  .insertos > *, .insertos figure, .insertos .datos, .placa--3 figure { grid-area: auto; }
+  .datos > div { grid-template-columns: 5.25rem minmax(0, 1fr); gap: .75rem; }
+  /* la imagen va después de la primera frase, no al final del texto */
+  .charolas__cuerpo, .tamano { gap: 0; }
+  :is(.charolas__cuerpo, .tamano) > :first-child { display: contents; }
+  :is(.charolas__cuerpo, .tamano) > figure { order: 1; margin-top: 1.75rem; }
+  .charolas__cuerpo .datos, .tamano > div > :nth-child(n + 3) { order: 2; }
+  .tamano > div > :nth-child(3) { margin-top: 2rem; }
   .charolas__mas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
   .charolas__mas li:first-child { grid-column: 1 / -1; }
-  .insertos, .placa--1, .placa--2, .placa--3 { grid-template-columns: minmax(0, 1fr); }
-  .insertos > *, .insertos figure, .insertos .datos, .placa--3 figure { grid-area: auto; }
   .placa { gap: 1.5rem; padding: 1.5rem 1.25rem 1.75rem; }
   .placa--2 figure { order: -1; }
-  .datos > div { grid-template-columns: 5.25rem minmax(0, 1fr); gap: .75rem; }
-  .avisos, .incluye dl { grid-template-columns: minmax(0, 1fr); }
   .escala__dibujo { --mm: calc((100cqw - var(--cota)) / 785); } /* el dibujo en dos pisos, a la misma escala */
 }

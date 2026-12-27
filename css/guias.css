@@ -1,0 +1,134 @@
+/* EVSA · guías: la lista de /guias y los diez artículos. Lo común (índice, tabla, "En corto", preguntas) vive en base.css.
+   En teléfono cada pantalla trae algo más que párrafos: las tablas y los pasos son tarjetas que se deslizan, y las muestras, los datos y los
+   dos lados de una decisión parten el texto. guias.js solo agrega la barra que dice cuánto falta por deslizar */
+
+/* ---------- /guias: cada renglón con el empaque del que habla ---------- */
+.guias--fotos a { grid-template-columns: 104px minmax(0, 6fr) minmax(0, 6fr) 24px; align-items: center; padding-block: clamp(.875rem, 1.2vw, 1.25rem); }
+.guias--fotos img { width: 104px; height: 78px; padding: .5rem; object-fit: contain; border-radius: var(--r-2); background: var(--papel); }
+
+/* ---------- Piezas del artículo ---------- */
+/* Muestras de empaque sobre papel, una o varias en fila */
+.muestra { margin: 2rem 0 0; }
+.muestra > div { display: flex; justify-content: center; align-items: center; gap: clamp(.75rem, 4%, 3rem); height: clamp(11rem, 26vw, 19rem); max-height: var(--tope); padding: clamp(1rem, 2.4vw, 1.75rem) clamp(1rem, 4vw, 3rem); border-radius: var(--r-3); background: var(--papel); }
+.muestra img { flex: 0 1 auto; min-width: 0; height: 100%; width: auto; object-fit: contain; }
+.muestra figcaption { margin-top: .75rem; font: 400 var(--t-nota)/1.4 var(--fuente-titulo); color: var(--texto-2); }
+.texto > .muestra + :not(h2, h3) { margin-top: 1.75rem; }
+.muestra--logos > div { flex-wrap: wrap; height: auto; gap: 1.75rem clamp(1.5rem, 5%, 3rem); }
+.muestra--logos img { flex: none; height: var(--h, 32px); }
+
+/* Datos que se leen de un vistazo */
+.texto .cifras { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3rem); }
+.cifras li { padding: 1.125rem 0 1.25rem; border-top: 1px solid var(--linea); }
+.cifras b { display: block; margin-bottom: .375rem; font: 700 var(--t-dato)/1 var(--fuente-titulo); letter-spacing: var(--tr-titulo); color: var(--acento); }
+.cifras small { display: block; margin-bottom: .25rem; font: 700 var(--t-chico)/1.3 var(--fuente-titulo); letter-spacing: 0; color: var(--texto-2); }
+
+.texto .cifras--una { grid-template-columns: minmax(0, 1fr); }
+
+/* Un dato que contesta la pregunta, en grande */
+.dato strong { display: block; margin-block: .25rem .375rem; font: 700 var(--t-dato)/1.05 var(--fuente-titulo); letter-spacing: var(--tr-titulo); color: var(--acento); }
+
+/* Los dos lados de una decisión */
+.lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.lados > div { padding: clamp(1.25rem, 2.2vw, 2rem); border-radius: var(--r-3); }
+.texto .lados h3 { margin-top: 0; }
+
+/* Sellos: los mismos archivos y tamaños de Calidad */
+.texto .sellos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 clamp(1.5rem, 4vw, 3rem); }
+.sellos li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 1rem; align-items: center; min-height: 104px; padding-block: .75rem; border-top: 1px solid var(--linea); line-height: 1.45; }
+.sellos li:not(:has(img)) { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 1rem; }
+.sellos img { justify-self: center; width: auto; height: var(--h); max-width: 88px; object-fit: contain; }
+
+/* Muestra dentro de una tabla */
+.con-muestra { display: grid; grid-template-columns: 72px minmax(min-content, 1fr); gap: 1rem; align-items: center; }
+.con-muestra img { width: 72px; height: 60px; object-fit: contain; }
+.texto .tabla tr:has(.con-muestra) > * { vertical-align: middle; }
+
+/* Listas de pasos y de puntos: lista normal, y en teléfono tarjetas */
+.texto .desliza { padding-left: 1.375rem; display: grid; gap: .625rem; }
+ul.desliza { list-style: disc; } ol.desliza { list-style: decimal; }
+.texto .pregs { margin-top: 1.5rem; }
+.texto .pregs h3 { margin: 0; font: inherit; letter-spacing: inherit; }
+/* cada caso con su muestra al lado */
+.texto .desliza--fotos { list-style: none; padding: 0; gap: 0; }
+.desliza--fotos > li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 1.25rem; align-items: center; padding-block: .75rem; border-top: 1px solid var(--linea); }
+.desliza--fotos img { width: 88px; height: 72px; object-fit: contain; }
+.desliza--fotos b { font-family: var(--fuente-titulo); }
+.barra { display: none; }
+
+/* El texto corre a 46rem, que se lee cómodo. Fotos, tablas y muestras usan todo el lugar que hay */
+@media (min-width: 1101px) {
+  .texto { max-width: 60rem; }
+  .texto > :not(.foto, .tabla, .muestra, .cifras, .lados, .sellos, .pregs) { max-width: 46rem; }
+}
+
+/* ---------- iPad de pie ---------- */
+@media (min-width: 601px) and (max-width: 900px) {
+  .guias--fotos a { grid-template-columns: 104px minmax(0, 1fr) 24px; gap: .25rem 1.5rem; }
+  .guias--fotos img { grid-row: 1 / span 2; }
+  .guias--fotos b { align-self: end; } .guias--fotos span { grid-column: 2; align-self: start; }
+  .guias--fotos svg { grid-column: 3; grid-row: 1 / span 2; }
+  .texto { max-width: none; }
+  .texto p, .texto li { max-width: 44rem; }
+  /* los pasos, en dos columnas de tarjetas */
+  .texto .desliza { list-style: none; padding: 0; grid-template-columns: 1fr 1fr; gap: 1rem; counter-reset: paso; }
+  .desliza > li { padding: 1.25rem 1.5rem 1.5rem; border: 0; border-radius: var(--r-3); background: var(--papel); }
+}
+/* entre 601 y 768 px la tabla de base.css ya se apila; aquí todavía cabe como tabla */
+@media (min-width: 601px) and (max-width: 768px) {
+  .texto .tabla { display: table; } .texto .tabla tbody { display: table-row-group; } .texto .tabla tr { display: table-row; } .texto .tabla th, .texto .tabla td { display: table-cell; } .texto .tabla caption { display: table-caption; }
+  .texto .tabla thead { display: table-header-group; position: static; width: auto; height: auto; clip-path: none; }
+  .texto .tabla tbody tr > * { padding: .875rem 1.25rem .875rem 0; border-top: 1px solid var(--linea); margin: 0; }
+  .texto .tabla tbody tr:last-child > * { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--linea); }
+  .texto .tabla thead th { padding: 0 1.25rem .75rem 0; }
+  .texto .tabla td[data-col]::before { content: none; }
+  .texto .tabla { font-size: 1.0625rem; }
+}
+
+/* ---------- Teléfono ---------- */
+@media (max-width: 600px) {
+  .guias--fotos a { grid-template-columns: 76px minmax(0, 1fr) 20px; gap: .25rem 1rem; padding-block: 1rem; }
+  .guias--fotos img { width: 76px; height: 76px; padding: .375rem; grid-row: 1 / span 2; align-self: center; }
+  .guias--fotos b { grid-column: 2; align-self: end; font-size: 1.125rem; } .guias--fotos span { grid-column: 2; align-self: start; font-size: 1rem; line-height: 1.4; }
+  .guias--fotos svg { grid-column: 3; grid-row: 1 / span 2; }
+
+  .texto > * + * { margin-top: 1.125rem; }
+  .muestra:not(.muestra--logos) > div { height: 11.5rem; }
+  .cifras li { padding-block: 1rem; }
+  .muestra--logos > div { gap: 1.25rem 1.5rem; } .muestra--logos img { height: calc(var(--h, 32px) * .72); }
+
+  /* Tarjetas que se deslizan: la siguiente siempre se asoma, y la barra de abajo dice cuánto falta */
+  .texto .desliza, .texto .tabla:not(.tabla--par) tbody { list-style: none; display: flex; align-items: stretch; gap: .75rem; margin-inline: calc(-1 * var(--e-margen)); padding: 0 var(--e-margen); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--e-margen); scrollbar-width: none; }
+  .desliza > li, .texto .tabla:not(.tabla--par) tbody tr { flex: 0 0 min(82%, 20rem); scroll-snap-align: start; padding: 1.25rem 1.25rem 1.5rem; border: 0; border-radius: var(--r-3); background: var(--papel); }
+  .texto .tabla:not(.tabla--par) { margin-block: 1.5rem 0; }
+  .texto .tabla:not(.tabla--par) tbody th { font: 700 var(--t-3)/1.25 var(--fuente-titulo); letter-spacing: -.01em; }
+  .texto .tabla:not(.tabla--par) td { margin-top: .75rem; line-height: 1.45; }
+  .texto .tabla:not(.tabla--par) td[data-col]::before { content: attr(data-col); display: block; margin-bottom: .125rem; }
+  .desliza--fotos > li { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
+  .desliza--fotos img { width: 100%; height: 7.5rem; }
+  .desliza--fotos b { display: block; margin-bottom: .375rem; font: 700 var(--t-3)/1.25 var(--fuente-titulo); }
+  .con-muestra { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .con-muestra img { width: 100%; height: 7.5rem; }
+  .barra { display: block; height: 3px; margin-top: 1rem !important; border-radius: 2px; background: var(--linea); overflow: hidden; }
+  .barra i { display: block; width: calc(var(--ve, .3) * 100%); height: 100%; border-radius: 2px; background: var(--acento); transform: translateX(calc(var(--va, 0) * (100% / var(--ve, .3) - 100%))); }
+}
+/* El número de cada paso, grande, donde los pasos son tarjetas */
+@media (max-width: 900px) {
+  .texto ol.desliza { counter-reset: paso; }
+  ol.desliza > li { counter-increment: paso; }
+  ol.desliza > li::before { content: counter(paso); display: block; margin-bottom: .5rem; font: 700 var(--t-2)/1 var(--fuente-titulo); color: var(--acento); }
+}
+/* Tabla de dos columnas cortas: también en teléfono es una tabla */
+@media (max-width: 600px) {
+  .texto .tabla--par { display: table; margin-block: 1.5rem 0; } .tabla--par tbody { display: table-row-group; } .tabla--par tbody tr { display: table-row; } .tabla--par tbody :is(th, td) { display: table-cell; } .texto .tabla--par caption { display: table-caption; }
+  .texto .tabla--par tbody tr > * { width: 50%; margin: 0; padding: .75rem .75rem .75rem 0; border-top: 1px solid var(--linea); font-size: 1rem; line-height: 1.4; overflow-wrap: break-word; }
+  .texto .tabla--par tbody tr > :last-child { padding-right: 0; }
+  .texto .tabla--par tbody tr:last-child > * { padding: .75rem .75rem .75rem 0; border-bottom: 1px solid var(--linea); }
+  .texto .tabla--par td[data-col]::before { content: none; }
+  /* con muestra: la imagen a la izquierda, el nombre y lo que hace a la derecha */
+  .texto .tabla--par tr:has(.con-muestra) { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 1rem; align-items: center; padding-block: 1rem; border-top: 1px solid var(--linea); }
+  .texto .tabla--par tr:last-child:has(.con-muestra) { border-bottom: 1px solid var(--linea); }
+  .tabla--par tr:has(.con-muestra) :is(th, .con-muestra) { display: contents !important; }
+  .tabla--par .con-muestra img { grid-row: 1 / span 2; width: 96px; height: 84px; }
+  .tabla--par .con-muestra > span { align-self: end; font: 700 var(--t-3)/1.25 var(--fuente-titulo); }
+  .texto .tabla--par tbody tr:has(.con-muestra) td { width: auto; padding: .25rem 0 0; border: 0; align-self: start; }
+}
