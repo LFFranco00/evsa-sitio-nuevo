@@ -15,7 +15,18 @@ if (!quieto) {
   /* Tres pantallas, una por giro: los productos solos; "Usted pone el producto", donde se empaca todo de una vez y nada queda a medias; y "Su marca, hecha realidad", donde ya nada se mueve
      y solo salen los nombres. El tercer giro sale. EMPACADO: hasta dónde va la animación de los empaques. Los nombres esperan un giro completo: con medio se llega a EMPACADO + .06 */
   const actos = $$('.acto'), EMPACADO = .8, PASOS = [.05, .88], FIN = .96; let visto = -1, paso = -1;
-  const releva = (k) => { if (k === paso) return; paso = k; actos.forEach((a, i) => { a.classList.toggle('va', i === k); a.classList.toggle('paso', i < k); a.classList.toggle('viene', i > k); }); };
+  /* Cambio de texto: el que estaba se va y llega el otro, desde donde vaya cada uno. No es una transition de CSS porque Safari en iPhone la borra, y el texto aparece de golpe, si su barra
+     se encoge a media transición y el elemento se mide contra la pantalla (vw, svh…): justo lo que pasa con el primer deslizamiento. Estas las vuelve a calcular */
+  const piezas = actos.map((a) => [...a.children, ...$$('.l', a)]), SALE = 'cubic-bezier(.5, 0, .9, .5)', ENTRA = getComputedStyle(document.documentElement).getPropertyValue('--c-entrada').trim() || 'ease-out'; let andan = [];
+  const foto = () => actos.map((a, i) => [getComputedStyle(a).visibility, ...piezas[i].map((e) => { const { opacity, transform } = getComputedStyle(e); return { opacity, transform }; })]);
+  const releva = (k) => {
+    if (k === paso) return; const antes = paso < 0 ? null : foto(); paso = k; andan.forEach((x) => x.cancel()); andan = [];
+    actos.forEach((a, i) => { a.classList.toggle('va', i === k); a.classList.toggle('paso', i < k); a.classList.toggle('viene', i > k); }); if (!antes) return;
+    const luego = foto(), mueve = (e, q, x, y, o) => { if (x !== y) andan.push(e.animate({ [q]: [x, y] }, { fill: 'backwards', ...o })); };
+    actos.forEach((a, i) => { const va = i === k; if (!va) mueve(a, 'visibility', antes[i][0], luego[i][0], { duration: 300 });
+      piezas[i].forEach((e, n) => { const x = antes[i][n + 1], y = luego[i][n + 1], delay = va ? (e.previousElementSibling ? 270 : 200) : 0;
+        mueve(e, 'opacity', x.opacity, y.opacity, { duration: va ? 400 : 200, delay }); mueve(e, 'transform', x.transform, y.transform, { duration: va ? 800 : 300, delay, easing: va ? ENTRA : SALE }); }); });
+  };
   const va = (p) => N * entre(p / EMPACADO), cuadro = (p) => Math.round(va(p));
   const pinta = (p) => {
     releva(p < PASOS[0] ? 0 : p < PASOS[1] ? 1 : 2);

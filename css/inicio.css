@@ -45,11 +45,9 @@
   .js .portada { min-height: calc(2.35 * (100svh - var(--cabeza))); background: var(--papel); }
   .js .escena { position: sticky; top: var(--cabeza); height: calc(100svh - var(--cabeza)); }
   .js .actos { display: grid; height: 100%; align-items: center; }
-  .js .acto { grid-area: 1 / 1; padding: 0; transition: visibility 0s .3s; visibility: hidden; }
-  .js .acto > *, .js .acto .l { transition: opacity .2s linear, transform .3s cubic-bezier(.5, 0, .9, .5); }
-  .js .acto.va { visibility: visible; transition-delay: 0s; }
-  .js .acto.va > *, .js .acto.va .l { transition: opacity .4s .2s linear, transform .8s .2s var(--c-entrada); }
-  .js .acto.va > * + *, .js .acto.va .l + .l { transition-delay: .27s; }
+  /* Aquí solo va dónde queda cada texto; de un lugar al otro lo lleva inicio.js (releva), no transition: Safari la borra en iPhone */
+  .js .acto { grid-area: 1 / 1; padding: 0; visibility: hidden; }
+  .js .acto.va { visibility: visible; }
   /* el primero se va hacia arriba; el segundo llega desde abajo; el tercero se cierra desde los lados */
   .js .acto.paso > * { opacity: 0; transform: translateY(-14vh); }
   .js .acto--1.viene .l, .js .acto--1.viene .entrada { opacity: 0; transform: translateY(36vh); }
