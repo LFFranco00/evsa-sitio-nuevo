@@ -1,15 +1,8 @@
-/* Capacidades: marca en la navegación pegajosa la sección que se está leyendo. Sin esto, los enlaces funcionan igual */
+/* Capacidades. En qué parte va la lectura lo dice indice.js; aquí, los proyectos, la tira de nombres y las listas de teléfono */
 import { $, $$ } from './base.js';
 import { desliza, plega } from './telefono.js';
-const tira = $('#salto ul'), enlaces = new Map($$('#salto a').map((a) => [a.hash.slice(1), a]));
-const marca = (id) => {
-  const activo = enlaces.get(id);
-  enlaces.forEach((a) => (a === activo ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  /* En celular la tira se recorre sola para que el nombre activo quede a la vista */
-  if (tira.scrollWidth > tira.clientWidth) tira.scrollTo({ left: activo ? activo.offsetLeft - tira.offsetLeft - 24 : 0, behavior: 'instant' });
-};
-const vista = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marca(e.target.id); }), { rootMargin: '-35% 0px -64% 0px' });
-[...[...enlaces.keys(), 'decidir'].map((id) => document.getElementById(id)), $('.pag')].forEach((s) => vista.observe(s));
+import { indice } from './indice.js';
+const tira = $('#salto ul');
 /* «Ver el proyecto» abre el que nombra. Lo abre antes de que la página viaje, para que llegue al lugar correcto */
 const abre = (h) => { const p = h.startsWith('#proyecto-') && $(h); if (p) p.open = true; };
 abre(location.hash); $$('a[href^="#proyecto-"]').forEach((a) => a.addEventListener('click', () => abre(a.hash)));
@@ -25,3 +18,4 @@ $$('.muestrario').forEach((m) => desliza(m, m.previousElementSibling.textContent
 plega($('.etiq__lista'), { renglon: ':scope > div', titulo: 'dt', resto: 'dd', abierto: 0 });
 plega($('.ligera__lista'), { renglon: ':scope > div', titulo: 'dt', resto: 'dd', abierto: 0 });
 plega($('.tabla--indus'), { renglon: 'tbody tr', titulo: 'th', resto: 'td' });
+indice($$('#salto a'), true);

@@ -34,6 +34,11 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 .boton:active { transform: scale(.98); }
 .boton--1 { background: var(--boton-fondo); color: var(--boton-texto); }
 .boton--1:hover { background: var(--boton-fondo-hover); }
+/* El botón con el que alguien contacta a EVSA, uno por página, es el que más llama la atención. El color depende del fondo (dueño, 28 y 29 dic 2026):
+   sobre verde, blanco con letra verde (12.01); sobre navy, el del formulario, naranja con letra blanca (3.62: por eso su letra mide 19 px o más; al pasar el cursor, 4.54). Naranja sobre verde, nunca. */
+.cierre .boton--1 { --boton-fondo: var(--blanco); --boton-fondo-hover: var(--salvia); }
+.forma__botones .boton--1 { --boton-fondo: var(--naranja); --boton-fondo-hover: var(--naranja-2); --boton-texto: var(--blanco); --b-letra: max(1.1875rem, var(--boton-letra)); }
+.boton--1:disabled { background: var(--boton-fondo); transform: none; cursor: progress; } /* enviando */
 .boton--2 { border-color: var(--borde); color: var(--texto); }
 .boton--2:hover { background: color-mix(in srgb, var(--texto) 7%, transparent); }
 .boton--chico, .cabeza .boton, .donde .boton, .respuestas .boton { --b-alto: var(--boton2-alto); --b-letra: var(--boton2-letra); }
@@ -89,6 +94,9 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 .menu__paginas a[aria-current='page'] { color: var(--verde); }
 .cabeza__acciones { display: flex; gap: .625rem; }
 .cabeza__abrir { display: none; }
+.cabeza__abrir i { position: relative; width: 20px; height: 20px; }
+.cabeza__abrir i::before, .cabeza__abrir i::after { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; border-radius: 1px; background: currentColor; transform: translateY(-4px); }
+.cabeza__abrir i::after { transform: translateY(4px); }
 /* Idioma: la bandera llena el cuadro, como en la página original */
 .idioma { flex: none; display: block; width: var(--boton2-alto); height: var(--boton2-alto); border: 2px solid var(--navy); border-radius: var(--r-2); background: var(--blanco); overflow: hidden; transition: transform var(--d-1); }
 /* las dos banderas completas, centradas sobre blanco, como en la página original */
@@ -112,9 +120,6 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 
   /* El botón: solo dos barras, sin palabra (pedido del dueño). Un cuadro igual al de la bandera, encima de la película y en su mismo lugar. Abierto es una cruz */
   .js .cabeza__abrir { display: inline-flex; position: relative; z-index: 2; width: var(--b-alto); padding: 0; }
-  .cabeza__abrir i { position: relative; width: 20px; height: 20px; }
-  .cabeza__abrir i::before, .cabeza__abrir i::after { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; border-radius: 1px; background: currentColor; transform: translateY(-4px); }
-  .cabeza__abrir i::after { transform: translateY(4px); }
   .cabeza__abrir[aria-expanded='true'] { color: #fff; border-color: #7C7B94; }
   .cabeza__abrir[aria-expanded='true']:hover { background: rgb(255 255 255 / .1); }
   .cabeza__abrir[aria-expanded='true'] i::before { transform: rotate(45deg); }
@@ -167,7 +172,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 }
 /* Abre en poco más de medio segundo y cierra en la mitad: al cerrar, los nombres no se mueven, se van con la película */
 @media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .cabeza__abrir { transition: color 100ms 240ms, border-color 100ms 240ms, background-color var(--d-1), transform var(--d-1); }
+  .cabeza__abrir { transition: color 100ms var(--tarda, 90ms), border-color 100ms var(--tarda, 90ms), background-color var(--d-1), transform var(--d-1); } /* --tarda: al cerrar el menú espera a que la película se haya ido (base.js) */
   .cabeza__abrir[aria-expanded='true'] { transition-delay: 0s; }
   .cabeza__abrir i::before, .cabeza__abrir i::after { transition: transform 280ms var(--c-entrada); }
   .js .menu { transition: --m-aba 300ms cubic-bezier(.5, 0, .15, 1), --m-izq 240ms 90ms cubic-bezier(.5, 0, .15, 1), --m-arr 240ms 90ms, --m-der 240ms 90ms, --m-rad 100ms 60ms, opacity 80ms 260ms, visibility 0s 340ms; }
@@ -212,6 +217,21 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 .pastilla li { flex: 0 0 calc((100% - (var(--por) - 1) * var(--hueco)) / var(--por)); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font: 400 var(--t-nota)/1.4 var(--fuente-titulo); color: #5A597B; text-wrap: balance; }
 .pastilla li span { display: flex; align-items: center; justify-content: center; height: 80px; }
 .pastilla li img { width: auto; height: var(--h); object-fit: contain; mix-blend-mode: multiply; }
+/* Dos grupos: lo que otros certifican o auditan y, aparte, los compromisos de EVSA. El Pacto Global no certifica, y su política de logo (marzo de 2024) pide que no lo parezca */
+.grupos { display: grid; gap: 28px; }
+.grupo h3 { margin-bottom: 20px; font: 700 var(--t-nota)/1.3 var(--fuente-titulo); letter-spacing: 0; text-align: center; color: var(--texto); }
+.grupo--compromisos { padding-top: 24px; border-top: 1px solid #CFCED8; }
+/* Lo que pide esa política: 68 px como mínimo, medio globo de aire alrededor, sus colores sin mezclar y enlace a su página */
+.sello-pacto a { display: block; margin-block: 2px 6px; } .grupo--compromisos li span { height: 92px; } /* lo que ocupa ese logo: así los dos pies quedan en el mismo renglón */
+.pastilla .sello-pacto img { mix-blend-mode: normal; }
+@media (min-width: 740px) {
+  .grupos { grid-template: repeat(3, auto) / repeat(4, minmax(0, 1fr)); gap: min(32px, 3.6vh) 12px; }
+  .grupo { display: grid; grid-template: subgrid / subgrid; grid-area: 1 / 1 / -1 / span 3; }
+  .grupo--compromisos { grid-area: 1 / 4 / -1 / -1; padding: 0 0 0 12px; border: 0; border-left: 1px solid #CFCED8; }
+  .grupo h3 { grid-column: 1 / -1; margin: 0; }
+  .grupo ul { display: grid; grid-template: subgrid / subgrid; grid-area: 2 / 1 / span 2 / -1; }
+  .grupo--compromisos li span { height: 80px; } .sello-pacto a { margin-top: -10px; } /* sube hacia el hueco entre renglones y su pie se alinea con los otros sellos */
+}
 @media (min-width: 1025px) { .pastilla { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(40px, 5vw, 72px); padding: 56px clamp(40px, 4vw, 56px); } }
 
 /* ---------- Contacto: mapa de fondo, ficha encima ---------- */
@@ -356,32 +376,24 @@ dialog::backdrop { background: rgb(26 25 72 / .72); }
 .indice a { display: block; padding: .5rem 0; text-decoration: none; color: var(--texto-2); }
 .indice a:hover { color: var(--texto); text-decoration: underline; }
 .indice [aria-current] { color: var(--texto); font-weight: 700; }
-.indice__abre, .indice__avance { display: none; }
-/* Teléfono y iPad de pie: el índice es una barra bajo el encabezado. Dice en qué parte va, se abre al tocarla y una línea marca cuánto falta (base.js).
-   Sin JavaScript se queda como lista, arriba del texto */
+.indice__abre { display: none; }
+/* Teléfono y iPad de pie: el índice se queda arriba del texto, como un botón que abre la lista. Mientras se lee, en qué parte va lo dice la cinta de la orilla (indice.css).
+   Va static y no pegado: el encabezado recogido es la misma píldora chica en todas las páginas. Sin JavaScript se queda como lista */
 @media (max-width: 900px) {
-  html.js:has(.articulo > .indice) { --ancla: 133px; }
-  .js .articulo { display: block; } /* en grid la barra solo se quedaría pegada dentro de su renglón */
-  .js .articulo > .indice { position: sticky; top: 61px; z-index: 10; margin: 0 calc(-1 * var(--e-margen)) 2rem; padding: 0; min-height: 53px; background: var(--blanco); border-block: 1px solid var(--linea); }
+  .js .articulo { display: block; }
+  .js .articulo > .indice { position: static; margin: 0 calc(-1 * var(--e-margen)) 2rem; padding: 0; border-block: 1px solid var(--linea); }
   .js .indice > p, .js .indice:not(.indice--temas) > a { display: none; }
   .indice__abre { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 1rem; align-items: center; width: 100%; height: 51px; padding-inline: var(--e-margen); font: 700 var(--t-chico)/1.2 var(--fuente-titulo); text-align: left; }
-  .indice__abre span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .indice__abre svg { width: 20px; height: 20px; transition: transform var(--d-2) var(--c-entrada); }
   .indice__abre[aria-expanded='true'] svg { transform: rotate(180deg); }
-  .indice__avance { display: block; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--verde); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
-  .indice__lista { position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 130px); overflow: auto; overscroll-behavior: contain; padding: .5rem var(--e-margen) 1rem; background: var(--blanco); border-bottom: 1px solid var(--linea); box-shadow: var(--sombra-capa); animation: llega var(--d-2) var(--c-entrada); }
+  .indice__lista { padding: 0 var(--e-margen) .5rem; animation: llega var(--d-2) var(--c-entrada); }
   .indice__lista[hidden] { display: none; }
-  .indice__lista a { display: flex; align-items: center; min-height: 48px; }
-  .indice__lista a + a { border-top: 1px solid var(--linea); }
+  .indice__lista a { display: flex; align-items: center; min-height: 48px; border-top: 1px solid var(--linea); }
   /* En Preguntas los temas van siempre a la vista, en una fila que se recorre con el dedo */
-  .js .articulo > .indice--temas { display: flex; gap: .5rem; padding: .5rem var(--e-margen); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: var(--e-margen); scrollbar-width: none; }
+  .indice__fila { display: flex; gap: .5rem; padding: .5rem var(--e-margen); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: var(--e-margen); scrollbar-width: none; }
   .js .indice--temas a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--borde); border-radius: 11px; font-weight: 700; color: var(--texto); }
   .js .indice--temas [aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; text-decoration: none; }
-  .texto h2, .texto h3, .articulo section[id], .pregs > div { scroll-margin-top: calc(var(--ancla) + .5rem); }
 }
-@media (min-width: 769px) and (max-width: 900px) { html.js:has(.articulo > .indice) { --ancla: 145px; } .js .articulo > .indice { top: 73px; } }
-/* Teléfono acostado: la pantalla es baja y dos barras fijas se comen el texto, así que el índice baja con la página */
-@media (max-width: 900px) and (max-height: 500px) { html.js:has(.articulo > .indice) { --ancla: 88px; } .js .articulo > .indice { position: relative; top: 0; } }
 .texto { max-width: 46rem; }
 .texto > * + * { margin-top: 1.25rem; }
 .texto p, .texto li { max-width: none; }
@@ -423,11 +435,12 @@ dialog::backdrop { background: rgb(26 25 72 / .72); }
 }
 /* iPad horizontal: apilada, pero más junta, para que también quepa completa */
 @media (min-width: 901px) and (max-width: 1024px) and (max-height: 900px) {
-  .pastilla { gap: 32px; padding: 32px 40px; }
+  .pastilla { gap: 24px; padding: 28px 40px; }
   .pastilla p { max-width: none; }
   .pastilla ul { row-gap: 20px; }
+  .grupos { row-gap: 16px; }
   .pastilla li { gap: 8px; }
-  .pastilla li span { height: 76px; }
+  .pastilla li span { height: 76px; } .sello-pacto a { margin-top: -14px; }
 }
 
 /* ---------- Pie ---------- */
@@ -632,3 +645,16 @@ main { position: relative; }
 .falta__vista img { display: block; width: 100%; height: auto; max-height: var(--tope); object-fit: contain; }
 .falta .nota { margin-top: 2rem; }
 @media (max-width: 768px) { .falta__cuerpo { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Cortina: la sección le sube encima a lo de arriba y su orilla se levanta al centro, como si alguien la jalara con los dedos (js/cortina.js) ----------
+   --alza es lo más que se levanta, con prisa; despacio llega al 75%. De sus 133 partes, 30 van por dentro de la sección (los otros dos porcentajes salen de ahí).
+   .tapada envuelve lo que se queda quieto cuando no es una escena: --alto es lo que mide (lo pone quien la usa). Si no cabe en la pantalla (en teléfono), --deja lo sube un poco más antes de detenerlo, para que se alcance a leer lo último */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cortina { --alza: 15svh; position: absolute; left: 0; bottom: 100%; width: 100%; max-width: none; height: calc(var(--alza) * 1.33); translate: 0 22.56%; transform: scaleY(0); transform-origin: 0 77.44%; will-change: transform; fill: var(--fondo); pointer-events: none; }
+  .cortina path { pointer-events: auto; } /* lo que ya tapó no se toca */
+  .cortina .cortina__filo { fill: none; stroke: var(--filo, var(--papel)); stroke-width: 6px; vector-effect: non-scaling-stroke; pointer-events: none; } /* la separa de lo que tapa, que puede ser del mismo azul. --filo es el color de lo que está debajo */
+  @media (max-width: 600px), (max-aspect-ratio: 1/1) { .cortina { --alza: 10svh; left: -20%; width: 140%; } } /* de pie: más baja y más ancha que la pantalla, para que no se vea picuda */
+  .tapada--lista { --deja: clamp(0px, 2 * (var(--alto) + var(--cabeza) - 100svh), 40svh); --tramo: min(var(--alto), 100svh - var(--cabeza) - var(--deja)); height: calc(var(--alto) + var(--tramo)); margin-bottom: calc(-1 * var(--tramo)); } /* con height y no con relleno: lo fijo solo cuenta la caja de adentro */
+  .tapada--lista > * { position: sticky; top: min(var(--cabeza), 100svh - var(--alto) - var(--deja)); }
+  .tapada--lista + * { position: relative; overflow-x: clip; }
+}

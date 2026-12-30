@@ -15,17 +15,57 @@ export const ingles = document.documentElement.lang.startsWith('en'), t = (es, e
   Promise.all([cargada, document.fonts.ready]).then(() => requestAnimationFrame(() => {
     const d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (d && !movio && !regreso) d.scrollIntoView({ behavior: 'instant' });
-    raiz.classList.add('cargada'); gestos.forEach((g) => removeEventListener(g, mueve));
+    barra.corre(); raiz.classList.add('cargada'); gestos.forEach((g) => removeEventListener(g, mueve));
   }));
 }
 
+/* ---------- Giros ----------
+   Un giro es lo que alguien mueve de una vez: un empujón del trackpad con toda su inercia, un paso de la rueda, un dedo. Lo cuentan el encabezado, aquí abajo, y las animaciones que detienen el scroll (candado.js), cada quien por su lado. */
+/* Con la rueda empieza otro si descansó o si volvió a empujar cuando ya se apagaba. cae: cuántos eventos seguidos lleva apagándose sola, que es la inercia del trackpad */
+export const cuentaRueda = () => {
+  let piso = 0, antes = 0, seApaga = false;
+  const r = { cuando: -1e4, cae: 0, otro(e) {
+    const a = Math.abs(e.deltaY), t = e.timeStamp || performance.now(); /* la hora en que se movió, no en la que se atiende: si la página se traba, un giro no cuenta como dos */
+    const si = t - r.cuando > 180 || (seApaga && a > piso * 1.5 + 4);
+    if (si) { r.cae = 0; seApaga = false; } else r.cae = a > antes ? 0 : a < antes ? r.cae + 1 : r.cae;
+    seApaga ||= r.cae > 3; piso = seApaga ? Math.min(piso, a) : a; r.cuando = t; antes = a; return si;
+  } };
+  return r;
+};
+/* Safari en iPhone no avisa del dedo que cae mientras la página todavía va por inercia: la mueve sin touchstart. Se reconoce porque lo que ya se apagaba vuelve a acelerar.
+   Se mide por tramos de 160 ms, porque ahí la posición llega a saltos, y nunca antes de medio segundo de haber soltado: contar de más se nota más que contar de menos.
+   cauto (el encabezado): además tuvo que haberse apagado a menos de la mitad. Quien arrastra despacio y acelera sin soltar hace un solo giro; a cambio basta con 300 ms, porque dos empujones seguidos van más juntos. alta: la mayor velocidad; baja se mide desde ahí.
+   dy: lo que avanzó en el sentido que importa · sordo: aquí no puede pasar (no es dedo, o el dedo sigue puesto) · baja: la menor velocidad desde que se soltó */
+export const cuentaMudos = (cauto) => {
+  let baja = 9, alta = 0, tramo = 0, junto = 0, solto = 0;
+  return (dy, ms, sordo) => {
+    if (sordo) { baja = 9; alta = 0; tramo = solto = ms; junto = 0; return false; }
+    junto += Math.max(0, dy); if (ms - tramo < 160 || (dy <= 0 && ms - tramo < 400)) return false;
+    const v = junto / (ms - tramo); tramo = ms; junto = 0;
+    if (v > baja * 1.8 + .2 && ms - solto > (cauto ? 300 : 500) && (!cauto || baja < alta / 2)) { baja = 9; alta = v; solto = ms; return true; }
+    if (cauto && v > alta) alta = baja = v; else baja = Math.min(baja, v); return false;
+  };
+};
+export const TECLAS = /^( |Page(Down|Up)|Arrow(Down|Up))$/; /* las que mueven la página */
+
+/* ---------- Encabezado al bajar ----------
+   Lo que hace la barra mientras se baja vive aparte, en cabeza.js y cabeza.css, para cambiarlo por otro sin tocar nada más. Sin esos dos archivos la barra se queda quieta y todo lo demás funciona.
+   Esto es lo único que el resto del sitio sabe de él. cabeza.js lo llena con Object.assign; lo que no use se queda así.
+   - corre(px): el scroll se movió solo (un ancla, un ajuste de candado.js). No cuenta como que alguien subió o bajó. Sin px: empezar a contar desde aquí.
+   - abre(ya): mostrar la barra completa; con ya, de golpe.   - fija(quien, si, ya): que se quede completa mientras alguien la usa (menú, foco).
+   - tope(escena, si): una escena fija llegó a su lugar bajo la barra, o se fue. */
+export const barra = {
+  corre() {}, abre() {}, fija() {}, tope() {},
+};
+
 /* ---------- Menú de teléfono y iPad ----------
    La forma y los tiempos están en base.css. Aquí: medir el botón de donde sale, dejar quieto lo de atrás, el foco y los enlaces.
-   Mientras está abierto, <html> lleva la clase .con-menu: lo que escuche el scroll puede preguntar por ella. */
+   Mientras está abierto, <html> lleva la clase .con-menu: lo que escuche el scroll puede preguntar por ella.
+   En computadora el mismo botón solo se ve con la barra recogida y abre la barra, donde están los enlaces. */
 {
   const b = $('.cabeza__abrir'), m = $('#menu'), raiz = document.documentElement;
   if (b && m) {
-    const zona = $('.menu__pieza', m), dentro = $('.menu__dentro', m), logo = $('.cabeza__logo img'), barra = $('meta[name=theme-color]'), abierto = () => m.classList.contains('abierto');
+    const zona = $('.menu__pieza', m), dentro = $('.menu__dentro', m), logo = $('.cabeza__logo img'), tinte = $('meta[name=theme-color]'), abierto = () => m.classList.contains('abierto'), ancha = matchMedia('(min-width: 1101px)');
     const detras = $$('.saltar, main, .pie, .cabeza__fila > .cabeza__logo, .cabeza__acciones > :not(.cabeza__abrir)').filter((e) => !m.contains(e));
     $$('.menu__paginas a', m).forEach((a, i) => a.style.setProperty('--i', i));
 
@@ -38,15 +78,20 @@ export const ingles = document.documentElement.lang.startsWith('en'), t = (es, e
     const pon = (a, ya) => {
       if (a === abierto()) return;
       if (ya || (a && getComputedStyle(m).visibility === 'hidden')) m.classList.add('ya'); /* sin transición: para medir antes de abrir, o para cerrar de golpe */
-      mide(); if (!a) m.classList.remove('abierto'); m.offsetWidth; m.classList.remove('ya');
+      mide(); if (!a) m.classList.remove('abierto'); m.offsetWidth; m.classList.remove('ya'); barra.fija('menu', a);
+      if (!a) { b.style.setProperty('--tarda', '240ms'); setTimeout(() => b.style.removeProperty('--tarda'), 500); } /* sus rayas dejan de ser blancas cuando la película ya se fue */
       if (a) { zona.style.setProperty('--e', '300ms'); setTimeout(() => zona.style.removeProperty('--e'), 600); } /* al abrir, el empaque espera a los primeros nombres */
       const hueco = innerWidth - raiz.clientWidth; document.body.style.paddingRight = a && hueco ? hueco + 'px' : ''; /* con barra de scroll visible, quitarla no recorre la página */
       m.classList.toggle('abierto', a); raiz.classList.toggle('con-menu', a); b.setAttribute('aria-expanded', a); detras.forEach((e) => { e.inert = a; });
-      barra.content = a ? '#1A1948' : '#FFFFFF';
+      tinte.content = a ? '#1A1948' : '#FFFFFF';
       if (a) { dentro.scrollTop = 0; $$('.va', m).forEach((x) => x.classList.remove('va')); para(zona.dataset.pieza); }
     };
-    b.onclick = () => { const a = !abierto(); pon(a); if (a) ($('[aria-current]', m) || $('.menu__paginas a', m)).focus({ preventScroll: true }); else b.focus({ preventScroll: true }); };
-    for (const q of ['pointerdown', 'focus']) b.addEventListener(q, () => pide(zona.dataset.pieza), { once: true });
+    const alcanza = () => { b.tabIndex = ancha.matches ? -1 : 0; }; alcanza(); ancha.addEventListener('change', alcanza); /* con el teclado la barra se abre sola y el botón se esconde */
+    b.onclick = () => {
+      if (ancha.matches) { barra.abre(); ($('[aria-current]', m) || $('.menu__paginas a', m)).focus({ preventScroll: true }); return; }
+      const a = !abierto(); pon(a); if (a) ($('[aria-current]', m) || $('.menu__paginas a', m)).focus({ preventScroll: true }); else b.focus({ preventScroll: true });
+    };
+    for (const q of ['pointerdown', 'focus']) b.addEventListener(q, () => { if (!ancha.matches) pide(zona.dataset.pieza); });
     m.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') para(e.target.closest('[data-pieza]')?.dataset.pieza || zona.dataset.pieza); });
 
     addEventListener('keydown', (e) => {
@@ -65,9 +110,10 @@ export const ingles = document.documentElement.lang.startsWith('en'), t = (es, e
       e.preventDefault(); const d = a.hash && $(a.hash); pon(false);
       if (a.hash !== location.hash) history.pushState(null, '', a.href);
       if (d) { d.scrollIntoView({ behavior: 'instant' }); d.tabIndex = -1; d.focus({ preventScroll: true }); d.addEventListener('blur', () => d.removeAttribute('tabindex'), { once: true }); } else { scrollTo({ top: 0, behavior: 'instant' }); b.focus({ preventScroll: true }); }
+      barra.corre(); /* es una llegada: la barra se queda abierta */
     });
     addEventListener('pagehide', () => pon(false, true)); /* al regresar con "atrás" la página vuelve sin el menú encima */
-    addEventListener('resize', () => { if (abierto() && getComputedStyle(b).display === 'none') pon(false, true); });
+    addEventListener('resize', () => { if (abierto() && ancha.matches) pon(false, true); });
   }
 }
 
@@ -93,28 +139,26 @@ export const ingles = document.documentElement.lang.startsWith('en'), t = (es, e
   }
 }
 
-/* ---------- Índice de guías, preguntas y aviso: marca en qué parte va. En teléfono y iPad de pie es una barra que se abre ---------- */
+/* ---------- Índice de guías, Preguntas y aviso ----------
+   En computadora es la lista junto al texto, y marca en qué parte va. En teléfono y iPad de pie se queda en su lugar, arriba: un botón que la abre, o la fila de temas de Preguntas;
+   mientras se lee, en qué parte va lo dice la cinta de la orilla (indice.js), que solo se baja en esas pantallas */
 {
   const n = $('.articulo > .indice');
   if (n) {
-    const enlaces = $$('a', n), fila = n.matches('.indice--temas'), partes = enlaces.map((a) => document.getElementById(a.hash.slice(1))), texto = n.parentElement, rotulo = $('p', n)?.textContent; let b, donde, aqui = -2, pide;
-    if (!fila) {
+    const enlaces = $$('a', n), partes = enlaces.map((a) => document.getElementById(a.hash.slice(1))), angosta = matchMedia('(max-width: 900px)'); let aqui = -2, pide, cinta = false;
+    if (n.matches('.indice--temas')) { const fila = document.createElement('div'); fila.className = 'indice__fila'; fila.append(...enlaces); n.append(fila); }
+    else {
       const lista = document.createElement('div'); lista.className = 'indice__lista'; lista.id = 'indice-lista'; lista.hidden = true;
-      n.insertAdjacentHTML('beforeend', '<button class="indice__abre" type="button" aria-expanded="false" aria-controls="indice-lista"><span></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button><i class="indice__avance"></i>');
-      b = $('.indice__abre', n); donde = $('span', b); n.append(lista);
-      const angosta = matchMedia('(max-width: 900px)'), pon = (a) => { b.setAttribute('aria-expanded', a); lista.hidden = !a; };
+      n.insertAdjacentHTML('beforeend', '<button class="indice__abre" type="button" aria-expanded="false" aria-controls="indice-lista"><span></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>');
+      const b = $('.indice__abre', n), pon = (a) => { b.setAttribute('aria-expanded', a); lista.hidden = !a; }; $('span', b).textContent = $('p', n).textContent; n.append(lista);
       const arma = () => { pon(false); if (angosta.matches) lista.append(...enlaces); else b.before(...enlaces); }; arma(); angosta.addEventListener('change', arma);
       b.onclick = () => pon(lista.hidden); lista.addEventListener('click', (e) => { if (e.target.closest('a')) pon(false); });
-      addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lista.hidden) { pon(false); b.focus(); } });
-      addEventListener('pointerdown', (e) => { if (!lista.hidden && !n.contains(e.target)) pon(false); });
-      n.addEventListener('focusout', (e) => { if (!lista.hidden && e.relatedTarget && !n.contains(e.relatedTarget)) pon(false); });
+      n.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lista.hidden) { pon(false); b.focus(); } });
     }
+    const pega = () => { if (!angosta.matches || cinta) return; cinta = true; import('./indice.js').then((m) => m.indice(enlaces)); }; pega(); angosta.addEventListener('change', pega);
     const mira = () => {
-      pide = 0; const linea = innerHeight * .4, q = texto.getBoundingClientRect(); let k = -1; partes.forEach((e, i) => { if (e && e.getBoundingClientRect().top < linea) k = i; });
-      n.style.setProperty('--p', entre(-q.top / Math.max(1, q.height - innerHeight)).toFixed(3));
-      if (k === aqui) return; aqui = k; enlaces.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-      if (donde) donde.textContent = k < 0 ? rotulo : enlaces[k].textContent;
-      if (fila && n.scrollWidth > n.clientWidth) { const a = enlaces[Math.max(0, k)]; n.scrollTo({ left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior: quieto ? 'instant' : 'smooth' }); }
+      pide = 0; const linea = innerHeight * .4; const y = partes.map((e) => (e ? e.getBoundingClientRect().top : Infinity)); let k = y.findLastIndex((q) => q < linea); while (k > 0 && y[k - 1] > 80) k--; /* una parte tan corta que su título sigue a la vista: todavía es ella */
+      if (k !== aqui) { aqui = k; enlaces.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }
     };
     mira(); for (const g of ['scroll', 'resize']) addEventListener(g, () => { pide ||= requestAnimationFrame(mira); }, { passive: true });
   }
@@ -229,7 +273,7 @@ $$('[data-youtube]').forEach((a) => { a.onclick = (e) => {
       try {
         const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
         if (!r.ok) throw r;
-        f.outerHTML = `<p class="enviado entrada" tabindex="-1" id="enviado" role="status">${t('Recibimos su mensaje. Le respondemos en menos de 24 horas hábiles.', 'We got your message. We reply within one business day.')}</p>`; $('#enviado').focus();
+        f.outerHTML = `<p class="enviado entrada" tabindex="-1" id="enviado" role="status">${t('Recibimos su mensaje. Le respondemos en menos de 48 horas hábiles.', 'We got your message. We reply within two business days.')}</p>`; $('#enviado').focus();
       } catch {
         boton.disabled = false; window.turnstile?.reset();
         aviso.innerHTML = t('Esta es una versión de prueba: el formulario todavía no envía mensajes. Puede escribirnos a', 'This is a preview: the form does not send messages yet. You can email us at') + ' <a href="mailto:mfranco@evsamexico.com">mfranco@evsamexico.com</a>.';
@@ -244,8 +288,10 @@ $$('[data-youtube]').forEach((a) => { a.onclick = (e) => {
 if (CSS.supports('-webkit-touch-callout', 'none') && $('main')) {
   const orilla = document.body.appendChild(document.createElement('i')); orilla.className = 'orilla';
   const fondo = (e) => { for (; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)') return c; } return ''; };
-  const mira = new IntersectionObserver((es) => { for (const x of es) if (x.isIntersecting) { orilla.style.setProperty('--orilla', fondo(x.target)); orilla.classList.toggle('par'); } }, { rootMargin: '-99.5% 0px 0px 0px' });
-  $$('main > *, main section, .pie').forEach((e) => mira.observe(e));
+  /* Si hay dos a la vez, cuenta la última: en la portada, la sección azul tapa a la que se queda quieta */
+  const todas = $$('main > *, main section, .pie'), ahi = new Set(); let antes;
+  const mira = new IntersectionObserver((es) => { for (const x of es) ahi[x.isIntersecting ? 'add' : 'delete'](x.target); const e = todas.filter((x) => ahi.has(x)).at(-1); if (e && e !== antes) { antes = e; orilla.style.setProperty('--orilla', fondo(e)); orilla.classList.toggle('par'); } }, { rootMargin: '-99.5% 0px 0px 0px' });
+  todas.forEach((e) => mira.observe(e));
 }
 
 /* ---------- Lo que aparece al bajar ----------

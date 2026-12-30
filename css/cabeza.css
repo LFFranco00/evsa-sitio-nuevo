@@ -1,0 +1,59 @@
+/* ---------- Encabezado al bajar: la barra se recoge en el símbolo, Contáctenos y el menú ----------
+   Cuándo y de qué color: base.js (.recogida en html, --niebla y data-superficie en el encabezado). Medidas (--cap-*, en html): también base.js, al cargar y al cambiar el ancho.
+   Todo sale de un solo número, --cap, que va de 0 (barra) a 1 (recogida): primero se va "Packing & Logistics", luego "EVSA", y el símbolo se acomoda mientras la barra se cierra.
+   Al subir es la misma película al revés, y si alguien cambia de dirección a la mitad sigue desde donde iba. --va es lo mismo con la curva del movimiento.
+   Ya recogida es una píldora con los bordes difuminados (pedido del dueño, 29 dic 2026): ::after, la barra, se cierra hasta su medida y se deshace en ::before, que es la píldora.
+   Su tono sale del color de lo que pasa por detrás (--niebla), un poco más oscuro sobre claro y un poco más claro sobre navy y verde. --suave es lo difuminado y --halo, cuánto se sale de su medida (los dos más amplios desde el 30 dic 2026, a pedido del dueño).
+   Las capas solo existen mientras se mueve o está recogida (.movida): en reposo, al imprimir, sin JavaScript o con menos movimiento es la barra de siempre, sin nada encima. Nunca cambia de lugar ni de alto. */
+@property --cap { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --va { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --niebla { syntax: '<color>'; inherits: true; initial-value: #FFFFFF; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .movida .cabeza { --cap-t: 600ms; --cap: 0; --va: 0; --suave: 9px; --halo: 4px; --cap-r: 30px; --cap-arr: 10px; --cap-aba: 2px; --pildora: color-mix(in srgb, var(--navy) 11%, var(--niebla)); background: none; border-color: transparent; transition: --cap var(--cap-t) linear, --va var(--cap-t) var(--c-barrido), --niebla var(--d-2) linear; }
+  .movida .cabeza:is([data-superficie='navy'], [data-superficie='verde']) { --pildora: color-mix(in srgb, #fff 13%, var(--niebla)); } /* más claro no: el símbolo naranja se perdería */
+  .recogida .cabeza { --cap-t: 500ms; --cap: 1; --va: 1; }
+  .con-menu .cabeza { --cap-t: 300ms; } /* la abrió el menú: ya está en su lugar cuando la película la cubre */
+  .recogida .cabeza { pointer-events: none; }
+  .recogida .cabeza::after, .recogida :is(.cabeza > .cabeza__fila > .cabeza__logo, .cabeza__acciones > .boton--1, .cabeza__abrir) { pointer-events: auto; }
+  /* La píldora. Al centro es pareja, para que Contáctenos y el símbolo se lean con lo que sea detrás; solo la orilla se apaga */
+  .movida .cabeza::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--cap-arr) - var(--halo) / 2) calc(var(--cap-x, 0px) - var(--halo)) calc(var(--cap-aba) - var(--halo)); border-radius: var(--cap-r); background: var(--pildora); filter: blur(var(--suave)); pointer-events: none; visibility: hidden; opacity: calc((var(--cap) - .3) / .4); transition: visibility 0s var(--cap-t); }
+  .recogida .cabeza::before { visibility: visible; transition-delay: 0s; }
+  /* La barra: se cierra hasta la medida de la píldora, toma su tono y se deshace en ella */
+  .movida .cabeza::after { content: ""; position: absolute; z-index: -1; inset: 0 0 -1px; background: color-mix(in srgb, var(--pildora) calc(var(--va) * 100%), var(--niebla)); border: 0 solid var(--linea); border-bottom-width: 1px; opacity: calc((1 - var(--cap)) / .3);
+    --lado: calc(var(--va) * var(--cap-x, 0px)); --esq: calc(var(--va) * var(--cap-r)); clip-path: inset(calc(var(--va) * var(--cap-arr)) var(--lado) calc(var(--va) * (var(--cap-aba) + 1px)) round var(--esq)); }
+  /* El logo, en tres capas del mismo archivo (los huecos caen en 31% de ancho y 80% de alto): ::before es el símbolo, que cambia de color; la imagen, "EVSA"; ::after, "Packing & Logistics" */
+  .js .cabeza > .cabeza__fila > .cabeza__logo { position: relative; }
+  .movida .cabeza > .cabeza__fila > .cabeza__logo { min-height: calc(44px / var(--cap-escala, 1)); transform-origin: 0 50%; translate: calc(var(--va) * var(--cap-logo, 0px)) calc(var(--va) * var(--cap-y, 0px)); scale: calc(1 + var(--va) * (var(--cap-escala, 1) - 1)); }
+  .js .cabeza > .cabeza__fila > .cabeza__logo::before, .js .cabeza > .cabeza__fila > .cabeza__logo::after { content: ""; position: absolute; left: 0; width: 100%; aspect-ratio: 1156.07 / 342.2; visibility: hidden; } /* están desde el principio para que su archivo ya haya llegado la primera vez */
+  .movida .cabeza > .cabeza__fila > .cabeza__logo::before, .movida .cabeza > .cabeza__fila > .cabeza__logo::after { visibility: visible; }
+  .js .cabeza > .cabeza__fila > .cabeza__logo::before { background: var(--acento); -webkit-mask: url('/evsa-sitio-nuevo/img/marca/logo-claro.svg') 0 0 / 100% 100%; mask: url('/evsa-sitio-nuevo/img/marca/logo-claro.svg') 0 0 / 100% 100%; clip-path: inset(0 69% 0 0); transition: background-color 60ms linear calc(var(--d-2) * .6); }
+  .cabeza[data-superficie='blanco'] > .cabeza__fila > .cabeza__logo::before { transition-delay: calc(var(--d-2) * .15); } /* cambia rápido y cuando el fondo está oscuro: poco a poco se cruzaría con él y se perdería */
+  .movida .cabeza > .cabeza__fila > .cabeza__logo > img { --hasta: calc(100% - clamp(0, (var(--cap) - .2) / .36, 1) * 84%); clip-path: inset(0 0 20% 31%); -webkit-mask: linear-gradient(to right, #000 var(--hasta), transparent calc(var(--hasta) + 15%)); mask: linear-gradient(to right, #000 var(--hasta), transparent calc(var(--hasta) + 15%)); } /* se borra hacia el símbolo */
+  .js .cabeza > .cabeza__fila > .cabeza__logo::after { background: url('/evsa-sitio-nuevo/img/marca/logo-claro.svg') 0 0 / 100% 100%; clip-path: inset(80% 0 0 31%); opacity: calc(1 - var(--cap) / .26); }
+
+  /* Contáctenos, bandera y menú. Cada pieza se mueve sola y no su grupo: un transform en .cabeza__acciones dejaría la cruz del menú debajo de la película.
+     El color de la letra no pasa por los intermedios, donde se perdería: cambia de una vez, cuando el fondo ya la deja leer (--letra, de base.js) */
+  .js .cabeza__acciones { position: relative; }
+  .movida .cabeza__acciones > .boton--1 { translate: calc(var(--va) * var(--cap-boton, 0px)) calc(var(--va) * var(--cap-y, 0px)); clip-path: inset(calc(var(--va) * (var(--cap-corte, 0px) + 8px) - 8px) round calc(20px - var(--va) * 9px)); transition: background-color var(--d-2) linear, color 0s var(--letra, 0s), transform var(--d-1); }
+  .movida .cabeza__acciones > .idioma { translate: calc(var(--va) * var(--cap-abrir, 0px)) calc(var(--va) * var(--cap-y, 0px)); opacity: calc(1 - var(--cap) / .3); }
+  .movida .cabeza__abrir { transform-origin: 0 50%; translate: calc(var(--va) * var(--cap-abrir, 0px)) calc(var(--va) * var(--cap-y, 0px)); scale: calc(1 + var(--va) * (var(--cap-cuadro, 1) - 1)); }
+  .cabeza[data-superficie='navy'] { --boton-fondo: var(--naranja); --boton-fondo-hover: var(--naranja-2); --boton-texto: var(--blanco); } /* sobre verde ya es claro con letra verde: así viene de tokens.css */
+  .cabeza[data-superficie='verde'] { --acento: var(--blanco); } /* el símbolo no va en naranja sobre verde (manual, p. 28) */
+
+  /* Escenas que se quedan fijas bajo el encabezado (portada y /blister): en cuanto llegan a su lugar, su color sube los 73 px que quedan arriba. Si no, a los lados de la píldora se quedaría el final de la sección anterior */
+  .escena-fija { position: relative; }
+  .escena-fija::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 74px; background: inherit; transform: scaleY(0); transform-origin: 50% 100%; pointer-events: none; transition: transform var(--d-2) var(--c-entrada); }
+  .escena-fija.en-tope::before { transform: none; }
+
+  .ya .cabeza, .ya .cabeza *, .ya :is(.cabeza, .cabeza *)::before, .ya :is(.cabeza, .cabeza *)::after { transition: none !important; }
+}
+@media screen and (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
+  .movida .menu__paginas { opacity: calc(1 - var(--cap) / .2); }
+  .js .cabeza .cabeza__abrir { --b-alto: 44px; display: inline-flex; position: absolute; right: 0; top: calc(50% - 22px); width: 44px; padding: 0; visibility: hidden; transition: visibility 0s 300ms, color 0s calc(var(--d-2) / 2), border-color var(--d-2) linear, background-color var(--d-1), transform var(--d-1); }
+  .movida .cabeza .cabeza__abrir { opacity: calc((var(--cap) - .5) / .3); }
+  .recogida .cabeza .cabeza__abrir { visibility: visible; transition-delay: 0s, calc(var(--d-2) / 2), 0s, 0s, 0s; }
+}
+@media screen and (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .movida .cabeza { --cap-r: 28px; --cap-arr: 6px; --cap-aba: -2px; }
+  .movida .cabeza__acciones > .boton--1 { clip-path: none; } /* ya mide 40 px, y un recorte le quitaría lugar al dedo */
+}

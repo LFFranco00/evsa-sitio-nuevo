@@ -1,0 +1,78 @@
+/* El índice de las páginas largas (indice.js).
+   En Capacidades, desde 1200 px, la página deja un carril a la izquierda (capacidades.css) y ahí va la lista completa, sin caja ni fondo: entra con Mangas, se queda a media altura y se va con Proyectos, como parte de la página.
+   En pantallas más angostas, y en guías, Preguntas y el aviso hasta 900 px, es una cinta en la orilla: el nombre actual en vertical (y sus vecinos, si caben), sin fondo, que abre una barra lateral maciza con todos.
+   Nada va difuminado: eso es solo del encabezado (dueño, 29 dic 2026). Lo que se mueve lo escribe indice.js: transform, opacity y clip-path, nada más. */
+@media screen {
+  .cinta { z-index: 12; font-family: var(--fuente-titulo); }
+  .cinta, .cinta [data-superficie]:not(.cinta__barra) { background: none; }
+  .con-menu .cinta { visibility: hidden !important; opacity: 0; transition: none; }
+  .cinta :is(i, b) { position: absolute; left: 0; top: 0; white-space: nowrap; font-style: normal; }
+  .cinta i { color: var(--texto-2); font-size: var(--chica); }
+  .cinta b { font-size: var(--grande); font-weight: 700; }
+  .cinta__filete { position: absolute; left: 0; top: 0; box-sizing: border-box; width: var(--filete); height: 2px; border-top: 1px solid var(--borde); } /* delgado; lo ya leído lo hace grueso */
+  .cinta__filete > span { position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: currentColor; transform-origin: 0 50%; }
+  .cinta__barra a { position: relative; display: flex; align-items: center; white-space: nowrap; text-decoration: none; }
+}
+
+/* ---------- La lista ---------- */
+@media screen and (min-width: 1200px) and (min-height: 500px) {
+  .cinta { --renglon: 34px; --izq: max(var(--e-margen), (100% - var(--ancho-escenario)) / 2 - var(--carril) + var(--e-margen)); --arriba: calc(50vh + 35px - 5 * var(--renglon)); --filete: calc(var(--izq) - 14px); position: absolute; top: var(--de); left: 0; width: 100%; height: var(--hasta); pointer-events: none; }
+  @supports (top: round(down, 1px, 1px)) { .cinta { --izq: round(down, max(var(--e-margen), (100% - var(--ancho-escenario)) / 2 - var(--carril) + var(--e-margen)), 1px); --arriba: round(down, 50vh + 35px - 5 * var(--renglon), 1px); } } /* en pixeles completos, para que la letra quede nítida */
+  .cinta__capa, .cinta__abre { display: none; }
+  .cinta__tramo { position: absolute; inset: 0; }
+  .cinta__lista, .cinta__barra { position: sticky; top: var(--arriba); height: calc(10 * var(--renglon)); margin-block: var(--e-seccion); } /* al centro de lo que queda libre bajo la píldora */
+  .cinta__lista > span:not(.cinta__filete) { position: relative; display: block; height: var(--renglon); }
+  .cinta__lista :is(i, b) { left: var(--izq); line-height: var(--renglon); transform-origin: 0 50%; }
+  /* Con el cursor: el nombre toma el color del texto y se adelanta la línea por donde llegaría la marca */
+  .cinta__lista > span::before { content: ""; position: absolute; left: 0; top: calc(50% - 1px); width: var(--filete); height: 1px; background: var(--borde); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--d-1) var(--c-entrada); }
+  .cinta__lista > .cinta__filete::before { content: none; }
+  .cinta__lista > .sobre::before { transform: none; }
+  .cinta__lista > .sobre i { color: var(--texto); }
+  .cinta__lista > .foco::after { content: ""; position: absolute; left: calc(var(--izq) - 10px); top: 2px; bottom: 2px; width: calc(var(--carril) - var(--e-margen) - 12px); box-sizing: border-box; border: 2px solid var(--foco); border-radius: var(--r-1); }
+  .cinta__barra { --antes: min(var(--izq), 5rem); width: calc(var(--antes) + var(--carril) - var(--e-margen) - 16px); margin-left: calc(var(--izq) - var(--antes)); color: transparent; forced-color-adjust: none; visibility: hidden; }
+  .cinta.vista .cinta__barra { visibility: visible; }
+  .cinta__barra a { height: var(--renglon); padding-left: var(--antes); color: inherit; outline: none; pointer-events: auto; } /* responde desde la orilla de la ventana, donde el cursor llega sin apuntar; en pantallas muy anchas, desde 80 px antes del nombre */
+}
+@media screen and (min-width: 1200px) and (min-height: 760px) { .cinta { --renglon: 36px; } }
+@media screen and (min-width: 1200px) and (min-height: 900px) { .cinta { --renglon: 38px; } }
+@media screen and (min-width: 1200px) and (min-height: 600px) and (pointer: coarse) { .cinta { --renglon: 44px; } } /* tableta grande: se toca con el dedo */
+
+/* ---------- La cinta y su barra ---------- */
+@media screen and (max-width: 1199.98px), screen and (max-height: 499.98px) {
+  .cinta { --chica: 12px; --grande: 12.5px; --filete: 9px; position: fixed; top: 50svh; right: env(safe-area-inset-right); width: var(--e-margen); height: 0; color: var(--texto); visibility: hidden; opacity: 0; transition: opacity var(--d-2) linear, visibility 0s var(--d-2); }
+  .cinta.dentro { visibility: visible; opacity: 1; transition-delay: 0s; }
+  .cinta__tramo { display: none; }
+
+  /* Va dos veces, una por cada sección que puede tener detrás, y se recorta justo donde una termina y empieza la otra: el nombre se lee completo aunque quede mitad sobre blanco y mitad sobre navy */
+  .cinta__capa { position: absolute; inset-inline: 0; pointer-events: none; }
+  .cinta__capa :is(i, b) { writing-mode: vertical-rl; }
+  .cinta__capa i { line-height: 18px; }
+  .cinta__capa b { line-height: 24px; }
+  .cinta__capa { transition: opacity var(--d-1) linear; }
+  .cinta.cede .cinta__capa { opacity: 0; } /* pasa una fila de tarjetas que llega a la orilla: sin fondo, el nombre se encimaría con ella */
+  .cinta.cede:not(.abierta) .cinta__abre:not(:focus-visible) { pointer-events: none; }
+
+  /* La zona del dedo o del cursor */
+  .cinta__abre { position: absolute; z-index: 1; right: 0; width: 44px; -webkit-tap-highlight-color: transparent; }
+  .cinta__abre:focus-visible { outline-offset: -3px; }
+
+  .cinta__barra { --aire: 1.75rem; position: fixed; z-index: 2; inset: 0 0 0 auto; display: grid; align-content: center; align-content: safe center; box-sizing: border-box; max-width: calc(100vw - 2.5rem); padding: 1rem calc(1.5rem + env(safe-area-inset-right)) 1rem 0; overflow: hidden auto; visibility: hidden; transform: translateX(100%); transition: transform calc(var(--d-1) * 1.4) var(--c-entrada), visibility 0s calc(var(--d-1) * 1.4); }
+  .cinta.abierta .cinta__barra { visibility: visible; transform: none; transition: transform calc(var(--d-2) * 1.15) var(--c-entrada); }
+  .cinta__barra a { min-height: 44px; box-sizing: border-box; padding: .375rem 1rem .375rem var(--aire); font-size: 1.125rem; line-height: 1.15; white-space: normal; } /* en 320 px, los nombres largos de las guías van en dos renglones */
+  .cinta__barra a::before { content: ""; position: absolute; left: calc(var(--aire) - 12px - var(--filete)); top: calc(50% - 1px); width: var(--filete); height: 2px; background: var(--borde); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--d-1) var(--c-entrada); }
+  .cinta__barra [aria-current] { font-weight: 700; }
+  .cinta__barra [aria-current]::before { background: var(--acento); transform: none; }
+  .cinta__barra a:focus-visible { outline-offset: -4px; }
+  @media (hover: hover) { .cinta__barra a:hover::before { transform: none; } }
+}
+@media screen and (max-width: 800px), screen and (max-height: 499.98px) { .cinta__barra { top: 61px; } .recogida .cinta__barra { top: 76px; } } /* aquí quedaría debajo de la píldora: empieza donde ella termina, con todo y su orilla */
+@media screen and (min-width: 700px) and (max-width: 1199.98px) and (min-height: 500px) { .cinta { --chica: 13px; --grande: 15px; --filete: 12px; } } /* tableta de pie: caben los tres */
+@media screen and (max-height: 499.98px) { .cinta__barra { grid: repeat(5, auto) / auto-flow auto; } } /* teléfono acostado: en dos columnas */
+@media screen and (min-width: 1000px) and (max-width: 1199.98px) and (min-height: 500px) { /* a la izquierda: el margen mide 44 o más */
+  .cinta { --chica: 13.8px; --grande: 17.4px; --filete: 20px; left: 0; right: auto; }
+  .cinta__abre { width: 100%; }
+  .cinta__barra { --aire: var(--e-margen); inset: 0 auto 0 0; min-width: 260px; padding-right: 1.5rem; transform: translateX(-100%); }
+  .cinta__barra a { font-size: 1.15rem; }
+}
+@media (min-width: 901px) { .cinta:not(.cinta--margen) { display: none; } } /* ahí la lista va junto al texto (.indice, base.css) */
+@media print { .cinta { display: none; } }

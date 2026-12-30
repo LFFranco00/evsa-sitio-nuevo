@@ -48,7 +48,7 @@
   /* ---------- Color: los cuatro de la marca [M p.23] ---------- */
   --navy: #1A1948;       /* dominante: texto y superficies */
   --verde: #0B3F22;      /* subordinado: acento sobre claro */
-  --naranja: #C67129;    /* complementario: solo sobre navy, uso mínimo */
+  --naranja: #C67129;    /* complementario, uso mínimo: acento sobre navy y fondo del botón de contactar cuando está sobre navy (base.css). Nunca sobre verde */
   --gris: #DEDDDF;       /* neutro */
 
   /* ---------- Color: apoyo ---------- */
@@ -56,6 +56,7 @@
   --papel: #F2F1F3;      /* [I] --glight */
   --salvia: #BFCFBE;     /* [I] --sage. Solo sobre navy (10.09) o verde (7.37) */
   --navy-2: #35355E;     /* [P] navy al 88% sobre blanco: hover de botón */
+  --naranja-2: #B2611F;  /* [P] naranja más oscuro: hover del botón naranja, con letra blanca (4.54). Solo ahí */
   --error: #A3261F;      /* [P] funcional, solo formularios: 7.36 sobre blanco. No es color de marca */
 
   /* Velo sobre foto. Con 60% el texto blanco falla sobre zonas claras (4.45); con 70% pasa (6.19) */
@@ -200,7 +201,7 @@
   --fondo: var(--verde);
   --texto: var(--blanco);          /* 12.01 */
   --texto-2: #B0BAB5;              /*  6.03 */
-  --acento: var(--salvia);         /*  7.37: el naranja aquí da 3.31 y el manual lo prohíbe (p.28) */
+  --acento: var(--salvia);         /*  7.37: el naranja aquí da 3.31, no alcanza para texto y el manual lo prohíbe (p.28) */
   --linea: #355F48;                /*  1.65 */
   --borde: #748E80;                /*  3.39 */
   --boton-fondo: var(--papel);

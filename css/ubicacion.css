@@ -95,10 +95,19 @@ html:not(.js) .con-js { display: none; }
 .letrero b { display: grid; place-items: center; width: 26px; height: 26px; border: 3px solid currentColor; border-radius: 7px; font-size: .875rem; }
 .js .letrero { cursor: pointer; }
 .nave[data-ver='1'] g[data-z='1'], .nave[data-ver='2'] g[data-z='2'], .nave[data-ver='3'] g[data-z='3'] { opacity: 1; }
-.nave[data-ver='1'] .letrero[data-z='1'], .nave[data-ver='2'] .letrero[data-z='2'], .nave[data-ver='3'] .letrero[data-z='3'] { background: var(--navy); color: #fff; }
+.nave[data-ver='1'] .letrero[data-z='1'], .nave[data-ver='2'] .letrero[data-z='2'], .nave[data-ver='3'] .letrero[data-z='3'], .nave[data-ver='4'] .letrero[data-z='4'] { background: var(--navy); color: #fff; }
+/* El cuarto limpio no sale en la toma general: su foto va en la esquina, sobre el techo, y al elegirlo llena el recuadro */
+.nave__vista { --mini: .27; --orilla: clamp(10px, 1.2vw, 18px); }
+.nave__limpio { position: absolute; inset: 0; overflow: hidden; transform-origin: 100% 0; transform: translate(calc(-1 * var(--orilla)), var(--orilla)) scale(var(--mini)); border-radius: calc(var(--r-2) / var(--mini)); outline: calc(3px / var(--mini)) solid #fff; transition: transform var(--d-3) var(--c-entrada), border-radius var(--d-3) var(--c-entrada), outline-color var(--d-3); }
+.nave__limpio img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.js .nave__limpio { cursor: pointer; }
+.nave[data-ver='4'] .nave__limpio { transform: none; border-radius: 0; outline-color: transparent; }
+.letrero--limpio { right: calc(var(--orilla) + 50% * var(--mini)); top: calc(var(--orilla) + 100% * var(--mini)); transform: translate(50%, -50%); }
+.nave__plano .letrero { transition: background-color var(--d-2), color var(--d-2), opacity var(--d-2); }
+.nave[data-ver='4'] .nave__plano .letrero { opacity: 0; pointer-events: none; }
 
 .nave__placa { position: relative; width: min(92%, 82.5rem); margin: calc(-1 * clamp(3.5rem, 6vw, 6.5rem)) auto 0; padding: clamp(1.5rem, 2.4vw, 2.5rem) clamp(1.5rem, 2.8vw, 3rem); border-radius: var(--r-3); }
-.nave__placa ol { display: grid; grid-template-columns: 5fr 4.4fr 4fr; gap: clamp(1.5rem, 3vw, 3.5rem); }
+.nave__placa ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3.5rem); }
 .zona { position: relative; }
 .zona + .zona::before { content: ""; position: absolute; left: calc(clamp(1.5rem, 3vw, 3.5rem) / -2); top: 0; bottom: 0; width: 1px; background: var(--linea); }
 .zona h3 { font-size: var(--t-chico); letter-spacing: 0; }
@@ -111,6 +120,8 @@ html:not(.js) .con-js { display: none; }
 .dato { margin-top: 1rem; }
 .dato b { display: block; font: 700 var(--t-dato)/1 var(--fuente-titulo); letter-spacing: var(--tr-display); }
 .dato span { display: block; margin-top: .5rem; font: 400 var(--t-chico)/1.45 var(--fuente-titulo); color: var(--texto-2); text-wrap: pretty; }
+.dato b.dato__frase { font-size: var(--t-3); line-height: 1.15; letter-spacing: -.01em; }
+.dato a { position: relative; z-index: 1; color: var(--texto); }
 .nave__pie { max-width: none; width: min(92%, 82.5rem); margin: 1rem auto 0; }
 /* En pantalla ancha la ficha va junto a la foto: se elige la zona y se ve señalada sin bajar */
 @media (min-width: 1181px) {
@@ -119,17 +130,24 @@ html:not(.js) .con-js { display: none; }
   .nave__plano { left: 50%; width: max(100cqw, 100cqh * 1600 / 1067); transform: translate(-50%, -50%); } /* cubre el recuadro sin deformarse */
   .nave__placa { width: auto; margin: 0; padding: clamp(1.5rem, 2vw, 2.5rem); display: grid; }
   .nave__placa ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .zona { padding-block: clamp(1rem, 1.5vw, 2rem); }
+  .zona { padding-block: clamp(.625rem, 1vw, 1.5rem); }
   .zona:first-child { padding-top: 0; } .zona:last-child { padding-bottom: 0; }
   .zona + .zona { border-top: 1px solid var(--linea); }
   .zona + .zona::before { display: none; }
   .zona button::after { inset: .25rem -1rem; }
-  .dato { margin-top: .75rem; }
-  .dato b { font-size: clamp(2.5rem, 3.34vw, 4rem); }
+  /* renglón de ficha: el nombre a la izquierda y su cifra a la derecha, para que las cuatro zonas midan lo que la foto */
+  .zona { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: center; gap: .375rem .75rem; }
+  .zona button { font-size: clamp(1.0625rem, 1.25vw, 1.625rem); min-height: 36px; }
+  .zona .dato { display: contents; }
+  .zona .dato b { font-size: clamp(1.5rem, 1.95vw, 2.25rem); white-space: nowrap; }
+  .zona .dato span { grid-column: 1 / -1; margin-top: 0; }
+  .zona .dato:has(.dato__frase) { display: block; grid-column: 1 / -1; margin: 0; font: 400 var(--t-chico)/1.45 var(--fuente-titulo); }
+  .zona .dato b.dato__frase { display: inline; font: inherit; font-weight: 700; letter-spacing: 0; white-space: normal; }
+  .zona .dato__frase + span { display: inline; }
   .nave__pie { width: 100%; }
 }
-@media (min-width: 1181px) and (max-height: 700px) { .nave__placa { padding-block: 1.25rem; } .zona { padding-block: .5rem; } .dato { margin-top: .375rem; } .dato b { font-size: 2.25rem; } }
-@media (min-width: 1600px) { .dato span { font-size: var(--t-cuerpo); } }
+@media (min-width: 1181px) and (max-height: 700px) { .nave__placa { padding-block: 1.25rem; } .zona { padding-block: .5rem; } }
+@media (min-width: 1600px) { .dato span, .zona .dato:has(.dato__frase) { font-size: var(--t-cuerpo); } }
 
 /* ---------- 3. Principio a fin ---------- */
 .pasos { padding-block: var(--e-seccion) clamp(2.5rem, 4vw, 4rem); }
@@ -212,7 +230,7 @@ html:not(.js) .con-js { display: none; }
 /* Logística */
 .entrega__dos { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; }
 .entrega__dos .foto { order: -1; }
-.entrega__dos .entrada { margin-top: 1.25rem; }
+.entrega__dos .entrada { margin-top: 1.25rem; } .entrega__dos .entrada + p { margin-top: 1rem; }
 .entrega .clip { aspect-ratio: 16 / 9; }
 
 /* ---------- 4. Almacén ---------- */
@@ -249,7 +267,7 @@ html:not(.js) .con-js { display: none; }
 .norte p + p { margin-top: 1rem; }
 
 /* ---------- Tableta y teléfono ---------- */
-@media (max-width: 1180px) { .nave__placa ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; } .zona + .zona::before { left: -.875rem; } .zona button { gap: .625rem; font-size: 1.0625rem; } }
+@media (max-width: 1180px) { .nave__placa ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 3rem; } .zona + .zona::before { left: -1.5rem; } .zona:nth-child(odd)::before { display: none; } .zona button { gap: .625rem; font-size: 1.0625rem; } }
 @media (max-width: 900px) {
   .inicio__texto, .tramo__cabeza, .pasos, .empaque__dos, .norte, .corredor__dos { grid-template-columns: minmax(0, 1fr); }
   .tramo__cabeza { align-items: start; }
@@ -300,9 +318,10 @@ html:not(.js) .con-js { display: none; }
   .entrega__dos .foto { order: 0; }
   .llegar__mapa { min-height: clamp(280px, 45svh, 420px); }
   .pasos__video .clip { --ar: 1; }
-  /* la foto completa, sin deslizar: las tres zonas caben de una vez. Se cierra el cuadro en las zonas y queda solo el número: el nombre está justo abajo */
+  /* la foto completa, sin deslizar: las zonas caben de una vez. Se cierra el cuadro en las zonas y queda solo el número: el nombre está justo abajo */
   .nave__vista { aspect-ratio: 6 / 5; max-height: none; overflow: clip; }
   .nave__plano { top: 0; left: -20.3%; width: 125%; transform: none; }
+  .nave__vista { --mini: .33; --orilla: 10px; }
   .letrero { gap: 0; min-height: 36px; padding: 0 5px; font-size: 0; }
   .nave__placa { width: calc(100% - 1.5rem); margin-top: -1.25rem; padding: .5rem 1.25rem; }
   .nave__placa ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -327,7 +346,7 @@ html:not(.js) .con-js { display: none; }
   .empaque__dos { display: flex; flex-direction: column; gap: 2rem; }
   .empaque__texto, .empaque__fotos { display: contents; }
   .empaque__texto :is(.entrada, .acciones) { margin-top: 0; } .empaque__texto h3 { margin-bottom: -.75rem; }
-  .empaque__dos .foto { order: 1; } .empaque__dos .relevo { order: 2; margin-top: 0; } .empaque__dos .foto + .foto { order: 3; width: 100%; } .empaque__dos .acciones { order: 4; }
+  .empaque__dos .foto { order: 1; } .empaque__dos .relevo { order: 2; align-self: stretch; margin-top: 0; } .empaque__dos .foto + .foto { order: 3; width: 100%; } .empaque__dos .acciones { order: 4; }
 
   /* Esquema en teléfono: el mapa arriba y, abajo, una tarjeta por lugar. Al deslizarlas, el mapa señala el que se lee */
   .cerca { display: block; margin-inline: calc(-1 * var(--e-margen)); padding: 0 0 1.25rem; border-radius: 0; }

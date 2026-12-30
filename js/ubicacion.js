@@ -22,7 +22,7 @@ if (cerca) {
   elige('1');
 }
 
-/* ---------- Al elegir una zona, la foto la señala ---------- */
+/* ---------- Al elegir una zona, la foto la señala; la 4, el cuarto limpio, abre su propia foto ---------- */
 const nave = $('#nave');
 if (nave) {
   const zonas = $$('.zona', nave), letreros = $$('.letrero', nave); let fija = '';
@@ -31,6 +31,8 @@ if (nave) {
     fija = fija === z ? '' : z; ver(fija);
     zonas.forEach((x) => $('button', x).setAttribute('aria-pressed', x.dataset.z === fija));
   };
+  $('.nave__limpio', nave).addEventListener('click', () => fijar('4'));
+  $$('.zona a', nave).forEach((a) => a.addEventListener('click', (e) => e.stopPropagation()));
   [...zonas, ...letreros].forEach((x) => {
     x.addEventListener('click', () => fijar(x.dataset.z));
     x.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') ver(x.dataset.z); });

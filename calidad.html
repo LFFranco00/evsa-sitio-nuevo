@@ -29,10 +29,12 @@
 <link rel="preload" href="/evsa-sitio-nuevo/fuentes/HankenGrotesk-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/evsa-sitio-nuevo/css/tokens.css">
 <link rel="stylesheet" href="/evsa-sitio-nuevo/css/base.css">
+<link rel="stylesheet" href="/evsa-sitio-nuevo/css/cabeza.css">
 <link rel="stylesheet" href="/evsa-sitio-nuevo/css/calidad.css">
 <noscript><style>picture + video { display: none; }</style></noscript>
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="/evsa-sitio-nuevo/js/base.js"></script>
+<script type="module" src="/evsa-sitio-nuevo/js/cabeza.js"></script>
 <script type="module" src="/evsa-sitio-nuevo/js/calidad.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.evsamexico.com/calidad#pagina","url":"https://www.evsamexico.com/calidad","name":"Calidad y certificaciones: ISO 22716 e ISO 13485","description":"Empaque con certificación ISO 22716 e ISO 13485, auditoría social (SMETA 7.0, 4 pilares), EcoVadis Committed y más de 80 procedimientos. Trazabilidad por lote.","inLanguage":"es-MX","isPartOf":{"@id":"https://www.evsamexico.com/#website"},"about":{"@id":"https://www.evsamexico.com/#organization"},"primaryImageOfPage":"https://www.evsamexico.com/img/og/calidad.jpg","breadcrumb":{"@id":"https://www.evsamexico.com/calidad#migas"}},{"@type":"BreadcrumbList","@id":"https://www.evsamexico.com/calidad#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.evsamexico.com/"},{"@type":"ListItem","position":2,"name":"Calidad","item":"https://www.evsamexico.com/calidad"}]}]}</script>
 </head>
@@ -108,21 +110,31 @@
 <section class="cal-sellos" id="certificaciones" aria-labelledby="c-sellos">
   <div class="pastilla entra">
     <div>
-      <h2 id="c-sellos">Todo esto lo hacemos por su producto</h2>
-      <div data-plega="Quién nos certifica y audita"><p>EVSA está certificada en ISO&nbsp;22716, de buenas prácticas en cosméticos, por Bureau Veritas, y en ISO&nbsp;13485, para el empaque de dispositivos médicos de uso dental, por SGS.</p>
-      <p>Tiene auditoría social (SMETA 7.0, 4 pilares), calificación EcoVadis Committed y autorización FAMA de Disney. WEConnect International la certifica como empresa propiedad de mujeres.</p></div>
-      <p>Nuestro sistema de gestión sigue los estándares de ISO&nbsp;9001. También somos miembros de la ETI y seguimos su Código Base, que pide condiciones de trabajo justas y seguras. Y participamos en el Pacto Mundial de la ONU.</p>
+      <h2 id="c-sellos">Por su producto y por quienes lo hacen posible</h2>
+      <p>Detrás de cada marca hay personas y un medio ambiente que la hacen posible. Por eso EVSA es participante del Pacto Global de la&nbsp;ONU y apoya sus diez principios sobre derechos humanos, trabajo, medio ambiente y anticorrupción. <a class="enlace enlace--texto" href="https://unglobalcompact.org/what-is-gc/participants/225202-EVSA-PACKING-LOGISTICS-S-A-DE-C-V-" target="_blank" rel="noopener">Vea nuestra ficha</a></p>
+      <div data-plega="Quién nos certifica y audita"><p>Somos miembros de la ETI y seguimos su Código Base de condiciones de trabajo justas y seguras. Tenemos auditoría social (SMETA 7.0, 4&nbsp;pilares), calificación EcoVadis Committed y certificación de WEConnect International como empresa propiedad de mujeres.</p>
+      <p>Su producto se empaca con los más altos estándares. EVSA está certificada en ISO&nbsp;22716, de buenas prácticas en cosméticos, por Bureau Veritas, y en ISO&nbsp;13485, para empaque de dispositivos médicos de uso dental, por SGS. Nuestro sistema de gestión sigue los estándares de ISO&nbsp;9001, con más de 80&nbsp;procedimientos, y tenemos autorización FAMA de Disney.</p></div>
       <p><a class="enlace" href="/evsa-sitio-nuevo/guias/certificaciones-de-empaque">Qué certificación pedir según su producto</a></p>
     </div>
-    <ul>
-      <li style="--h:66px"><span><img src="/evsa-sitio-nuevo/img/sellos/iso-22716-bureau-veritas-rojo.webp" alt="ISO 22716:2007, Bureau Veritas" loading="lazy"></span>ISO&nbsp;22716: buenas prácticas en cosméticos</li>
-      <li style="--h:72px"><span><img src="/evsa-sitio-nuevo/img/sellos/iso-13485-sgs.webp" alt="ISO 13485:2016, SGS" loading="lazy"></span>ISO&nbsp;13485: empaque de dispositivos médicos de uso dental</li>
-      <li style="--h:78px"><span><img src="/evsa-sitio-nuevo/img/sellos/disney-fama.webp" alt="Disney FAMA" loading="lazy"></span>Producción de artículos con licencia</li>
-      <li style="--h:42px"><span><img src="/evsa-sitio-nuevo/img/sellos/smeta.webp" alt="SMETA, Sedex" loading="lazy"></span>Desempeño ético, laboral y ambiental</li>
-      <li style="--h:50px"><span><img src="/evsa-sitio-nuevo/img/sellos/weconnect-women-owned.webp" alt="Women Owned, WEConnect International" loading="lazy"></span>Empresa propiedad de mujeres</li>
-      <li style="--h:72px"><span><img src="/evsa-sitio-nuevo/img/sellos/ecovadis-committed-2026.svg" alt="EcoVadis Committed, abril 2026" loading="lazy"></span>Compromiso ambiental y social</li>
-      <li style="--h:52px"><span><img src="/evsa-sitio-nuevo/img/sellos/eti.webp" alt="Miembro de ETI, Ethical Trading Initiative" loading="lazy"></span>Condiciones de trabajo justas</li>
-    </ul>
+    <div class="grupos">
+      <div class="grupo">
+        <h3>Certificaciones y auditorías</h3>
+        <ul>
+          <li style="--h:66px"><span><img src="/evsa-sitio-nuevo/img/sellos/iso-22716-bureau-veritas-rojo.webp" alt="ISO 22716:2007, Bureau Veritas" loading="lazy"></span>ISO&nbsp;22716: buenas prácticas en cosméticos</li>
+          <li style="--h:72px"><span><img src="/evsa-sitio-nuevo/img/sellos/iso-13485-sgs.webp" alt="ISO 13485:2016, SGS" loading="lazy"></span>ISO&nbsp;13485: empaque de dispositivos médicos de uso dental</li>
+          <li style="--h:78px"><span><img src="/evsa-sitio-nuevo/img/sellos/disney-fama.webp" alt="Disney FAMA" loading="lazy"></span>Producción de artículos con licencia</li>
+          <li style="--h:42px"><span><img src="/evsa-sitio-nuevo/img/sellos/smeta.webp" alt="SMETA, Sedex" loading="lazy"></span>Desempeño ético, laboral y ambiental</li>
+          <li style="--h:50px"><span><img src="/evsa-sitio-nuevo/img/sellos/weconnect-women-owned.webp" alt="Women Owned, WEConnect International" loading="lazy"></span>Empresa propiedad de mujeres</li>
+          <li style="--h:72px"><span><img src="/evsa-sitio-nuevo/img/sellos/ecovadis-committed-2026.svg" alt="EcoVadis Committed, abril 2026" loading="lazy"></span>Evaluación ambiental y social</li>
+        </ul>
+      </div>
+      <div class="grupo grupo--compromisos">
+        <h3>Compromisos</h3>
+        <ul>
+          <li style="--h:52px"><span><img src="/evsa-sitio-nuevo/img/sellos/eti.webp" alt="Miembro de ETI, Ethical Trading Initiative" loading="lazy"></span>Condiciones de trabajo justas</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -216,7 +228,6 @@
     <img class="cal-persona entra" src="/evsa-sitio-nuevo/img/planta/rollos-de-etiqueta-800.webp" srcset="/evsa-sitio-nuevo/img/planta/rollos-de-etiqueta-800.webp 800w, /evsa-sitio-nuevo/img/planta/rollos-de-etiqueta-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 46vw" width="800" height="534" alt="Integrante del equipo de EVSA, con bata, cofia y cubrebocas, en el área de etiquetado junto a un rollo de etiquetas" loading="lazy">
     <div>
       <p>También cuidamos cómo se trabaja. Somos miembros de la ETI (Ethical Trading Initiative) y seguimos su Código Base, un código laboral internacional que pide condiciones de trabajo justas y seguras. La auditoría SMETA revisa el desempeño ético, laboral y ambiental.</p>
-      <p>EVSA participa en el Pacto Mundial de la ONU desde noviembre de 2026. <a href="https://unglobalcompact.org/what-is-gc/participants/225202-EVSA-PACKING-LOGISTICS-S-A-DE-C-V-" target="_blank" rel="noopener">Vea nuestra ficha en el Pacto Mundial</a></p>
       <p>Cerca del 68% de nuestro equipo son mujeres. <a href="/evsa-sitio-nuevo/sobre-evsa">Conozca quiénes somos</a></p>
     </div>
   </div>
@@ -230,7 +241,7 @@
     <div class="pie__cuerpo">
       <div class="pie__logo"><img src="/evsa-sitio-nuevo/img/marca/logo-oscuro.svg" width="1156" height="342" alt="EVSA Packing &amp; Logistics" loading="lazy"><p>Co-packer mexicano desde 2004. Protegemos la imagen detrás de cada gran producto.</p></div>
       <div><h2>Capacidades</h2><ul><li><a href="/evsa-sitio-nuevo/capacidades#mangas">Mangas termoencogibles</a></li><li><a href="/evsa-sitio-nuevo/capacidades#blister">Empaque de blíster</a></li><li><a href="/evsa-sitio-nuevo/blister">Blíster</a></li><li><a href="/evsa-sitio-nuevo/termoformados">Termoformados</a></li><li><a href="/evsa-sitio-nuevo/capacidades#multipaquetes">Multipaquetes</a></li><li><a href="/evsa-sitio-nuevo/capacidades#etiquetado">Etiquetado</a></li><li><a href="/evsa-sitio-nuevo/capacidades#reempaque">Reempaque</a></li><li><a href="/evsa-sitio-nuevo/capacidades#exhibidores">Exhibidores</a></li><li><a href="/evsa-sitio-nuevo/capacidades#loteo">Loteo</a></li><li><a href="/evsa-sitio-nuevo/capacidades#maquila-ligera">Maquila ligera</a></li></ul></div>
-      <div><h2>Conózcanos</h2><ul><li><a href="/evsa-sitio-nuevo/capacidades#proyectos">Proyectos</a></li><li><a href="/evsa-sitio-nuevo/capacidades#industrias">Industrias</a></li><li><a href="/evsa-sitio-nuevo/ubicacion">Ubicación</a></li><li><a href="/evsa-sitio-nuevo/calidad">Calidad</a></li><li><a href="/evsa-sitio-nuevo/compras">Datos para compras</a></li><li><a href="/evsa-sitio-nuevo/sobre-evsa">Nosotros</a></li><li><a href="/evsa-sitio-nuevo/guias">Guías</a></li><li><a href="/evsa-sitio-nuevo/preguntas-frecuentes">Preguntas frecuentes</a></li></ul></div>
+      <div><h2>Conózcanos</h2><ul><li><a href="/evsa-sitio-nuevo/capacidades#proyectos">Proyectos</a></li><li><a href="/evsa-sitio-nuevo/capacidades#industrias">Industrias</a></li><li><a href="/evsa-sitio-nuevo/ubicacion">Ubicación</a></li><li><a href="/evsa-sitio-nuevo/calidad">Calidad</a></li><li><a href="/evsa-sitio-nuevo/compras">Datos para compras</a></li><li><a href="/evsa-sitio-nuevo/guias/empaque-para-clubes-de-precio">Clubes de precio</a></li><li><a href="/evsa-sitio-nuevo/sobre-evsa">Nosotros</a></li><li><a href="/evsa-sitio-nuevo/guias">Guías</a></li><li><a href="/evsa-sitio-nuevo/preguntas-frecuentes">Preguntas frecuentes</a></li></ul></div>
       <div class="pie__contacto"><h2>Contacto</h2>
         <address>Autopista México-Querétaro km&nbsp;30, Bodega&nbsp;2A<br>Parque Industrial San Martín Obispo Park&nbsp;II<br>Cuautitlán Izcalli, Estado de México, C.P.&nbsp;54763</address>
         <ul><li><a href="mailto:mfranco@evsamexico.com">mfranco@evsamexico.com</a></li><li><a href="https://www.linkedin.com/company/evsa-packing-logistics" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="/evsa-sitio-nuevo/contacto">Hablemos de su proyecto</a></li></ul></div>

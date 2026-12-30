@@ -21,13 +21,12 @@ main .muestrario__t { font-size: var(--t-3); margin-top: clamp(2.5rem, 4vw, 4rem
 /* ---------- Encabezado ---------- */
 .pag .entrada + .entrada { margin-top: .75rem; }
 
-/* ---------- Navegación de la página: se queda bajo el menú mientras se recorren las técnicas ---------- */
-.salto { position: sticky; top: 72px; z-index: 10; background: var(--blanco); border-block: 1px solid var(--linea); }
+/* ---------- Las partes de la página, en su lugar. Mientras se recorren, dónde va la lectura lo dice indice.js ---------- */
+.salto { background: var(--blanco); border-block: 1px solid var(--linea); }
 .salto ul { display: flex; justify-content: space-between; gap: clamp(1rem, 1.9vw, 2.25rem); margin-inline: -.5rem; padding-inline: .5rem; overflow-x: auto; scrollbar-width: none; }
 .salto ul::-webkit-scrollbar { display: none; }
 .salto a { display: flex; align-items: center; min-height: 48px; font: 400 var(--t-chico)/1 var(--fuente-titulo); color: var(--texto-2); text-decoration: none; white-space: nowrap; border-block: 2px solid transparent; }
 .salto a:hover { color: var(--texto); }
-.salto a[aria-current] { color: var(--verde); font-weight: 700; border-bottom-color: var(--verde); }
 .salto a:focus-visible { outline-offset: -3px; margin-inline: -.5rem; padding-inline: .5rem; }
 
 /* ---------- Tabla para decidir ---------- */
@@ -169,7 +168,7 @@ main .muestrario__t { font-size: var(--t-3); margin-top: clamp(2.5rem, 4vw, 4rem
 .proyectos .entrada { margin-top: 1rem; }
 .casos { margin-top: clamp(1.5rem, 3.4vw, 3rem); border-bottom: 1px solid var(--linea); }
 .casos + .nota { margin-top: 1.25rem; }
-.caso { border-top: 1px solid var(--linea); scroll-margin-top: calc(var(--ancla) + 3rem); } /* libra también la navegación de la página */
+.caso { border-top: 1px solid var(--linea); scroll-margin-top: var(--ancla); }
 .caso summary { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr) 24px; gap: .375rem 2rem; align-items: center; min-height: 80px; padding-block: .875rem; cursor: pointer; list-style: none; }
 .caso summary::-webkit-details-marker { display: none; }
 .caso__sector, .caso__cifra { font: 700 var(--t-3)/1.25 var(--fuente-titulo); letter-spacing: -.01em; }
@@ -241,7 +240,6 @@ main .muestrario__t { font-size: var(--t-3); margin-top: clamp(2.5rem, 4vw, 4rem
   .tabla--decidir a::after { content: ""; position: absolute; inset: 0; }
   .tabla--decidir a .muestra { --esc: 1.3; position: absolute; left: 50px; top: 50%; transform: translate(-50%, -50%); }
 }
-@media (max-width: 768px) { .salto { top: 60px; } }
 
 /* ---------- iPad de pie: dos columnas que caben, no la del teléfono estirada ---------- */
 @media (min-width: 681px) and (max-width: 900px) {
@@ -420,3 +418,12 @@ main .muestrario__t { font-size: var(--t-3); margin-top: clamp(2.5rem, 4vw, 4rem
 }
 @media (max-width: 560px) { .mangas__foto img { object-position: 85% 100%; } } /* las cuatro mangas completas, también la de la derecha */
 @media (max-width: 370px) { .multi__muestras { gap: 1rem; padding-inline: .75rem; } }
+
+/* En computadora las diez partes se recorren a la derecha y dejan un carril para que sus nombres estén siempre a la vista, sin tapar nada (indice.js).
+   Mide lo que el nombre más largo ya marcado, más 28 px de aire (sin marcar le quedan unos 40). El largo, en em: "Empaque de blíster" y "Light contract packaging" */
+@media screen and (min-width: 1200px) and (min-height: 500px) {
+  html.js { --chica: clamp(14px, 10.4px + .29vw, 16px); --grande: calc(var(--chica) * 1.07); --largo-em: 8.2; --carril: calc(var(--e-margen) + var(--largo-em) * var(--grande) + 28px); }
+  html.js:lang(en) { --largo-em: 10.5; }
+  .js main :is(#mangas, #mangas ~ section):not(#proyectos ~ *) .caja { width: auto; max-width: var(--ancho-escenario); margin-inline: max(var(--carril), (100% - var(--ancho-escenario)) / 2) max(var(--e-margen), (100% - var(--ancho-escenario)) / 2); }
+}
+@media screen and (min-width: 1200px) and (max-width: 1599px) and (min-height: 500px) { .js .mangas__envases { grid-template-columns: minmax(0, 1fr); } } /* con el carril, el párrafo quedaría de cuatro palabras por renglón */

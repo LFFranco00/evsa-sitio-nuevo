@@ -2,6 +2,7 @@
 import { $, $$, quieto, entre, t } from './base.js';
 import { Secuencia, alLienzo } from './secuencia.js';
 import { candado } from './candado.js';
+import { cortina } from './cortina.js';
 
 /* Portada, etapas y lámina se quedan fijas hasta que su animación termina (candado.js). Las imágenes se piden antes de llegar:
    primero una de cada doce de las tres, para que ninguna se quede sin dibujo con una red lenta; luego el resto en ese orden */
@@ -34,8 +35,8 @@ if (!quieto) {
     if (i >= 0 && i !== visto) { visto = i; alLienzo(lienzo, sec.mapa.get(i)); portada.classList.add('lista'); }
     fam.style.setProperty('--c', suave(x).toFixed(3)); portada.classList.toggle('cerrada', paso === 2);
   };
-  /* tramo es lo que se sube para deshacerla: la altura de .js .portada, en inicio.css, es 1 + tramo. El primer pedazo del indicador es la pantalla del principio */
-  const can = candado({ seccion: portada, escena: $('#escena'), tramo: 1.35, tiempos: [[EMPACADO, 1.6], [1, .25]], paradas: [EMPACADO, 1], lleno: FIN, pausa: 800, vuelve: true, listo: (p) => sec.hay(cuadro(p)), pinta });
+  /* tramo es lo que se sube para deshacerla: la altura de .js .portada, en inicio.css, es 1 + tramo + cola. El primer pedazo del indicador es la pantalla del principio */
+  const can = candado({ seccion: portada, escena: $('#escena'), tramo: 1.35, cola: 1, tiempos: [[EMPACADO, 1.6], [1, .25]], paradas: [EMPACADO, 1], lleno: FIN, pausa: 800, vuelve: true, listo: (p) => sec.hay(cuadro(p)), pinta });
   /* De pie (teléfono, iPad): el texto de la primera pantalla es más largo que el de las otras dos. Al empacar, los productos suben y quedan centrados en el lugar que dejó,
      contando los nombres; si la pantalla es bajita, además crecen (--crece) hasta los márgenes. --sube es cuánto; --v0 y --v1, dónde acaba el texto dentro del dibujo, para que lo que cae aparezca debajo de él. Si el teléfono es alto (.alta), el segundo título
      va grande y en cuatro renglones, como en computadora, y el tercero baja (--baja) para acabar a la misma altura: así entre los dos no se mueve nada más que el texto */
@@ -56,6 +57,9 @@ if (!quieto) {
   const mide = () => { const c = getComputedStyle(pas); pas.style.width = ps[w].getBoundingClientRect().width + parseFloat(c.paddingLeft) + parseFloat(c.paddingRight) + 'px'; };
   document.fonts.ready.then(mide); addEventListener('resize', mide);
   setInterval(() => { if (paso !== 0 || document.hidden) return; ps.forEach((x) => x.classList.remove('fue')); ps[w].classList.replace('va', 'fue'); w = (w + 1) % ps.length; ps[w].classList.add('va'); mide(); }, 2400);
+
+  /* Al terminar, la portada se queda quieta y la sección azul le sube encima, como una tela que alguien jala con los dedos */
+  const escena = $('#escena'); cortina($('#alcance'), escena, () => escena.offsetHeight);
 } else {
   /* Menos movimiento: primero los productos solos y, junto al último mensaje, ya empacados */
   $('.actos').insertAdjacentHTML('beforeend', '<div class="familia familia--fin"><img class="al-final" src="/evsa-sitio-nuevo/3d/llega/final.webp" width="1637" height="1382" alt="' + t('Los mismos productos, ya empacados', 'The same products, now packed') + '" loading="lazy">' + $$('#familia .nombre').map((a) => a.outerHTML).join('') + '</div>');
@@ -79,9 +83,9 @@ function piezaSola(caja, k, nombre) {
   sec.alListo = pintar; pintar();
   sec.todo().then(() => { if (quieto || ido) return; let t0; const armar = (ms) => { if (!l.isConnected || ido) return; t0 ??= ms; const p = entre((ms - t0 - 250) / 1300); c = 29 * (1 - (1 - p) ** 2); pintar(); if (p < 1) requestAnimationFrame(armar); };
     const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { o.disconnect(); requestAnimationFrame(armar); } }, { threshold: .5 }); o.observe(l); });
-  l.onpointerdown = (e) => { x = e.clientX; l.setPointerCapture(e.pointerId); };
-  l.onpointermove = (e) => { if (x === null) return; mover((e.clientX - x) / 6); x = e.clientX; };
-  l.onpointerup = l.onpointercancel = () => { x = null; };
+  caja.onpointerdown = (e) => { x = e.clientX; caja.setPointerCapture(e.pointerId); };
+  caja.onpointermove = (e) => { if (x === null) return; mover((e.clientX - x) / 6); x = e.clientX; };
+  caja.onpointerup = caja.onpointercancel = () => { x = null; };
   l.onkeydown = (e) => { const p = { ArrowRight: 2, ArrowLeft: -2 }[e.key]; if (p) { mover(p); e.preventDefault(); } };
 }
 function elegir(i, foco) {

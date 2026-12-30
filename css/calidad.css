@@ -15,9 +15,11 @@
 
 .cal-sellos { padding-bottom: var(--e-seccion); }
 .cal-sellos, .paso { scroll-margin-top: calc(var(--ancla) + 2rem); } /* empiezan sin aire propio */
-.cal-sellos .pastilla { width: min(100% - 2 * var(--e-margen), 1200px); } /* mismas orillas que lo de arriba */
-.cal-sellos h2 { font-size: min(var(--t-1), 3rem); }
-@media (min-width: 1025px) { .cal-sellos .pastilla { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.cal-sellos .pastilla { width: min(100% - 2 * var(--e-margen), var(--ancho-escenario)); } /* mismas orillas que el video de arriba y lo de abajo; la de la portada se queda en 1200 */
+.cal-sellos h2 { font-size: min(var(--t-1), 2.5rem); }
+@media (min-width: 1025px) { .cal-sellos .pastilla { grid-template-columns: minmax(0, min(50% - 32px, 42.5rem)) minmax(0, 1fr); padding-block: min(56px, 5.5vh); } } /* el texto toma la mitad, hasta 680 px: renglones largos pero cómodos. Cabe completa en 1440 × 900 y en 1920 × 870 */
+
+.cal-sellos .enlace--texto { white-space: nowrap; } /* la ficha del Pacto Global va dentro de su frase */
 
 /* ---------- Secuencia: momento, revisiones y papel que queda ---------- */
 .cal-intro { display: grid; gap: 1.5rem; max-width: 52rem; margin-bottom: clamp(3rem, 5.5vw, 6rem); }
@@ -125,12 +127,13 @@
   /* los sellos van junto al título; el texto, después */
   .cal-sellos .pastilla { gap: 0; }
   .cal-sellos .pastilla > div { display: contents; }
-  .cal-sellos ul { order: 1; margin-top: 1.75rem; }
+  .cal-sellos .pastilla > .grupos { display: grid; order: 1; margin-top: 1.75rem; }
   .cal-sellos .pastilla > div > p { order: 2; margin-top: 1.75rem; }
   .cal-sellos .pliega, .cal-sellos [data-plega] { order: 3; }
   .cal-sellos .pliega { margin-top: 1.25rem; }
   .cal-sellos .pastilla > div > p:last-child { order: 4; margin-top: 1.25rem; }
   .cal-sellos .enlace { display: inline-flex; align-items: center; min-height: 44px; }
+  .cal-sellos .enlace--texto { display: inline; padding-block: .625rem; } /* se toca en 44 px sin separar los renglones */
 
   .cal-personas { gap: 1.5rem; }
   .cal-persona { order: 1; } .cal-personas > p { order: 2; } .cal-personas > div { order: 3; }

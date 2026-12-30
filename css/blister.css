@@ -17,7 +17,7 @@
 
 /* ---------- Del molde a su línea ----------
    Sin JavaScript, con menos movimiento o si no cabe en la pantalla: los cuatro pasos en lista y la pila terminada, sin nada fijo */
-.molde { padding-block: var(--e-seccion); scroll-margin-top: var(--cabeza); }
+.molde { --filo: var(--blanco); padding-block: var(--e-seccion); scroll-margin-top: var(--cabeza); } /* --filo: el de la orilla que se levanta sobre el encabezado de la página, que es blanco */
 .molde__cuerpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(2rem, 4vw, 5rem); align-items: center; }
 .molde h2 { max-width: 12em; margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
 .molde li { padding-block: clamp(1rem, 1.6vw, 1.75rem); border-top: 1px solid var(--linea); }
@@ -139,7 +139,7 @@
 @media (max-width: 680px) {
   /* encabezado: el video entra a la primera pantalla y la segunda frase baja */
   .pag { padding-top: 1rem; }
-  .pag--video { padding-bottom: 2.5rem; }
+  .pag--video { padding-bottom: 4.5rem; } /* aire para que la punta de la cortina no tape el último renglón */
   .migas { margin-bottom: 1rem; }
   .pag h1 { font-size: clamp(1.875rem, 9.2vw, 2.25rem); }
   .pag .entrada { margin-top: 1.25rem; }

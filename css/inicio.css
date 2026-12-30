@@ -42,7 +42,9 @@
 .nombre:hover { background: var(--boton-fondo-hover, #2b2a63); text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   .js .nombre { opacity: 0; visibility: hidden; transform: translate(-50%, calc(-50% + 10px)); transition: opacity var(--d-2) var(--c-entrada), transform var(--d-2) var(--c-entrada), visibility 0s var(--d-2); }
-  .js .portada { min-height: calc(2.35 * (100svh - var(--cabeza))); background: var(--papel); }
+  .js .portada { min-height: calc(3.35 * (100svh - var(--cabeza))); background: var(--papel); }
+  /* Cortina: la última pantalla de la portada se queda quieta y la sección azul le sube encima. Su orilla se levanta al centro (.cortina, en base.css; la mueve cortina.js) */
+  .js .alcance { position: relative; margin-top: calc(-1 * (100svh - var(--cabeza))); }
   .js .escena { position: sticky; top: var(--cabeza); height: calc(100svh - var(--cabeza)); }
   .js .actos { display: grid; height: 100%; align-items: center; }
   /* Aquí solo va dónde queda cada texto; de un lugar al otro lo lleva inicio.js (releva), no transition: Safari la borra en iPhone */
@@ -229,9 +231,11 @@ html:not(.js) .etapa svg { display: none; }
 .mesa .clip__pausa { right: auto; left: 12px; }
 .pieza { position: absolute; right: 0; bottom: 0; width: 37%; overflow: hidden; aspect-ratio: 5 / 6; border-radius: var(--r-3); background: var(--papel); box-shadow: 0 0 0 8px var(--blanco); }
 .pieza img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; }
-.pieza canvas { position: absolute; top: 0; height: 91%; left: 50%; width: auto; max-width: none; transform: translateX(-50%); cursor: grab; touch-action: pan-y; }
+.pieza canvas { position: absolute; top: 0; height: 91%; left: 50%; width: auto; max-width: none; transform: translateX(-50%); }
 .pieza__pista i { font-style: normal; }
-.pieza canvas:active { cursor: grabbing; }
+/* Se arrastra desde toda la tarjeta. El cursor son dos flechas, para que se sepa hacia dónde; mientras baja la imagen, o si no se puede, el de izquierda y derecha del sistema */
+.js .pieza { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; cursor: url('/evsa-sitio-nuevo/img/cursor/lados.png') 28 15, ew-resize; cursor: image-set(url('/evsa-sitio-nuevo/img/cursor/lados.png') 1x, url('/evsa-sitio-nuevo/img/cursor/lados@2x.png') 2x) 28 15, ew-resize; }
+.js .pieza:active { cursor: ew-resize; cursor: url('/evsa-sitio-nuevo/img/cursor/lados-jala.png') 28 15, ew-resize; cursor: image-set(url('/evsa-sitio-nuevo/img/cursor/lados-jala.png') 1x, url('/evsa-sitio-nuevo/img/cursor/lados-jala@2x.png') 2x) 28 15, ew-resize; }
 .pieza__pista { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font: 400 var(--t-nota)/1.2 var(--fuente-titulo); color: var(--texto-2); }
 @media (prefers-reduced-motion: no-preference) {
   .mesa.releva .clip video, .mesa.releva .pieza > * { opacity: 0; }
@@ -265,6 +269,7 @@ html:not(.js) .etapa svg { display: none; }
   .js .pieza { height: 100%; }
 }
 @media (max-width: 1199px) { .pieza__pista i { display: none; } } /* con lo largo pisaba la muestra */
+@container (max-height: 23rem) { .pieza__pista i { display: none; } } /* en laptop la muestra es más angosta y tampoco cabe en un renglón */
 @media (min-width: 901px) and (max-width: 1100px) { .js .lista-tec b { font-size: min(4.5vh, 2.35vw); } } /* nombre y apodo en el mismo renglón */
 @media (min-width: 1200px) and (max-height: 760px) { .js .pieza canvas { height: 84%; } } /* aquí la indicación puede pedir dos renglones */
 
@@ -317,6 +322,8 @@ html:not(.js) .etapa svg { display: none; }
 .tec { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; margin-top: 1.5rem; }
 .tec h3 { grid-column: 1 / -1; font-size: var(--t-3); }
 .tec p + p { color: var(--texto-2); margin-top: .375rem; }
+.tec p a { color: var(--acento); font-weight: 700; padding-block: .375rem; }
+#confianza .de-compras { margin-top: .75rem; font: 400 var(--t-chico)/1.45 var(--fuente-titulo); } .de-compras a { color: var(--acento); font-weight: 700; padding-block: .5rem; }
 .js .tec h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* las siete comparten renglón: al cambiar de una a otra no se mueve lo de abajo */
 .js .mesa { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; } .js .tec { grid-area: 2 / 1; align-content: start; align-items: start; }
@@ -340,6 +347,7 @@ html:not(.js) .lista-tec, html:not(.js) .mesa__vista { display: none; }
   .lista-tec.sola button[aria-selected='true']::after { bottom: 0; height: 3px; background: var(--naranja); }
   .mesa .clip { width: 100%; }
 }
+@media (min-width: 601px) and (max-width: 900px) { .maneras__cuerpo { margin-top: 1.25rem; gap: 1.25rem; } } /* así se ve completo el texto de la muestra al llegar */
 @media (min-width: 601px) { .acto--2 .solo-ancho, .etapa__mas .solo-ancho { display: inline; } } /* aquí sí caben */
 @media (max-width: 600px) {
   /* Las siete se ven juntas al llegar, de dos en dos y cada una con su muestra (img/mini/tec-*, minis.py), y debajo cabe el video. En el octavo lugar, "También hacemos maquila ligera"
@@ -362,8 +370,8 @@ html:not(.js) .lista-tec, html:not(.js) .mesa__vista { display: none; }
   /* Primero los sellos y luego el texto: así cada pantalla tiene algo que ver */
   #confianza .pastilla { gap: 1.25rem; }
   #confianza .pastilla > div { display: contents; }
-  #confianza .pastilla ul { order: 1; margin-block: .5rem; }
-  #confianza .pastilla p { order: 2; margin: 0; }
+  #confianza .pastilla > .grupos { display: grid; order: 1; margin-block: .5rem; }
+  #confianza .pastilla p { order: 2; margin: 0; } #confianza .pastilla .de-compras { margin-top: -.25rem; }
 }
 @media (min-width: 769px) and (max-aspect-ratio: 1/1) { .copia { width: min(100%, 38rem); } }
 /* ---------- Aire según el alto de la ventana ----------
@@ -373,6 +381,7 @@ main > section[id] { scroll-margin-top: var(--cabeza); }
 @media (min-width: 1200px) and (min-height: 501px) and (max-height: 900px) { .copia h1 { width: 42vw; } } /* un renglón menos: el título puede salirse de su columna, los productos quedan más abajo */
 @media (max-width: 600px) { #contacto .contacto__cuerpo { padding-top: 1.75rem; } }
 @media (min-width: 601px) and (max-aspect-ratio: 1/1), (min-width: 601px) and (max-width: 900px) { #contacto .contacto__cuerpo { padding-block: 2.5rem; } } /* la ficha entraba a 16 px de la orilla */
+@media (max-width: 345px) { #confianza .pastilla { grid-template-columns: minmax(0, 1fr); } #confianza .pastilla .boton { --b-letra: .9375rem; padding-inline: .7em; } } /* en inglés el botón era más ancho que la tarjeta y descentraba los sellos */
 @media (max-width: 1320px) { #confianza .pastilla { width: calc(100% - 2 * var(--e-margen)); } } /* su orilla, la misma que la de las demás secciones */
 @media (min-width: 901px) and (max-height: 900px) { #confianza { display: grid; align-content: center; min-height: calc(100svh - var(--cabeza)); padding-block: 1.5rem; } }
 /* Pantallas bajas (iPad acostado, laptop chica): se aprietan los espacios para que las respuestas rápidas quepan completas */
@@ -448,7 +457,7 @@ main > section[id] { scroll-margin-top: var(--cabeza); }
   /* el texto a la izquierda y sus datos a la derecha, para llenar el ancho */
   .parada__texto { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
   .parada__etapa { grid-column: 1 / -1; }
-  .parada__texto > .entrada { grid-row: 2 / span 2; }
+  .parada__texto > .entrada { grid-row: 2 / span 2; } .parada__fuera { grid-column: 1 / -1; }
   .parada__texto > .entrada:last-child { grid-column: 1 / -1; max-width: none; }
 }
 @media (min-width: 561px) and (max-width: 768px) {
