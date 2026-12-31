@@ -273,10 +273,10 @@ $$('[data-youtube]').forEach((a) => { a.onclick = (e) => {
       try {
         const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
         if (!r.ok) throw r;
-        f.outerHTML = `<p class="enviado entrada" tabindex="-1" id="enviado" role="status">${t('Recibimos su mensaje. Le respondemos en menos de 48 horas hábiles.', 'We got your message. We reply within two business days.')}</p>`; $('#enviado').focus();
+        f.outerHTML = `<p class="enviado entrada" tabindex="-1" id="enviado" role="status">${t('Recibimos su mensaje. Le respondemos en menos de 48 horas.', 'We got your message. We reply within 48 hours.')}</p>`; $('#enviado').focus();
       } catch {
         boton.disabled = false; window.turnstile?.reset();
-        aviso.innerHTML = t('Esta es una versión de prueba: el formulario todavía no envía mensajes. Puede escribirnos a', 'This is a preview: the form does not send messages yet. You can email us at') + ' <a href="mailto:mfranco@evsamexico.com">mfranco@evsamexico.com</a>.';
+        aviso.innerHTML = t('Esta es una versión de prueba: el formulario todavía no envía mensajes. Puede escribirnos a', 'This is a preview: the form does not send messages yet. You can email us at') + ' <a href="mailto:comercial@evsamexico.com">comercial@evsamexico.com</a>.';
       }
     };
   }
