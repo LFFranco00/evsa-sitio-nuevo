@@ -37,7 +37,8 @@
   .movida .cabeza__acciones > .boton--1 { translate: calc(var(--va) * var(--cap-boton, 0px)) calc(var(--va) * var(--cap-y, 0px)); clip-path: inset(calc(var(--va) * (var(--cap-corte, 0px) + 8px) - 8px) round calc(20px - var(--va) * 9px)); transition: background-color var(--d-2) linear, color 0s var(--letra, 0s), transform var(--d-1); }
   .movida .cabeza__acciones > .idioma { translate: calc(var(--va) * var(--cap-abrir, 0px)) calc(var(--va) * var(--cap-y, 0px)); opacity: calc(1 - var(--cap) / .3); }
   .movida .cabeza__abrir { transform-origin: 0 50%; translate: calc(var(--va) * var(--cap-abrir, 0px)) calc(var(--va) * var(--cap-y, 0px)); scale: calc(1 + var(--va) * (var(--cap-cuadro, 1) - 1)); }
-  .cabeza[data-superficie='navy'] { --boton-fondo: var(--naranja); --boton-fondo-hover: var(--naranja-2); --boton-texto: var(--blanco); } /* sobre verde ya es claro con letra verde: así viene de tokens.css */
+  @media (hover: hover) { .movida .cabeza__acciones > .boton--1:hover { transition: background-color var(--d-1) linear, color 0s calc(var(--d-1) / 2), transform var(--d-1); } } /* con el cursor responde de inmediato, no al paso del cambio de fondo */
+  .cabeza[data-superficie='navy'] { --boton-fondo: var(--naranja); --boton-fondo-hover: var(--blanco); --boton-texto: var(--blanco); --boton-texto-hover: var(--navy); } /* sobre verde ya es claro con letra verde: así viene de tokens.css */
   .cabeza[data-superficie='verde'] { --acento: var(--blanco); } /* el símbolo no va en naranja sobre verde (manual, p. 28) */
 
   /* Escenas que se quedan fijas bajo el encabezado (portada y /blister): en cuanto llegan a su lugar, su color sube los 73 px que quedan arriba. Si no, a los lados de la píldora se quedaría el final de la sección anterior */

@@ -33,7 +33,7 @@
 
 /* Copiar: dos cuadros encimados, con las proporciones del símbolo de EVSA */
 .com-copia { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; color: var(--texto-2); transition: background-color var(--d-1), color var(--d-1); }
-.com-copia:hover { background: color-mix(in srgb, var(--texto) 12%, transparent); color: var(--texto); }
+.com-copia:hover { background: color-mix(in srgb, var(--texto) 12%, transparent); }
 .com-copia svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .com-copia .ya, .com-copia.lista .no { display: none; }
 .com-copia.lista { color: var(--texto); }

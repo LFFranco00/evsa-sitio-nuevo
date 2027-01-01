@@ -144,6 +144,7 @@
   .nos-mando__barra i { display: block; width: var(--ve, 20%); height: 100%; border-radius: 2px; background: var(--acento); transform: translateX(var(--va, 0)); }
   .nos-mando button { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--borde); border-radius: var(--r-2); transition: opacity var(--d-1), transform var(--d-1); }
   .nos-mando button:active { transform: scale(.96); }
+  @media (hover: hover) { .nos-mando button:not([aria-disabled='true']):hover { background: var(--boton-fondo-hover); border-color: var(--boton-fondo-hover); color: var(--boton-texto-hover); } }
   .nos-mando button[aria-disabled='true'] { opacity: .4; }
   .nos-mando svg { width: 20px; height: 20px; }
 

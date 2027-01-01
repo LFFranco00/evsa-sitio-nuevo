@@ -10,7 +10,7 @@
 .lleva b { display: block; }
 .lleva span span { color: var(--texto-2); }
 .lleva u { color: var(--acento); text-underline-offset: .2em; display: inline-block; }
-.lleva:hover u { text-decoration-thickness: 2px; }
+.lleva:hover u { text-decoration-thickness: 3px; }
 .lleva svg { width: 20px; height: 20px; transition: transform var(--d-2) var(--c-entrada); }
 .lleva:hover svg { transform: translateX(4px); }
 @media screen and (prefers-reduced-motion: no-preference) { .lleva { animation: llega var(--d-3) var(--c-entrada) calc(80ms + 3 * var(--escalon)) backwards; } }

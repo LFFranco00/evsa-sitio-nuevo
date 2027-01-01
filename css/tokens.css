@@ -55,8 +55,7 @@
   --blanco: #FFFFFF;     /* [M p.25] */
   --papel: #F2F1F3;      /* [I] --glight */
   --salvia: #BFCFBE;     /* [I] --sage. Solo sobre navy (10.09) o verde (7.37) */
-  --navy-2: #35355E;     /* [P] navy al 88% sobre blanco: hover de botón */
-  --naranja-2: #B2611F;  /* [P] naranja más oscuro: hover del botón naranja, con letra blanca (4.54). Solo ahí */
+  --naranja-2: #B2611F;  /* [P] naranja más oscuro: fondo de un botón sobre azul con el cursor encima, con letra blanca (4.54) */
   --error: #A3261F;      /* [P] funcional, solo formularios: 7.36 sobre blanco. No es color de marca */
 
   /* Velo sobre foto. Con 60% el texto blanco falla sobre zonas claras (4.45); con 70% pasa (6.19) */
@@ -147,7 +146,9 @@
 
 /* ---------- Superficies ----------
    El acento depende del fondo, igual que el logo: símbolo verde sobre claro, naranja sobre oscuro.
-   Use data-superficie en la sección y consuma solo estas variables en los componentes. */
+   Use data-superficie en la sección y consuma solo estas variables en los componentes.
+   Con el cursor encima (dueño, 31 dic 2026: que se note más), lo que se puede tocar toma --resalte y los botones, --boton-fondo-hover con --boton-texto-hover:
+   verde sobre blanco, papel y gris; naranja sobre navy; salvia sobre verde, donde el naranja no va. Los nombres de la portada son la excepción: naranja. Las reglas están en base.css, "Con el cursor encima". */
 :root,
 [data-superficie='blanco'] {
   --fondo: var(--blanco);
@@ -157,8 +158,10 @@
   --linea: #DADAE2;                /* separador decorativo, 1.39 */
   --borde: #767591;                /* borde de campo o control, 4.45 */
   --boton-fondo: var(--navy);
-  --boton-fondo-hover: var(--navy-2);
-  --boton-texto: var(--blanco);    /* 16.45; hover 11.52 */
+  --boton-texto: var(--blanco);    /* 16.45 */
+  --resalte: var(--verde);         /* 12.01 */
+  --boton-fondo-hover: var(--verde);
+  --boton-texto-hover: var(--blanco); /* 12.01 */
   --foco: var(--navy);
 }
 [data-superficie='papel'] {
@@ -169,8 +172,10 @@
   --linea: #CFCED8;                /*  1.38 */
   --borde: #706F8C;                /*  4.30 */
   --boton-fondo: var(--navy);
-  --boton-fondo-hover: var(--navy-2);
   --boton-texto: var(--blanco);
+  --resalte: var(--verde);         /* 10.67 */
+  --boton-fondo-hover: var(--verde);
+  --boton-texto-hover: var(--blanco);
   --foco: var(--navy);
 }
 [data-superficie='gris'] {
@@ -181,8 +186,10 @@
   --linea: #BFBEC7;                /*  1.36 */
   --borde: #686784;                /*  4.02 */
   --boton-fondo: var(--navy);
-  --boton-fondo-hover: var(--navy-2);
   --boton-texto: var(--blanco);
+  --resalte: var(--verde);         /*  8.87 */
+  --boton-fondo-hover: var(--verde);
+  --boton-texto-hover: var(--blanco);
   --foco: var(--navy);
 }
 [data-superficie='navy'] {
@@ -193,8 +200,10 @@
   --linea: #414066;                /*  1.68 */
   --borde: #7C7B94;                /*  4.01 */
   --boton-fondo: var(--papel);
-  --boton-fondo-hover: var(--blanco);
   --boton-texto: var(--navy);      /* 14.61 */
+  --resalte: var(--naranja);       /*  4.54 */
+  --boton-fondo-hover: var(--naranja-2);
+  --boton-texto-hover: var(--blanco); /* 4.54 */
   --foco: var(--papel);
 }
 [data-superficie='verde'] {
@@ -205,8 +214,10 @@
   --linea: #355F48;                /*  1.65 */
   --borde: #748E80;                /*  3.39 */
   --boton-fondo: var(--papel);
-  --boton-fondo-hover: var(--blanco);
   --boton-texto: var(--verde);     /* 10.67 */
+  --resalte: var(--salvia);        /*  7.37 */
+  --boton-fondo-hover: var(--salvia);
+  --boton-texto-hover: var(--verde); /* 7.37 */
   --foco: var(--papel);
 }
 [data-superficie] {

@@ -26,7 +26,6 @@ main .muestrario__t { font-size: var(--t-3); margin-top: clamp(2.5rem, 4vw, 4rem
 .salto ul { display: flex; justify-content: space-between; gap: clamp(1rem, 1.9vw, 2.25rem); margin-inline: -.5rem; padding-inline: .5rem; overflow-x: auto; scrollbar-width: none; }
 .salto ul::-webkit-scrollbar { display: none; }
 .salto a { display: flex; align-items: center; min-height: 48px; font: 400 var(--t-chico)/1 var(--fuente-titulo); color: var(--texto-2); text-decoration: none; white-space: nowrap; border-block: 2px solid transparent; }
-.salto a:hover { color: var(--texto); }
 .salto a:focus-visible { outline-offset: -3px; margin-inline: -.5rem; padding-inline: .5rem; }
 
 /* ---------- Tabla para decidir ---------- */

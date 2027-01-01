@@ -68,6 +68,7 @@ html:not(.js) .con-js { display: none; }
 .lugar__km { grid-area: 2 / 2; font-weight: 700; color: var(--texto); white-space: nowrap; }
 .lugar__km i { font-style: normal; font-weight: 400; font-size: var(--t-nota); color: var(--texto-2); }
 .lugar button:hover b, .lugar button[aria-pressed='true'] b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+@media (hover: hover) { .lugar button:not([aria-pressed='true']):hover { color: inherit; } .lugar button:not([aria-pressed='true']):hover b { color: var(--resalte); } }
 .lugar button[aria-pressed='true'] .num { background: var(--naranja); border-color: var(--naranja) !important; color: var(--navy); }
 .cerca__nota { grid-column: 1 / -1; max-width: none; text-align: center; }
 @media (prefers-reduced-motion: no-preference) { .cerca { animation: asienta var(--d-4) var(--c-entrada) backwards; } }
@@ -116,6 +117,7 @@ html:not(.js) .con-js { display: none; }
 .zona button:focus-visible { outline: 0; }
 .zona button:focus-visible::after { outline: 2px solid var(--foco); }
 .zona:hover button > :last-child, .zona button[aria-pressed='true'] > :last-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+@media (hover: hover) { .zona:hover button:not([aria-pressed='true']) > :last-child { color: var(--resalte); } }
 .zona .num { display: grid; }
 .dato { margin-top: 1rem; }
 .dato b { display: block; font: 700 var(--t-dato)/1 var(--fuente-titulo); letter-spacing: var(--tr-display); }

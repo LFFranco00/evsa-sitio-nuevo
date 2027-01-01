@@ -37,9 +37,9 @@
 .familia .al-final { display: none; }
 
 /* Nombres de cada empaque: aparecen cuando ya cerró todo y llevan a su máquina */
-.nombre { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: inline-flex; align-items: center; min-height: 36px; padding: 0 .875rem; border-radius: 10px; background: var(--navy); color: #fff; font: 700 var(--t-chico)/1 var(--fuente-titulo); text-decoration: none; white-space: nowrap; }
+.nombre { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: inline-flex; align-items: center; min-height: 36px; padding: 0 .875rem; border-radius: 10px; background: var(--navy); color: #fff; --resalte: #fff; font: 700 var(--t-chico)/1 var(--fuente-titulo); text-decoration: none; white-space: nowrap; }
 .nombre::before { content: ""; position: absolute; inset: -5px; }
-.nombre:hover { background: var(--boton-fondo-hover, #2b2a63); text-decoration: underline; }
+@media (hover: hover) { .nombre:hover { background: var(--naranja-2); } } /* cambia toda la píldora; es la excepción: aquí naranja aunque el fondo sea claro (dueño, 31 dic 2026) */
 @media (prefers-reduced-motion: no-preference) {
   .js .nombre { opacity: 0; visibility: hidden; transform: translate(-50%, calc(-50% + 10px)); transition: opacity var(--d-2) var(--c-entrada), transform var(--d-2) var(--c-entrada), visibility 0s var(--d-2); }
   .js .portada { min-height: calc(3.35 * (100svh - var(--cabeza))); background: var(--papel); }
@@ -73,7 +73,7 @@
 .etapas { border-bottom: 1px solid var(--linea); }
 .etapas li { border-top: 1px solid var(--linea); }
 .etapa { width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left; font: 700 var(--t-3)/1.2 var(--fuente-titulo); color: var(--texto-2); transition: color var(--d-1); }
-.etapa:hover, .etapa[aria-expanded='true'] { color: var(--texto); }
+.etapa[aria-expanded='true'] { color: var(--texto); }
 .etapa svg { width: 20px; height: 20px; flex: none; transition: transform var(--d-2) var(--c-entrada); }
 .etapa[aria-expanded='true'] svg { transform: rotate(45deg); }
 .etapa__mas > p { max-width: 46ch; padding-bottom: 1.125rem; color: var(--texto-2); }
@@ -178,6 +178,7 @@ html:not(.js) .etapa svg { display: none; }
   .js .etapas { position: relative; display: flex; gap: 6px; border: 0; padding-bottom: calc(var(--mas, 6rem) + .625rem); }
   .js .etapas li, .js .etapas li.baja { position: static; flex: 1 1 auto; margin: 0; padding: 0; border: 0; transform: none; transition: none; } /* sin transición: al girar el teléfono se miden los textos y deben tener ya su ancho */
   .js .etapa { min-height: 44px; justify-content: center; border: 1px solid var(--borde); border-radius: 11px; font-size: var(--t-chico); transition: background-color var(--d-2), color var(--d-2); }
+  @media (hover: hover) { .js button.etapa:not([aria-expanded='true']):hover { background: var(--boton-fondo-hover); border-color: var(--boton-fondo-hover); color: var(--boton-texto-hover); } }
   .js .etapa[aria-expanded='true'] { background: var(--papel); border-color: var(--papel); color: var(--navy); }
   .js .etapa svg { display: none; }
   .js .etapa__mas { top: calc(44px + .625rem); } .js .etapa__mas > p { max-width: none; padding: 0; }
@@ -217,7 +218,7 @@ html:not(.js) .etapa svg { display: none; }
 .lista-tec b { font: 700 var(--t-2)/1.15 var(--fuente-titulo); letter-spacing: var(--tr-titulo); }
 .lista-tec span { font: 400 var(--t-chico)/1.3 var(--fuente-titulo); text-align: right; }
 .lista-tec img { display: none; } /* solo en teléfono */
-.lista-tec button:hover, .lista-tec button[aria-selected='true'] { color: var(--navy); }
+.lista-tec button[aria-selected='true'] { color: var(--navy); }
 .lista-tec button[aria-selected='true'] b { color: var(--verde); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .22em; }
 /* Cambio automático cada 5 segundos: la raya de la elegida se llena y, al terminar, js/inicio.js pasa a la siguiente */
 .lista-tec button { position: relative; }
@@ -341,6 +342,7 @@ html:not(.js) .lista-tec, html:not(.js) .mesa__vista { display: none; }
   .lista-tec button, .lista-tec li:last-child button { width: auto; min-height: 44px; padding: 0 1rem; align-items: center; border: 1px solid var(--borde); border-radius: 11px; }
   .lista-tec b { font-size: var(--t-chico); letter-spacing: 0; }
   .lista-tec span { display: none; }
+  @media (hover: hover) { .lista-tec li button:not([aria-selected='true']):hover { background: var(--boton-fondo-hover); border-color: var(--boton-fondo-hover); color: var(--boton-texto-hover); } }
   .lista-tec button[aria-selected='true'] { background: var(--navy); border-color: var(--navy); }
   .lista-tec button[aria-selected='true'] b { color: #fff; text-decoration: none; }
   .lista-tec.sola button[aria-selected='true'] { overflow: hidden; }
