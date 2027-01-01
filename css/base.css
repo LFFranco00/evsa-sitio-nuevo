@@ -641,8 +641,18 @@ main { position: relative; }
 
 /* ---------- Página que no existe (404) ---------- */
 .falta__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
-.falta__vista { border-radius: var(--r-3); overflow: hidden; background: var(--navy); }
+.falta__vista { display: grid; isolation: isolate; border-radius: var(--r-3); overflow: hidden; background: var(--navy); }
+.falta__vista > * { grid-area: 1 / 1; }
+.falta__vista > img { z-index: 1; }
 .falta__vista img { display: block; width: 100%; height: auto; max-height: var(--tope); object-fit: contain; }
+/* El 0 va en su propia capa, detrás del empaque: se asoma al llegar y se vuelve a esconder con el cursor o al tocarlo */
+@media (prefers-reduced-motion: no-preference) {
+  .falta__cero img { animation: asoma 2.6s 1s var(--c-entrada) backwards; }
+  @keyframes asoma { 0%, 10% { translate: -18%; } 32%, 46% { translate: -9%; } 60%, 68% { translate: -13%; } 100% { translate: 0; } }
+  @media (hover: hover) { .falta__cero { transition: translate .9s .5s var(--c-entrada); } .falta__vista:hover .falta__cero { translate: -18%; transition: translate .3s var(--c-entrada); } }
+  @media (hover: none) { .falta__vista:hover .falta__cero { animation: esconde 2.6s var(--c-entrada); } }
+  @keyframes esconde { 12%, 50% { translate: -18%; } 66%, 76% { translate: -9%; } }
+}
 .falta .nota { margin-top: 2rem; }
 @media (max-width: 768px) { .falta__cuerpo { grid-template-columns: minmax(0, 1fr); } }
 
